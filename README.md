@@ -1,23 +1,16 @@
-# Group 17 Forklift | Week 7 shared workspace
+# Group 17 Forklift
 
-The reference environment is Ubuntu 26.04 ARM64, ROS 2 Lyrical and Gazebo Sim 10.5 Jetty. This workspace comes from Ruijun's Ubuntu backup `Group17_Forklift_Baseline_20261108_221145.tar.gz`. The Week 7 package adds the pallet marker and setup instructions.
+The reference environment is Ubuntu 26.04 ARM64, ROS 2 Lyrical and Gazebo Sim 10.5 Jetty. The simulation baseline comes from Ruijun's Ubuntu backup `Group17_Forklift_Baseline_20261108_221145.tar.gz`. This repository contains the forklift simulation, pallet marker, setup instructions and module interfaces.
 
 ## Get the workspace
 
-If you received `Group17_Forklift_Week7_EN.zip`, put it on the Ubuntu Desktop and extract it into your home directory:
-
-```bash
-python3 -m zipfile -e "$HOME/Desktop/Group17_Forklift_Week7_EN.zip" "$HOME"
-```
-
-If you received a GitHub link, accept the repository invitation and use **Code → Download ZIP**, or clone the repository. The commands below assume the workspace folder is `~/Group17_Forklift_Week7`. Use your actual path if you saved it elsewhere.
+Accept the repository invitation and use **Code → Download ZIP** to download and extract the source, or clone the repository with Git. Open an Ubuntu terminal in the workspace folder containing `build.sh`.
 
 ## Build
 
 Run these commands in Ubuntu with ROS 2 Lyrical installed:
 
 ```bash
-cd "$HOME/Group17_Forklift_Week7"
 source /opt/ros/lyrical/setup.bash
 bash build.sh
 source install/setup.bash
@@ -45,11 +38,11 @@ LIBGL_ALWAYS_SOFTWARE=true QT_QPA_PLATFORM=xcb \
   ros2 launch group17_forklift sim.launch.py sensors:=true
 ```
 
-In a second terminal:
+In a second Ubuntu terminal, open the same workspace folder and run:
 
 ```bash
 source /opt/ros/lyrical/setup.bash
-source "$HOME/Group17_Forklift_Week7/install/setup.bash"
+source install/setup.bash
 ros2 control list_controllers
 ros2 run group17_forklift smoke_test.py --sensors --timeout 60
 ```
@@ -60,4 +53,4 @@ The imported Ubuntu version passed driving, full unloaded lift travel, sensor ch
 
 - [ROS interfaces](docs/INTERFACES.md)
 - [Pallet marker and detection test](docs/MARKER_SPEC.md)
-- [Week 7 handoff](docs/TEAM_HANDOFF.md)
+- [Team handoff](docs/TEAM_HANDOFF.md)
