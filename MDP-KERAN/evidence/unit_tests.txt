@@ -1,0 +1,34 @@
+test_corner_and_endpoints (test_astar.AStarTests.test_corner_and_endpoints) ... ok
+test_optimality_on_random_grids (test_astar.AStarTests.test_optimality_on_random_grids) ... ok
+test_plot_rotated_map_and_failures (test_astar.AStarTests.test_plot_rotated_map_and_failures) ... ok
+test_shared_inflation_and_switch (test_astar.AStarTests.test_shared_inflation_and_switch) ... ok
+test_unknown_and_map_update (test_astar.AStarTests.test_unknown_and_map_update) ... ok
+test_bellman_residual (test_mdp_planner.PlannerTests.test_bellman_residual) ... ok
+test_collision_stays_in_place (test_mdp_planner.PlannerTests.test_collision_stays_in_place) ... ok
+test_inflation_uses_meters (test_mdp_planner.PlannerTests.test_inflation_uses_meters) ... ok
+test_input_validation (test_mdp_planner.PlannerTests.test_input_validation) ... ok
+test_invalid_and_unreachable (test_mdp_planner.PlannerTests.test_invalid_and_unreachable) ... ok
+test_iteration_limit (test_mdp_planner.PlannerTests.test_iteration_limit) ... ok
+test_map_conversions_and_snapshot (test_mdp_planner.PlannerTests.test_map_conversions_and_snapshot) ... ok
+test_no_corner_cutting (test_mdp_planner.PlannerTests.test_no_corner_cutting) ... ok
+test_policy_cycle_is_not_success (test_mdp_planner.PlannerTests.test_policy_cycle_is_not_success) ... ok
+test_probabilities_and_slip_directions (test_mdp_planner.PlannerTests.test_probabilities_and_slip_directions) ... ok
+test_replanning_and_stale_policy (test_mdp_planner.PlannerTests.test_replanning_and_stale_policy) ... ok
+test_seeded_simulation_and_timeout (test_mdp_planner.PlannerTests.test_seeded_simulation_and_timeout) ... ok
+test_start_is_goal (test_mdp_planner.PlannerTests.test_start_is_goal) ... ok
+test_terminal_goal_and_exact_values (test_mdp_planner.PlannerTests.test_terminal_goal_and_exact_values) ... ok
+test_unknown_and_proximity_penalties (test_mdp_planner.PlannerTests.test_unknown_and_proximity_penalties) ... ok
+test_unknown_cost_changes_route (test_mdp_planner.PlannerTests.test_unknown_cost_changes_route) ... ok
+test_unknown_region_is_traversable (test_mdp_planner.PlannerTests.test_unknown_region_is_traversable) ... ok
+test_analytic_stochastic_one_step_corridor (test_validation.ValidationTests.test_analytic_stochastic_one_step_corridor) ... ok
+test_boundaries_and_no_intended_collisions (test_validation.ValidationTests.test_boundaries_and_no_intended_collisions) ... ok
+test_discounted_rollout_and_solver_simulator_match (test_validation.ValidationTests.test_discounted_rollout_and_solver_simulator_match) ... ok
+test_fixed_policy_value_and_astar_feedback (test_validation.ValidationTests.test_fixed_policy_value_and_astar_feedback) ... ok
+test_gamma_one_all_cells_match_astar (test_validation.ValidationTests.test_gamma_one_all_cells_match_astar) ... ok
+test_gamma_one_restrictions (test_validation.ValidationTests.test_gamma_one_restrictions) ... ok
+test_timeout_retains_return_and_terminal_reward_once (test_validation.ValidationTests.test_timeout_retains_return_and_terminal_reward_once) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.607s
+
+OK

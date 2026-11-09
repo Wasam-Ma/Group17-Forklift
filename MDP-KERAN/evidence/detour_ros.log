@@ -1,0 +1,18 @@
+[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-07/new-chat/work/mdp-ros-home/log/2026-11-09-21-20-33-760759-ir-PC-83
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fixture-1]: process started with pid [95]
+[INFO] [planner-2]: process started with pid [96]
+[INFO] [follower-3]: process started with pid [97]
+[follower-3] [INFO] [1794230435.162803398] [mdp_follower]: no_path
+[planner-2] [INFO] [1794230435.464381826] [mdp_planner]: planning: map changed
+[planner-2] [INFO] [1794230435.474180794] [mdp_planner]: planning: goal changed
+[planner-2] [INFO] [1794230436.322204715] [mdp_planner]: success
+[follower-3] [INFO] [1794230436.332007018] [mdp_follower]: tracking
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[follower-3] [INFO] [1794230468.331593863] [mdp_follower]: goal_reached
+[INFO] [follower-3]: sending signal 'SIGINT' to process[follower-3]
+[INFO] [planner-2]: sending signal 'SIGINT' to process[planner-2]
+[INFO] [fixture-1]: sending signal 'SIGINT' to process[fixture-1]
+[INFO] [fixture-1]: process has finished cleanly [pid 95]
+[INFO] [planner-2]: process has finished cleanly [pid 96]
+[INFO] [follower-3]: process has finished cleanly [pid 97]

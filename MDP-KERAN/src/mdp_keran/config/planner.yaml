@@ -1,0 +1,33 @@
+mdp_planner:
+  ros__parameters:
+    algorithm: mdp
+    map_topic: /map
+    odom_topic: /drive_controller/odom
+    pose_source: odom
+    pose_topic: /mdp/pose
+    goal_topic: /goal_pose
+    path_topic: /mdp/path
+    robot_radius: 0.9
+    occupied_threshold: 65
+    discount: 0.95
+    intended_probability: 0.8
+    unknown_cost: 4.0
+    proximity_cost: 3.0
+    proximity_radius: 1.0
+    tolerance: 0.0001
+    max_iterations: 2000
+    max_cells: 2500
+    pose_timeout: 1.0
+    map_timeout: 0.0
+    replan_period: 0.5
+mdp_follower:
+  ros__parameters:
+    max_speed: 0.12
+    max_angular: 0.5
+    waypoint_tolerance: 0.08
+    turn_threshold: 0.35
+    pose_timeout: 0.7
+    path_timeout: 2.0
+    enabled: true
+    cmd_topic: /drive_controller/cmd_vel
+    base_frame: base_footprint

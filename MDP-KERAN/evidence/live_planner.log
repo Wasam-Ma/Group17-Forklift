@@ -1,0 +1,4 @@
+[INFO] [1794230331.185890946] [mdp_planner]: planning: map changed
+[INFO] [1794230331.275146621] [mdp_planner]: planning: goal changed
+[INFO] [1794230331.588636873] [mdp_planner]: stale_pose
+[INFO] [1794230334.373170303] [mdp_planner]: success

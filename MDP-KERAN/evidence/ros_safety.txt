@@ -1,0 +1,7 @@
+[INFO] [1794230257.473452196] [mdp_follower]: tracking
+[INFO] [1794230259.128281009] [mdp_follower]: stale_input
+PASS stale-pose watchdog
+[INFO] [1794230259.528321976] [mdp_follower]: no_path
+PASS empty-path stop
+[INFO] [1794230259.828272487] [mdp_follower]: missing_tf
+PASS missing-TF stop
