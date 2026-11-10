@@ -1,0 +1,14 @@
+Compatibility copy: /home/ir/桌面/MDP-KERAN/local_integration/forklift
+Starting >>> group17_forklift
+Finished <<< group17_forklift [0.62s]
+
+Summary: 1 package finished [0.81s]
+Source this before launching: /home/ir/桌面/MDP-KERAN/local_integration/forklift/install/setup.bash
+Starting >>> group17_localisation
+Finished <<< group17_localisation [0.16s]
+
+Summary: 1 package finished [0.35s]
+Starting >>> mdp_keran
+Finished <<< mdp_keran [1.92s]
+
+Summary: 1 package finished [2.11s]

@@ -1,0 +1,47 @@
+{
+  "repository": "https://github.com/Wasam-Ma/Group17-Forklift",
+  "branch": "sushma-localisation-slam",
+  "commit": "3ba6fa298aa2ef6d7e1377940ce4ba2c6af71b25",
+  "download_date": "2026-11-11",
+  "files": [
+    {
+      "file": "improved_test_map.pgm",
+      "git_blob_sha": "696c30074d13ac124a36d45ed6a0f34c4ce7b69e",
+      "sha256": "f494e0ec0c4821d8c9d376b3e98d900c4c2bffbbea737c4747a3a3be46af07a9",
+      "bytes": 12877
+    },
+    {
+      "file": "improved_test_map.yaml",
+      "git_blob_sha": "ee4f809178d3f43f7fc4797dad9f7356f655aa51",
+      "sha256": "eab229c437ef1496d66e332bc7c90a002a76a847c73fbb0420f51a937c6900d1",
+      "bytes": 139
+    },
+    {
+      "file": "test_map.pgm",
+      "git_blob_sha": "416e326b21694b566e68c605fb1f0d155392f90c",
+      "sha256": "8d5a669b8d539bd298c54823d6721e27c7d1e1b062c0fd53edb1330d4de820bd",
+      "bytes": 12759
+    },
+    {
+      "file": "test_map.yaml",
+      "git_blob_sha": "22b43de89957a354a702927d7b669065374ca41c",
+      "sha256": "0d92722da203fa90d39ce85456b47ab95338c27c763163e2a329d4cea80620f0",
+      "bytes": 130
+    },
+    {
+      "file": "reference/pallet_annotations.py",
+      "remote_path": "src/group17_localisation/scripts/pallet_annotations.py",
+      "git_blob_sha": "2da3ecf729c975d5928df72e1d7b10ee52b5fbe2",
+      "sha256": "87e9d8edcf66087eb3ad3fd8dacf45594cf0c0ef4bb9bd830eea7cfbbeb57811",
+      "bytes": 3243
+    },
+    {
+      "file": "reference/pallet_annotations.rviz",
+      "remote_path": "pallet_annotations.rviz",
+      "git_blob_sha": "157785e4c74bfad5a7c20d07cd1f22995d93a510",
+      "sha256": "85f219af97ba010c4e848f340e60b6d340f283b5dd5a1c95fed2b3927e6aaa79",
+      "bytes": 7861
+    }
+  ],
+  "remote_operations": "GET only"
+}

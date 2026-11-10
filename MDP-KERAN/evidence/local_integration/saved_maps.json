@@ -1,0 +1,34 @@
+[
+  {
+    "map": "improved_test_map.yaml",
+    "original_shape": [
+      118,
+      109
+    ],
+    "unknown_cells": 9817,
+    "factor": 3,
+    "planning_shape": [
+      40,
+      37
+    ],
+    "traversable_centers": 0,
+    "radius_m": 1.03,
+    "allow_unknown": false
+  },
+  {
+    "map": "test_map.yaml",
+    "original_shape": [
+      118,
+      108
+    ],
+    "unknown_cells": 12020,
+    "factor": 3,
+    "planning_shape": [
+      40,
+      36
+    ],
+    "traversable_centers": 0,
+    "radius_m": 1.03,
+    "allow_unknown": false
+  }
+]

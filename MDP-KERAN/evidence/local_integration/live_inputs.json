@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "counts": {
+    "scan": 128,
+    "odom": 319,
+    "filtered": 384,
+    "map": 4,
+    "commands": 528
+  },
+  "state": {
+    "nonzero_commands": 0,
+    "tf_map_base": 1,
+    "planner_status": "waiting_for_goal",
+    "map_frame": "map",
+    "map_shape": [
+      118,
+      108
+    ],
+    "resolution": 0.05000000074505806
+  },
+  "seconds": 30.001734623000175,
+  "limitation": "Stationary input/TF integration only; no navigation or loaded validation"
+}

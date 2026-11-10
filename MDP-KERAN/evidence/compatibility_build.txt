@@ -1,0 +1,6 @@
+Compatibility copy: /tmp/keran-forklift-buildcheck
+Starting >>> group17_forklift
+Finished <<< group17_forklift [3.29s]
+
+Summary: 1 package finished [3.69s]
+Source this before launching: /tmp/keran-forklift-buildcheck/install/setup.bash

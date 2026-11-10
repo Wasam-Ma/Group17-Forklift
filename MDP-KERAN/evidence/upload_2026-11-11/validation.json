@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-11",
+  "unit_tests": "68 passed",
+  "scope": "MDP-KERAN only",
+  "candidate_a_approved": false,
+  "candidate_b_approved": false,
+  "integration_evidence": "Previously captured handoff, Gazebo and synthetic normal/failure runs; not re-run for upload",
+  "unverified": "Team agreed pre-docking route; map alignment, coverage, actual starting pose and ArUco visibility"
+}

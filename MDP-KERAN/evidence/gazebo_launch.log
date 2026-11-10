@@ -1,0 +1,746 @@
+[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-07/new-chat/work/forklift-jazzy/ros-log/2026-11-09-21-17-11-000058-ir-PC-19
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Generated simulation files: /tmp/group17_forklift_6xmfjhku
+[INFO] [gazebo-1]: process started with pid [25]
+[INFO] [robot_state_publisher-2]: process started with pid [26]
+[INFO] [parameter_bridge-3]: process started with pid [27]
+[INFO] [parameter_bridge-4]: process started with pid [29]
+[INFO] [create-5]: process started with pid [30]
+[robot_state_publisher-2] [INFO] [1794230231.587689303] [robot_state_publisher]: Robot initialized
+[parameter_bridge-3] [INFO] [1794230231.657725170] [forklift_clock_bridge]: Creating GZ->ROS Bridge: [/world/forklift_world/clock (gz.msgs.Clock) -> /world/forklift_world/clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[gazebo-1] Error opening log file: /home/ir/.gz/auto_default.log
+[gazebo-1] Error opening log file: /home/ir/.gz/auto_default.log
+[gazebo-1] [1;33m[Wrn] [Filesystem.cc:50] [0m[1;33mFailed common::[0m[1;33mcreateDirectories[0m[1;33m (ec: [0m[1;33mgeneric[0m[1;33m:[0m[1;33m30[0m[1;33m [0m[1;33mRead-only file system[0m[1;33m)[0m
+[gazebo-1] Error opening log file: /home/ir/.gz/sim/log/2026-11-09T21:17:11.785533141/server_console.log
+[gazebo-1] [1;32m[Msg] [0m[1;32mReceived world [[0m[1;32m/tmp/group17_forklift_6xmfjhku/world.sdf[0m[1;32m] from the GUI.[0m[1;32m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/tmp/group17_forklift_6xmfjhku/world.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/forklift_world/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/forklift_world/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/forklift_world/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/forklift_world/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/forklift_world/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/forklift_world/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/forklift_world[0m[1;32m/control], [[0m[1;32m/world/forklift_world[0m[1;32m/control/state] and [[0m[1;32m/world/forklift_world[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[create-5] [INFO] [1794230232.323848335] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[INFO] [create-5]: process has finished cleanly [pid 30]
+[INFO] [spawner-6]: process started with pid [128]
+[parameter_bridge-4] [INFO] [1794230232.694042071] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794230232.701591751] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794230232.703698553] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera1/image_raw (gz.msgs.Image) -> /camera1/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794230232.705183225] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera1/camera_info (gz.msgs.CameraInfo) -> /camera1/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794230232.706611471] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera2/image_raw (gz.msgs.Image) -> /camera2/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794230232.707691612] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera2/camera_info (gz.msgs.CameraInfo) -> /camera2/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mforklift_world[0m[1;32m] ini[1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/home/ir/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32m3D View[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMinimalScene[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity Context Menu[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityContextMenuPlugin[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityContextMenuPlugin.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mInteractiveViewControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libInteractiveViewControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCamera tracking[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCameraTracking[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libCameraTracking.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/forklift_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mMarker Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMarkerManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMarkerManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSelect entities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSelectEntities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSelectEntities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSpawn[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSpawn[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSpawn.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as transparent service on [[0m[1;32m/gui/view/transparent[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as wireframes service on [[0m[1;32m/gui/view/wireframes[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView center of mass service on [[0m[1;32m/gui/view/com[0m[1;32m][0m[1;32m[0m
+[spawner-6] [INFO] [1794230232.902395465] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/ComponentInspector.qml:251:3: QML Dialog: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView inertia service on [[0m[1;32m/gui/view/inertia[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView collisions service on [[0m[1;32m/gui/view/collisions[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/forklift_world/control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/forklift_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/forklift_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld stats[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldStats[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldStats.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mShapes[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mShapes[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libShapes.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mLights[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mLights[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libLights.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mTransform control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mTransformControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libTransformControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mScreenshot service on [[0m[1;32m/gui/screenshot[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScreenshot[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mScreenshot[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libScreenshot.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCopy/Paste[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCopyPaste[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libCopyPaste.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mComponent inspector[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentInspector.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrentialized with [[0m[1;32mphysics[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:/tmp/group17_forklift_6xmfjhku/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:/tmp/group17_forklift_6xmfjhku/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="lidar"]/lidar/noise[@type="gaussian"]:/tmp/group17_forklift_6xmfjhku/forklift.urdf:L0]: XML Attribute[type] in element[noise] not defined in SDF.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="camera1"]/gz_frame_id:/tmp/group17_forklift_6xmfjhku/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="fork_carriage_link"]/sensor[@name="camera2"]/gz_frame_id:/tmp/group17_forklift_6xmfjhku/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1794230234.009320147] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1794230234.041605457] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1794230234.041700235] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1794230234.051291063] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1794230234.051418824] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [1;33m[GUI] [Wrn] [Ogre2RenderTarget.cc:668] [0m[1;33mAnti-aliasing level of '[0m[1;33m[0m[1;33m' [0m[1;33mis not supported; valid FSAA levels are: [0m[1;33m[ 0 4 ][0m[1;33m. Setting to 1[0m[1;33m[0m
+[gazebo-1] [INFO] [1794230234.186794749] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1794230234.186896901] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1794230234.191759477] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1794230234.191853734] [gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1794230234.191864224] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794230234.191869774] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.191877929] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794230234.191886676] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.191893709] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794230234.191896975] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.191944274] [gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1794230234.191953081] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794230234.191956748] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.191960645] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794230234.191968239] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.191971816] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794230234.191974942] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.191985331] [gz_ros_control]: Loading joint: fork_lift_joint
+[gazebo-1] [INFO] [1794230234.191989409] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794230234.191992665] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.191996252] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794230234.191999939] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.192002985] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794230234.192005880] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.192014857] [gz_ros_control]: Loading joint: caster_swivel_joint
+[gazebo-1] [INFO] [1794230234.192018133] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794230234.192021319] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.192024515] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794230234.192027771] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.192030807] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794230234.192036969] [gz_ros_control]: Loading joint: caster_wheel_joint
+[gazebo-1] [INFO] [1794230234.192040275] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794230234.192043371] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794230234.192047478] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794230234.192050905] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794230234.192054662] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794230234.192102562] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1794230234.192107611] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1794230234.192111268] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1794230234.192199614] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-1] [WARN] [1794230234.192216035] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1794230234.192276058] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1794230234.192384402] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-1] [INFO] [1794230234.192396625] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1794230234.192401925] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1794230234.192406824] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1794230234.192414048] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1794230234.192468480] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-1] [WARN] [1794230234.192689856] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1794230234.192712559] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [INFO] [1794230234.420827532] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1794230234.420936357] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1794230234.437416401] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/group17_forklift_6xmfjhku/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-6] [INFO] [1794230234.490236651] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1794230234.496125968] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1794230234.496572177] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1794230234.516604653] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [WARN] [1794230236.100882340] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-1] tly tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity tree[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityTree[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityTree.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing server control service [[0m[1;32m/server_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to service on [[0m[1;32m/gui/move_to[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow service on [[0m[1;32m/gui/follow[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking topic on [[0m[1;32m/gui/track[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking status topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to pose service on [[0m[1;32m/gui/move_to/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera pose topic advertised on [[0m[1;32m/gui/camera/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow offset service on [[0m[1;32m/gui/follow/offset[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L139]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L174]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="camera1"]/gz_frame_id:<data-string>:L195]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="fork_carriage_link"]/sensor[@name="camera2"]/gz_frame_id:<data-string>:L479]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[gazebo-1] [INFO] [1794230238.559880518] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1794230238.581233338] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-6]: process has finished cleanly [pid 128]
+[INFO] [spawner-7]: process started with pid [210]
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/forklift_world/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/forklift_world/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/forklift_world/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[spawner-7] [INFO] [1794230239.892592843] [spawner_drive_controller]: Setting controller param "params_file" to "['/tmp/group17_forklift_6xmfjhku/controllers.yaml']" for drive_controller
+[gazebo-1] [INFO] [1794230239.915852348] [controller_manager]: Loading controller : 'drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1794230239.915955522] [controller_manager]: Loading controller 'drive_controller'
+[gazebo-1] [INFO] [1794230239.938715348] [controller_manager]: Controller 'drive_controller' node arguments: --ros-args --params-file /tmp/group17_forklift_6xmfjhku/controllers.yaml -p use_sim_time:=true --params-file /tmp/group17_forklift_6xmfjhku/controllers.yaml --param use_sim_time:=true 
+[spawner-7] [INFO] [1794230239.994137794] [spawner_drive_controller]: Loaded drive_controller
+[gazebo-1] [INFO] [1794230239.997360715] [controller_manager]: Configuring controller: 'drive_controller'
+[gazebo-1] [INFO] [1794230240.037892135] [controller_manager]: Activating controllers: [ drive_controller ]
+[gazebo-1] [INFO] [1794230240.047268069] [controller_manager]: Successfully switched controllers!
+[spawner-7] [INFO] [1794230240.063919577] [spawner_drive_controller]: Configured and activated drive_controller
+[INFO] [spawner-7]: process has finished cleanly [pid 210]
+[INFO] [spawner-8]: process started with pid [225]
+[gazebo-1] [WARN] [1794230241.162051739] [drive_controller]: Velocity command timed out. Braking.
+[spawner-8] [INFO] [1794230241.362188720] [spawner_lift_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1794230241.647627824] [spawner_lift_controller]: Setting controller param "params_file" to "['/tmp/group17_forklift_6xmfjhku/controllers.yaml']" for lift_controller
+[gazebo-1] [INFO] [1794230241.667288201] [controller_manager]: Loading controller : 'lift_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-1] [INFO] [1794230241.667347102] [controller_manager]: Loading controller 'lift_controller'
+[gazebo-1] [INFO] [1794230241.679770797] [controller_manager]: Controller 'lift_controller' node arguments: --ros-args --params-file /tmp/group17_forklift_6xmfjhku/controllers.yaml -p use_sim_time:=true --params-file /tmp/group17_forklift_6xmfjhku/controllers.yaml --param use_sim_time:=true 
+[spawner-8] [INFO] [1794230241.742340195] [spawner_lift_controller]: Loaded lift_controller
+[gazebo-1] [INFO] [1794230241.746984189] [controller_manager]: Configuring controller: 'lift_controller'
+[gazebo-1] [INFO] [1794230241.747154229] [lift_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1794230241.747205095] [lift_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1794230241.747235302] [lift_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1794230241.757895040] [lift_controller]: Action status changes will be monitored at 10.00 Hz.
+[gazebo-1] [INFO] [1794230241.805279970] [lift_controller]: Setting initial scaling factor to 1.000000
+[gazebo-1] [INFO] [1794230241.805345483] [lift_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-1] [INFO] [1794230241.821287556] [controller_manager]: Activating controllers: [ lift_controller ]
+[gazebo-1] [INFO] [1794230241.827927835] [controller_manager]: Successfully switched controllers!
+[spawner-8] [INFO] [1794230241.847976382] [spawner_lift_controller]: Configured and activated lift_controller
+[INFO] [spawner-8]: process has finished cleanly [pid 225]
+[gazebo-1] [WARN] [1794230242.981420658] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230245.036079251] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230246.857699668] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230248.802945334] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230250.577726047] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230255.852619276] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230258.060004697] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230259.909726419] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230261.817235045] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230263.596104325] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230265.444782320] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230267.368791992] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230269.472150286] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230271.427351208] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230273.751159016] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230275.832913403] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230278.041835622] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230280.030692452] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230282.495741359] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230284.986280176] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230287.470974012] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230289.734793024] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230291.976590025] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230293.989964375] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230295.925772517] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230297.897763957] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230299.813299329] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230302.226582146] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230304.175507530] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230305.997502377] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230308.015789276] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230309.990675012] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230311.970974676] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230314.104152263] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230316.239897398] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230318.007680942] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230319.798219582] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230321.742814453] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230323.887492058] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230325.977708544] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230328.262822026] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230341.561734687] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230343.559252632] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230345.673490157] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230347.568934702] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230349.469875953] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230351.431008601] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230353.389077472] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230355.313786770] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230357.165172140] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230359.169049402] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230361.082773471] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230363.091173790] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230365.092894435] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230367.063857967] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230369.087426720] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230371.089340391] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230373.243744292] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230375.088846826] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230377.051311774] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230378.923280366] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230381.028624592] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230383.020348509] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230385.061888311] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230386.856960726] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230388.803579335] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230390.942253101] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230392.930293317] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230394.869159712] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230396.810209853] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230398.694452548] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230400.597593028] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230402.518447500] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230404.605180973] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230406.364391611] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230408.180472448] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230409.980214543] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230411.830823984] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230414.089087880] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230416.348799419] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230418.805287355] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230421.122075518] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230423.222908220] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230425.317780974] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230427.803260799] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230430.398737784] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230432.474087232] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230435.221565821] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230437.676588471] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230440.218024801] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230442.160118779] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230444.076217195] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230446.131402686] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230447.958957646] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230450.013854038] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230452.220583430] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230454.513289247] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230456.872611740] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230459.061279241] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230460.952780337] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230463.188521573] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230465.069931535] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230467.155126398] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230469.272068489] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230471.942511824] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230474.172097251] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230476.348566607] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230478.249091821] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230480.222073866] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230482.372951174] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230484.125033512] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230486.052579073] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230488.099258410] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230490.194246152] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230491.983556973] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230493.873294357] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230495.878907336] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230497.948798800] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230499.973060252] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230502.205376030] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230504.179989184] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230506.187669213] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230508.228724323] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230510.241856420] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230512.233989832] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230514.155607043] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230516.045134949] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230518.012439665] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230519.882191659] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230521.856431935] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230523.716112366] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230525.658236378] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230527.783266963] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230529.672059968] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230531.563682529] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230533.469238309] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230535.888400865] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230538.281368374] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230540.443983934] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230542.582132336] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230544.441089222] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230546.319826371] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230548.219930131] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230550.170842571] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230552.336854828] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230554.891908904] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230556.716635579] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230558.320372745] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230559.960219982] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230561.413226819] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230563.086894099] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230564.756516646] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230566.587269558] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230568.342500234] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230570.010194381] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230571.734600495] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230573.375686136] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230575.112833201] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230576.860821015] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230578.567833209] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230580.251172549] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230581.796308022] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230583.580673919] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230585.345343750] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230587.034964448] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230588.927384971] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230590.738816991] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230592.537630089] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230594.241418301] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230595.882365043] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230597.639718777] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230599.439025862] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230601.095138096] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230602.856036874] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230604.594933871] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230606.301925820] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230608.031304608] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230609.789900020] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230611.579202529] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230613.376689649] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230615.266631248] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230616.939615786] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230618.751483963] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230620.536530500] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230622.218357190] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230623.994620099] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230625.799624177] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230627.476673345] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230629.136363642] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230630.877964613] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230632.681673861] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230634.219423515] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230636.020324050] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230637.717224398] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230639.446118647] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230641.340348165] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230643.162119560] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230645.035306308] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230646.803966566] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230648.436590198] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230650.205790627] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230652.103623329] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230653.767035965] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230655.527065383] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230657.146971603] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230658.788795349] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230660.503875654] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230662.232028762] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230664.001834340] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230665.726848372] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230667.467403007] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230669.276650820] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230671.083641210] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230672.812500122] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230674.481480099] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230676.251976398] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230677.955498960] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230679.729954775] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230681.316042731] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230683.015843866] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230684.747482703] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230686.423328532] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230688.134206323] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230689.869692778] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230691.603464029] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230693.377904786] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230695.012327978] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230696.786374855] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230698.648587244] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230700.413676343] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230702.303433820] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230704.101529537] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230705.748840133] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230707.475004442] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230709.247786853] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230710.851109793] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230712.574789092] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230714.160422003] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230715.857368068] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230717.542176722] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230719.462481283] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230721.025848896] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230722.825214191] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230724.444188960] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230726.219002216] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230728.003131852] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230729.741232096] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230731.450596928] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230733.135992401] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230734.914709946] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230736.724727032] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230738.534203997] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230740.481506220] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230742.006001279] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230743.606206020] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230745.044726196] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230746.559525052] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230748.022858770] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230749.297532421] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230750.763840693] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230752.318533937] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230753.807879239] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230755.216486712] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230756.727095577] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230758.260917630] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230759.652197441] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230761.090565028] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230762.585106412] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230763.956197478] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230765.454618231] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230766.842168699] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230768.258532154] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230769.662469364] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230771.062647828] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230772.702168878] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230774.242480778] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230776.202835742] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230778.424788676] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230780.105080040] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230781.833796447] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230783.419387442] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230785.456832285] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230787.265034059] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230789.115235787] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230790.883659549] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230792.765670794] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230794.465120679] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230796.230144045] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230797.859016878] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230799.738071540] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230802.082465781] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230804.166614996] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230807.060063035] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230808.922595123] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230810.768519723] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230812.477828986] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230814.210777553] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230815.809357909] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230817.446834639] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230819.005841460] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230820.646969661] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230822.338381560] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230824.050818192] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230825.771568406] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230827.387291712] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230829.013223177] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230830.697029932] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230832.404976463] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230833.977510203] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230835.686889209] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230837.468841362] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230839.080062643] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230840.782054426] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230842.455094303] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230844.096441785] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230845.635959705] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230847.305120933] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230849.016175435] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230850.711105181] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230852.329138035] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230853.952834325] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230855.689035876] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230857.213178329] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230858.898348512] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230860.657116114] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230862.356420182] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230863.973171771] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230865.713105060] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230867.446379529] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230869.174689014] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230870.854030583] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230872.647671854] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230874.355535773] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230876.007884303] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230877.705240217] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230879.221713865] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230880.972547415] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230882.566157491] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230884.264166857] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230885.985487553] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230887.552263654] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230889.219304071] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230890.880566143] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230892.557500995] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230894.277176900] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230895.985087270] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230897.661422001] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230899.474484168] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230901.081652764] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230902.795393436] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230904.520235460] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230906.150518405] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230907.842975161] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230909.563316265] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230911.234316246] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230912.843213370] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230914.454288658] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230916.081454050] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230917.756277633] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230919.455656726] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230921.166998285] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230922.803736614] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230924.571193258] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230926.258950820] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230927.930068198] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230929.538649915] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230931.333702526] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230933.102959429] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230934.756768728] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230936.475098604] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230938.063807615] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230939.651602959] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230941.268787433] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230942.946076170] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230944.578739942] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230946.261871315] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230947.933027798] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230949.662090276] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230951.381274923] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230952.982546903] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230954.652136910] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230956.402288404] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230958.033007320] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230959.792856929] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230961.411702839] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230962.994926501] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230964.728640036] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230966.455236076] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230968.170204027] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230969.808954426] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230971.421111362] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230973.122598644] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230974.894643773] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230976.609992558] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230978.342511602] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230980.001825562] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230981.650819697] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230983.402682508] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230985.177717957] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230986.697230628] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230988.388425035] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230990.129039711] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230991.853718531] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230993.476139512] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230995.005571250] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230996.549777918] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230998.173255194] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794230999.800200305] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231001.379763474] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231003.036195883] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231004.667475963] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231006.443769416] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231008.254858008] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231009.912015356] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231011.548094433] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231013.199074367] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231015.359550689] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231017.411016725] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231019.295912413] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231020.927664308] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231022.642925566] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231024.425022765] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231026.456073979] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231028.097994352] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231030.274256504] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231032.269431394] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231033.977467889] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231035.923709433] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231037.884891397] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231039.661341355] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231041.562855075] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231043.268790120] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231045.074772141] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231046.873287398] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231048.766795653] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231050.643295610] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231052.285939933] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231053.934301490] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231055.791803678] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231057.888302095] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231059.548692578] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231061.344304796] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231063.234098530] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231065.097631558] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231067.081818234] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231069.322754314] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231071.187091588] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231073.694936920] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231077.205202782] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231079.362518995] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231081.462335817] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231083.771476277] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231085.833421534] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231088.002367647] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231090.208298405] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231092.028681159] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231093.802884253] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231095.794810050] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231097.878971875] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231099.947691663] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231101.951072401] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231104.195136592] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231106.317422241] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231108.658919372] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231110.645360699] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231112.593591762] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231114.514139107] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231116.050544303] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231117.934597594] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231119.763956463] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231121.471222893] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231123.130786607] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231124.897767881] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231126.691797703] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231128.767017078] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231130.604853273] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231132.740744235] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231134.899030748] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231137.475237921] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231139.764002285] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231141.922162020] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231143.825304621] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231145.903232056] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794231148.263879858] [drive_controller]: Velocity command timed out. Braking.
