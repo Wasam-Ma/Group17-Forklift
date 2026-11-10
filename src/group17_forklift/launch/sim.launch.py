@@ -5,7 +5,7 @@ import shlex
 import tempfile
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription, RegisterEventHandler, LogInfo, LogError, EmitEvent
+from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription, RegisterEventHandler, LogInfo, EmitEvent
 from launch.events import Shutdown
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -44,7 +44,7 @@ def setup(context):
     def after(next_action):
         def done(event,context):
             if event.returncode:
-                return [LogError(msg='Robot/controller setup failed. Review the preceding error; no success is assumed.'),EmitEvent(event=Shutdown(reason='Robot/controller setup failure'))]
+                return [LogInfo(msg='[ERROR] Robot/controller setup failed. Review the preceding error.'), EmitEvent(event=Shutdown(reason='Robot/controller setup failure'))]
             return [next_action]
         return done
     events=[RegisterEventHandler(OnProcessExit(target_action=spawn,on_exit=after(jsb))),
@@ -58,6 +58,16 @@ def setup(context):
                 parameters=[{'config_file':str(bridge),'use_sim_time':True}],output='screen'),spawn]
     if flag('rviz'):
         nodes.append(Node(package='rviz2',executable='rviz2',arguments=['-d',str(share/'rviz/forklift.rviz')],parameters=[{'use_sim_time':True}]))
+    if sensors:
+        nodes.append(
+            Node(
+                package='group17_forklift',
+                executable='aruco_node.py',
+                name='aruco_node',
+                output='screen',
+                parameters=[{'use_sim_time': True}]
+            )
+        )
     return nodes
 
 
