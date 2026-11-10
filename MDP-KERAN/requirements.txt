@@ -1,3 +1,6 @@
 # Only offline figures and the test reporter need these packages.
 matplotlib>=3.6
 pytest>=7
+# Saved-map auditing only; the planner itself remains standard-library Python.
+Pillow>=9
+PyYAML>=6

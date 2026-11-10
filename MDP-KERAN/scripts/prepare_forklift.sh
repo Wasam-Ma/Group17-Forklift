@@ -14,7 +14,8 @@ p=target/'launch/sim.launch.py'
 s=p.read_text().replace('LogInfo, LogError, EmitEvent','LogInfo, EmitEvent').replace('LogError(msg=','LogInfo(msg=')
 p.write_text(s)
 p=target/'tools/model.py'
-s=p.read_text().replace('version="1.12"','version="1.9"')
+# Harmonic cannot resolve percent-encoded non-ASCII file URIs in this model.
+s=p.read_text().replace('version="1.12"','version="1.9"').replace('.as_uri()', '.as_posix()')
 p.write_text(s)
 print('Compatibility copy:',runtime)
 PY

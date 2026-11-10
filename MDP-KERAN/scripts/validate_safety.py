@@ -19,7 +19,7 @@ def main():
     commands=[]
     driver.create_subscription(TwistStamped,'/drive_controller/cmd_vel',lambda m:commands.append((m.twist.linear.x,m.twist.angular.z)),10)
     odom=Odometry();odom.header.frame_id='odom';odom.pose.pose.orientation.w=1.0
-    path=Path();path.header.frame_id='odom';p=PoseStamped();p.pose.position.x=1.0;p.pose.orientation.w=1.0;path.poses=[p]
+    path=Path();path.header.frame_id='odom';p=PoseStamped();p.pose.position.x=1.0;p.pose.orientation.w=1.0;p.pose.orientation.w=1.0;path.poses=[p]
     def run(seconds,publish_pose=True):
         end=time.monotonic()+seconds
         while time.monotonic()<end:

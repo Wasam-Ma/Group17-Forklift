@@ -1,18 +1,30 @@
-[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-07/new-chat/work/mdp-ros-home/log/2026-11-09-21-20-33-760759-ir-PC-83
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-10-21-56-37-462157-ir-PC-100
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [fixture-1]: process started with pid [95]
-[INFO] [planner-2]: process started with pid [96]
-[INFO] [follower-3]: process started with pid [97]
-[follower-3] [INFO] [1794230435.162803398] [mdp_follower]: no_path
-[planner-2] [INFO] [1794230435.464381826] [mdp_planner]: planning: map changed
-[planner-2] [INFO] [1794230435.474180794] [mdp_planner]: planning: goal changed
-[planner-2] [INFO] [1794230436.322204715] [mdp_planner]: success
-[follower-3] [INFO] [1794230436.332007018] [mdp_follower]: tracking
+[INFO] [fixture-1]: process started with pid [110]
+[INFO] [planner-2]: process started with pid [111]
+[INFO] [follower-3]: process started with pid [112]
+[follower-3] [INFO] [1794318998.464773915] [mdp_follower]: waiting_for_path
+[follower-3] [INFO] [1794318998.516281437] [mdp_follower]: no_path
+[planner-2] [INFO] [1794318998.583432129] [mdp_planner]: planning: map changed
+[planner-2] [INFO] [1794318998.586624337] [mdp_planner]: Map 24x20 -> 24x20, factor=1, resolution=0.250m, inflation=0.377m
+[planner-2] [INFO] [1794318998.587334324] [mdp_planner]: planning: goal changed
+[planner-2] [INFO] [1794318999.053766546] [mdp_planner]: success
+[follower-3] [INFO] [1794318999.066709661] [mdp_follower]: tracking
+[planner-2] [INFO] [1794319019.451820005] [mdp_planner]: planning: off path
+[follower-3] [INFO] [1794319019.466869499] [mdp_follower]: no_path
+[planner-2] [INFO] [1794319019.555656513] [mdp_planner]: success
+[follower-3] [INFO] [1794319019.566808491] [mdp_follower]: tracking
+[planner-2] [INFO] [1794319019.951579794] [mdp_planner]: planning: off path
+[follower-3] [INFO] [1794319019.967410203] [mdp_follower]: no_path
+[planner-2] [INFO] [1794319020.041404608] [mdp_planner]: success
+[follower-3] [INFO] [1794319020.067026252] [mdp_follower]: tracking
+[follower-3] [INFO] [1794319031.716769619] [mdp_follower]: aligning_goal
+[follower-3] [INFO] [1794319035.316931058] [mdp_follower]: stopped
+[follower-3] [INFO] [1794319035.317599195] [mdp_follower]: docking_ready
 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
-[follower-3] [INFO] [1794230468.331593863] [mdp_follower]: goal_reached
 [INFO] [follower-3]: sending signal 'SIGINT' to process[follower-3]
 [INFO] [planner-2]: sending signal 'SIGINT' to process[planner-2]
 [INFO] [fixture-1]: sending signal 'SIGINT' to process[fixture-1]
-[INFO] [fixture-1]: process has finished cleanly [pid 95]
-[INFO] [planner-2]: process has finished cleanly [pid 96]
-[INFO] [follower-3]: process has finished cleanly [pid 97]
+[INFO] [fixture-1]: process has finished cleanly [pid 110]
+[INFO] [planner-2]: process has finished cleanly [pid 111]
+[INFO] [follower-3]: process has finished cleanly [pid 112]

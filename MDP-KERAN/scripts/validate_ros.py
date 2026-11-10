@@ -55,15 +55,16 @@ def run_case(scenario):
         if scenario=='unreachable':
             assert not planned
             mark=time.monotonic()
+            # Latched status can arrive before the volatile command endpoint matches.
+            assert spin_until(node,lambda:any(t>mark for t,_,_ in node.commands),5.0), 'No stop command received'
             spin_until(node,lambda:False,1.0)
             assert all(v==0 and w==0 for t,v,w in node.commands if t>mark)
-            assert any(t>mark for t,_,_ in node.commands)
         else:
             assert planned
-            assert spin_until(node,lambda:node.follower=='goal_reached',75), (scenario,node.follower,node.trace[-1:])
+            assert spin_until(node,lambda:node.follower=='docking_ready',75), (scenario,node.follower,node.trace[-1:])
             assert abs(node.trace[-1][0]-2.125)<0.12 and abs(node.trace[-1][1]-0.125)<0.12
         result=dict(scenario=scenario,status=node.status,path=planned,trajectory=node.trace,
-                    reached=node.follower=='goal_reached',commands=len(node.commands),passed=True)
+                    reached=node.follower=='docking_ready',commands=len(node.commands),passed=True)
         print(json.dumps({k:v for k,v in result.items() if k not in ('path','trajectory')}),flush=True)
         return result
     finally:

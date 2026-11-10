@@ -14,7 +14,7 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile,DurabilityPolicy,ReliabilityPolicy,qos_profile_sensor_data
 from nav_msgs.msg import OccupancyGrid,Odometry,Path as RosPath
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped,TwistStamped
 from std_msgs.msg import String
 from sensor_msgs.msg import Image
 
@@ -22,10 +22,11 @@ from sensor_msgs.msg import Image
 def main():
     out=Path(__file__).resolve().parents[1]/'evidence'
     rclpy.init();node=Node('live_forklift_validator')
-    trace=[];paths=[];state={};camera=[]
+    trace=[];paths=[];state={};camera=[];commands=[]
     durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
     node.create_subscription(Odometry,'/drive_controller/odom',lambda m:trace.append((m.pose.pose.position.x,m.pose.pose.position.y)),qos_profile_sensor_data)
     node.create_subscription(String,'/mdp/follower_status',lambda m:state.update(follower=m.data),10)
+    node.create_subscription(TwistStamped,'/drive_controller/cmd_vel',lambda m:commands.append((time.monotonic(),m.twist.linear.x,m.twist.angular.z)),10)
     node.create_subscription(String,'/mdp/status',lambda m:state.update(planner=m.data),durable)
     node.create_subscription(RosPath,'/mdp/path',lambda m:paths.append([(p.pose.position.x,p.pose.position.y) for p in m.poses]),durable)
     node.create_subscription(Image,'/camera2/image_raw',lambda m:camera.append(m) if len(camera)<1 else None,qos_profile_sensor_data)
@@ -52,13 +53,18 @@ def main():
         grid.info.origin.position.x=-2.05;grid.info.origin.position.y=-2.05;grid.info.origin.orientation.w=1.0
         grid.data=[100 if 1.25<=(-2.0+0.1*x)<=1.85 and abs(-2.0+0.1*y)<=0.4 else 0 for y in range(40) for x in range(40)]
         map_pub.publish(grid)
-        goal=PoseStamped();goal.header.frame_id='odom';goal.pose.position.x=0.2;goal.pose.orientation.w=1.0
+        goal=PoseStamped();goal.header.frame_id='odom';goal.pose.position.x=-0.2;goal.pose.orientation.w=1.0
         goal_pub.publish(goal)
-        assert wait(lambda:state.get('follower')=='goal_reached',100),state
-        result=dict(passed=True,planner=state.get('planner'),final_odom=trace[-1],goal=[0.2,0.0],trajectory=trace,
+        assert wait(lambda:state.get('follower')=='docking_ready',100),state
+        # Allow transport delivery of the final stop, then verify complete silence.
+        wait(lambda:False,.3)
+        released_count=len(commands)
+        wait(lambda:False,2.)
+        assert len(commands)==released_count,'Follower still publishing after docking_ready'
+        result=dict(passed=True,post_release_follower_publications=0,planner=state.get('planner'),final_odom=trace[-1],goal=[-0.2,0.0,0.0],trajectory=trace,
                     path=next((p for p in reversed(paths) if p),[]),map='artificial local map with pallet proxy, frame=odom',
                     limitation='Short unladen tracking only; no SLAM, obstacle-detour or pickup validation in Gazebo')
-        assert abs(trace[-1][0]-0.2)<0.05 and abs(trace[-1][1])<0.05
+        assert abs(trace[-1][0]+0.2)<0.05 and abs(trace[-1][1])<0.05
         (out/'gazebo_tracking.json').write_text(json.dumps(result,indent=2))
         print('PASS live Gazebo MDP + follower: final odometry',trace[-1],flush=True)
         import matplotlib
@@ -67,7 +73,7 @@ def main():
         fig,ax=plt.subplots(figsize=(7,4))
         ax.plot(*zip(*trace),label='Actual forklift odometry')
         ax.plot(*zip(*result['path']),'o--',label='MDP waypoints')
-        ax.scatter([0.2],[0],marker='*',s=120,label='Goal')
+        ax.scatter([-0.2],[0],marker='*',s=120,label='Goal')
         ax.set(xlabel='odom x (m)',ylabel='odom y (m)',title='Gazebo forklift: short unladen closed-loop tracking')
         ax.axis('equal');ax.legend();ax.grid(alpha=0.3);fig.tight_layout()
         fig.savefig(out/'gazebo_tracking.png',dpi=180)

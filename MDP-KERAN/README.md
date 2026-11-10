@@ -1,3 +1,7 @@
+Pre-docking candidates and downloaded maps: [PRE_DOCKING_REVIEW.md](PRE_DOCKING_REVIEW.md).
+
+Latest control-handoff update: see [DOCKING_HANDOFF.md](DOCKING_HANDOFF.md). Local SLAM integration: [LOCAL_INTEGRATION.md](LOCAL_INTEGRATION.md).
+
 # MDP-KERAN — first runnable handoff
 
 This package adds ROS interfaces and a differential-drive waypoint follower to the validated standalone MDP. No GitHub upload has been performed. Code comments and docstrings are in English.
@@ -80,8 +84,8 @@ python3 offline/validate_mdp.py
 | Origin | Position of grid corner, not cell centre; planar yaw supported; tilted maps rejected |
 | World conversion | Cell centre = origin + yaw rotation × `((x+0.5)r,(y+0.5)r)` |
 | Start | Latest odometry pose or optional PoseStamped input; transformed into map frame, then floored to a cell |
-| Goal | `PoseStamped` on `/goal_pose`, transformed and snapped to its cell centre |
-| Goal orientation | Included in the final Path pose; final yaw alignment is NOT executed by this follower |
+| Goal | `PoseStamped` on `/goal_pose`, transformed into the map frame; cell-center route ends at the exact requested position |
+| Goal orientation | Final yaw is aligned before publishing docking_ready and releasing control |
 | Actions | 8 neighbours; intended move 0.8, adjacent angular directions 0.1 each |
 | Invalid actions | Intended collision, boundary crossing and diagonal corner cutting are excluded; slip collisions stay in place |
 | Terminal reward | Enter goal +100, terminal V=0; normal step −1; collision −100; goal/collision replaces step reward |
@@ -99,11 +103,11 @@ A* has `cost_mode='steps'` for the deterministic p=1, gamma=1 correctness compar
 | Planner input | `/drive_controller/odom` | Odometry | Default live pose; Best Effort compatible |
 | Planner input (alternative) | `/mdp/pose` | PoseStamped | Enable with `pose_source:=pose`; follower still requires forklift odometry |
 | Planner input | `/goal_pose` | PoseStamped | Target; publish once after planner starts |
-| Planner output | `/mdp/path` | nav_msgs/Path | Ordered world-coordinate cell centres, correct frame and current stamp; latched and refreshed |
+| Planner output | `/mdp/path` | nav_msgs/Path | Ordered world-coordinate cell centres plus exact goal endpoint; correct frame/stamp; latched and refreshed |
 | Planner output | `/mdp/status` | std_msgs/String | success, blocked_route, invalid_start/goal, stale_pose/map, input_or_tf_error, not_converged, policy_cycle, waiting/planning states |
 | Follower input | `/mdp/path`, `/drive_controller/odom` | Path, Odometry | Ordered route and actual robot pose |
 | Follower output | `/drive_controller/cmd_vel` | TwistStamped | `base_footprint`; linear.x, angular.z, simulation-time stamp |
-| Follower output | `/mdp/follower_status` | String | tracking, goal_reached, no_path, stale_input, missing_tf, disabled |
+| Follower output | `/mdp/follower_status` | String | tracking, aligning_goal, docking_ready, control_released, no_path, stale_input, missing_tf, disabled |
 
 The task manager must subscribe to `/mdp/status` and decide retry/abort. This handoff supplies the blocked-route signal; a task-manager state machine is not included. A new map/goal first clears the previous route; map updates and deviation outside the planned cell sequence trigger a fresh solve. Same-map timestamp refreshes do not restart solving. Non-success results remain empty, so the follower cannot continue an old route.
 
@@ -113,15 +117,15 @@ Planner and follower use TF to reconcile map and odom frames, querying the lates
 
 The follower rotates toward each waypoint, then advances with bounded proportional speed and heading correction. It processes waypoints in order without smoothing across obstacles. It is a simple rotate-and-track baseline, not Nav2, MPC or an obstacle-reactive controller.
 
-Default production limits: 0.12 m/s, 0.5 rad/s (below the forklift's 0.4/0.7 interface limits). Default waypoint tolerance 0.08 m. Synthetic tests use 0.35 m/s to shorten test duration. Stale odometry (0.7 s), stale path (2 s), empty path or missing TF results in repeated zero commands. A steady-clock control timer keeps the watchdog active when simulated time pauses. The forklift also has its own 0.5 simulated-second command timeout.
+Default production limits: 0.12 m/s, 0.5 rad/s (below the forklift's 0.4/0.7 interface limits). Default waypoint tolerance 0.08 m. Synthetic tests use 0.35 m/s to shorten test duration. While navigation owns control, stale odometry (0.7 s), stale path (2 s), empty path or missing TF results in repeated zero commands. At arrival the follower aligns yaw within 0.10 rad, sends a final zero and publishes docking_ready. It then stops all velocity publications until explicit SetBool reacquisition; shutdown after release is silent. See DOCKING_HANDOFF.md for the service contract. A steady-clock control timer keeps the watchdog active when simulated time pauses. The forklift also has its own 0.5 simulated-second command timeout.
 
 Edit `src/mdp_keran/config/planner.yaml` and rebuild to persist configuration. For one run:
 
 ```bash
-ros2 launch mdp_keran navigation.launch.py use_sim_time:=true algorithm:=mdp robot_radius:=0.9
+ros2 launch mdp_keran navigation.launch.py use_sim_time:=true algorithm:=mdp robot_radius:=1.03
 ```
 
-`robot_radius=0.9` is a provisional conservative test configuration, not a certified loaded footprint. Calibrate it with the team, including forks and pallet. Large grids above `max_cells=2500` are explicitly rejected; upstream conservative downsampling/local windows remain unfinished. Global re-solving blocks the planner callback, while the separate follower stops when path input expires. No real-time deadline is claimed.
+`robot_radius=1.03` is provisional for the unloaded model (approximately 0.927 m geometric bound plus 0.10 m margin). Loaded dimensions and tracking error still require calibration. ROS ingestion adds half a cell diagonal to inflation to conservatively cover straight waypoint segments. Maps are conservatively pooled to `max_cells=2500`; unknown cells are blocked by default, and partial edge blocks are occupied. Unknown traversal is an explicit exploration option (`allow_unknown:=true`), not a safety guarantee. Live configuration uses a 15 s map reception timeout; standalone node default remains 0 for static-map use. Global re-solving still blocks the planner callback; the separate follower stops when the path expires. No real-time deadline is claimed. See `LOCAL_INTEGRATION.md` for current tested status.
 
 ## 7. Using the actual forklift
 
@@ -157,7 +161,7 @@ ros2 control list_controllers
 ros2 run group17_forklift smoke_test.py --sensors --timeout 60
 ```
 
-Terminal C — short handoff test, immediately after resetting the original world to the starting pose:
+Terminal C — short unloaded tracking/release test toward odom (-0.2,0,0), immediately after resetting the original world to the starting pose:
 
 ```bash
 cd ~/桌面/MDP-KERAN

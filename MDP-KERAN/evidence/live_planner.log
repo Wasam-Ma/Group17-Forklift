@@ -1,4 +1,4 @@
-[INFO] [1794230331.185890946] [mdp_planner]: planning: map changed
-[INFO] [1794230331.275146621] [mdp_planner]: planning: goal changed
-[INFO] [1794230331.588636873] [mdp_planner]: stale_pose
-[INFO] [1794230334.373170303] [mdp_planner]: success
+[INFO] [1794318853.978441097] [mdp_planner]: planning: map changed
+[INFO] [1794318854.031190448] [mdp_planner]: Map 40x40 -> 40x40, factor=1, resolution=0.100m, inflation=1.101m
+[INFO] [1794318854.031976981] [mdp_planner]: planning: goal changed
+[INFO] [1794318854.512683015] [mdp_planner]: success

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "frame_id": "map",
+  "robot_reference_frame": "base_footprint",
+  "status": "provisional",
+  "selected_goal": null,
+  "source_commit": "3ba6fa298aa2ef6d7e1377940ce4ba2c6af71b25",
+  "map_alignment_verified": false,
+  "docking_standoff_verified": false,
+  "map_file": "maps/sushma-2026-11-11-3ba6fa29/improved_test_map.yaml",
+  "robot_radius_m": 1.03,
+  "max_cells": 2500,
+  "allow_unknown": false,
+  "model_assumptions": {
+    "pallet_pose": [1.55, 0.0, 0.0],
+    "pallet_size_xy_m": [0.6, 0.8],
+    "fork_entry_yaw_rad": 0.0,
+    "fork_tip_from_base_m": 0.9,
+    "pallet_z_m": 0.003,
+    "marker_from_pallet_m": [-0.302, 0.0, 0.070],
+    "camera_mounts": {"camera1": [0.28, 0.0, 0.8], "camera2": [0.34, 0.0, 0.116]},
+    "camera_horizontal_fov_rad": 1.2217304764,
+    "camera_image_size": [320, 240],
+    "camera_pitch_rad": 0.0,
+    "fork_lift_m": 0.0
+  },
+  "candidates": [
+    {"name": "A", "pose": [0.55, 0.0, 0.0], "aruco_visibility_verified": false},
+    {"name": "B", "pose": [0.25, 0.0, 0.0], "aruco_visibility_verified": false}
+  ]
+}

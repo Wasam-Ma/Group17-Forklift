@@ -1,5 +1,6 @@
 """ROS occupancy map and pose inputs to a latched, versioned waypoint path."""
 import math
+from dataclasses import replace
 import time
 import rclpy
 from rclpy.node import Node
@@ -10,6 +11,7 @@ from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 from .core import GridMap, Config
+from .map_adapter import prepare_grid
 from .astar import create_planner
 from .ros_utils import yaw, in_frame, odom_pose
 
@@ -19,7 +21,7 @@ class PlannerNode(Node):
         super().__init__('mdp_planner')
         defaults = dict(algorithm='mdp', map_topic='/map', odom_topic='/drive_controller/odom',
                         pose_topic='/mdp/pose', goal_topic='/goal_pose', path_topic='/mdp/path',
-                        robot_radius=0.9, occupied_threshold=65, discount=0.95,
+                        robot_radius=1.03, allow_unknown=False, occupied_threshold=65, discount=0.95,
                         intended_probability=0.8, unknown_cost=4.0, proximity_cost=3.0,
                         proximity_radius=1.0, tolerance=1e-4, max_iterations=2000,
                         max_cells=2500, pose_timeout=1.0, map_timeout=0.0,
@@ -49,6 +51,7 @@ class PlannerNode(Node):
         self.grid = self.pose = self.goal = self.result = self.engine = None
         self.frame = ''
         self.signature = None
+        self.map_error = None
         self.pose_received = self.map_received = 0.0
         self.dirty = True
         self.last_status = None
@@ -73,24 +76,36 @@ class PlannerNode(Node):
         self.map_received = time.monotonic()
         signature = (msg.header.frame_id, msg.info.width, msg.info.height, msg.info.resolution,
                      str(msg.info.origin), tuple(msg.data))
-        if signature == self.signature:
+        if signature == self.signature and self.engine is not None:
             return
         self.invalidate('planning: map changed')
         self.grid = self.engine = None
+        self.signature = None
+        self.map_error = None
         try:
-            if not msg.header.frame_id or msg.info.width*msg.info.height > self.p('max_cells'):
-                raise ValueError('Missing frame or map exceeds max_cells; downsample upstream')
+            if not msg.header.frame_id:
+                raise ValueError('Missing map frame')
             q = msg.info.origin.orientation
             if abs(q.x)>1e-6 or abs(q.y)>1e-6:
                 raise ValueError('Only planar map origins are supported')
-            self.grid = GridMap.from_flat(msg.data, msg.info.width, msg.info.height,
+            source_grid = GridMap.from_flat(msg.data, msg.info.width, msg.info.height,
                        resolution=msg.info.resolution,
                        origin=(msg.info.origin.position.x,msg.info.origin.position.y), origin_yaw=yaw(q))
+            self.grid, factor = prepare_grid(source_grid, self.p('max_cells'),
+                                             self.cfg.occupied_threshold, self.p('allow_unknown'))
             self.frame = msg.header.frame_id
-            self.engine = create_planner(self.grid, self.p('algorithm'), self.cfg)
+            # Cover the continuous segment between grid centers, not only its endpoints.
+            effective_radius = self.cfg.robot_radius + self.grid.resolution / math.sqrt(2)
+            self.engine = create_planner(self.grid, self.p('algorithm'),
+                                         replace(self.cfg, robot_radius=effective_radius))
+            self.get_logger().info(
+                f'Map {source_grid.width}x{source_grid.height} -> '
+                f'{self.grid.width}x{self.grid.height}, factor={factor}, '
+                f'resolution={self.grid.resolution:.3f}m, inflation={effective_radius:.3f}m')
             self.signature = signature
         except (ValueError, TypeError) as error:
-            self.status('invalid_map: '+str(error))
+            self.map_error = 'invalid_map: '+str(error)
+            self.status(self.map_error)
 
     def pose_cb(self, msg):
         self.pose, self.pose_received = msg, time.monotonic()
@@ -101,7 +116,7 @@ class PlannerNode(Node):
 
     def tick(self):
         if self.engine is None:
-            self.status('waiting_for_map')
+            self.status(self.map_error or 'waiting_for_map')
             return
         if self.pose is None or time.monotonic()-self.pose_received > self.p('pose_timeout'):
             self.invalidate('stale_pose')
@@ -131,12 +146,17 @@ class PlannerNode(Node):
             return
         path = Path()
         path.header.frame_id, path.header.stamp = self.frame, self.get_clock().now().to_msg()
-        for i, (x,y) in enumerate(self.result.waypoints):
+        waypoints=list(self.result.waypoints)
+        exact_goal=(goal.pose.position.x,goal.pose.position.y)
+        if math.dist(waypoints[-1],exact_goal)>1e-9:
+            # Extra half-cell-diagonal inflation covers this within-cell segment.
+            waypoints.append(exact_goal)
+        for i, (x,y) in enumerate(waypoints):
             point = PoseStamped()
             point.header = path.header
             point.pose.position.x, point.pose.position.y = x,y
-            if i+1 < len(self.result.waypoints):
-                nx,ny = self.result.waypoints[i+1]
+            if i+1 < len(waypoints):
+                nx,ny = waypoints[i+1]
                 angle = math.atan2(ny-y,nx-x)
             else:
                 angle = yaw(goal.pose.orientation)

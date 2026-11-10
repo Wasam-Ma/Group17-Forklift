@@ -1,20 +1,30 @@
-[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-07/new-chat/work/mdp-ros-home/log/2026-11-09-21-21-10-120242-ir-PC-140
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-10-21-57-16-234788-ir-PC-146
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [fixture-1]: process started with pid [152]
-[INFO] [planner-2]: process started with pid [153]
-[INFO] [follower-3]: process started with pid [154]
-[follower-3] [INFO] [1794230471.690531809] [mdp_follower]: no_path
-[planner-2] [INFO] [1794230472.111179807] [mdp_planner]: planning: map changed
-[planner-2] [INFO] [1794230472.128156662] [mdp_planner]: planning: goal changed
-[planner-2] [INFO] [1794230472.574031208] [mdp_planner]: blocked_route
-[planner-2] [INFO] [1794230473.073120771] [mdp_planner]: planning: off path
-[planner-2] [INFO] [1794230473.087473438] [mdp_planner]: blocked_route
-[planner-2] [INFO] [1794230473.569649718] [mdp_planner]: planning: off path
-[planner-2] [INFO] [1794230473.575887095] [mdp_planner]: blocked_route
+[INFO] [fixture-1]: process started with pid [156]
+[INFO] [planner-2]: process started with pid [157]
+[INFO] [follower-3]: process started with pid [158]
+[follower-3] [INFO] [1794319037.048173631] [mdp_follower]: waiting_for_path
+[follower-3] [INFO] [1794319037.100478030] [mdp_follower]: no_path
+[planner-2] [INFO] [1794319037.323981288] [mdp_planner]: planning: map changed
+[planner-2] [INFO] [1794319037.335059845] [mdp_planner]: Map 24x20 -> 24x20, factor=1, resolution=0.250m, inflation=0.377m
+[planner-2] [INFO] [1794319037.336198969] [mdp_planner]: planning: goal changed
+[planner-2] [INFO] [1794319037.589087523] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794319038.088073441] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794319038.089391910] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794319038.587897767] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794319038.589215876] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794319039.088388026] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794319039.089696496] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794319039.588532522] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794319039.591086902] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794319040.088209217] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794319040.090002030] [mdp_planner]: blocked_route
 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
 [INFO] [follower-3]: sending signal 'SIGINT' to process[follower-3]
 [INFO] [planner-2]: sending signal 'SIGINT' to process[planner-2]
 [INFO] [fixture-1]: sending signal 'SIGINT' to process[fixture-1]
-[INFO] [planner-2]: process has finished cleanly [pid 153]
-[INFO] [fixture-1]: process has finished cleanly [pid 152]
-[INFO] [follower-3]: process has finished cleanly [pid 154]
+[follower-3] [INFO] [1794319040.454146921] [mdp_follower]: stopped
+[follower-3] [INFO] [1794319040.454552151] [mdp_follower]: shutdown
+[INFO] [fixture-1]: process has finished cleanly [pid 156]
+[INFO] [planner-2]: process has finished cleanly [pid 157]
+[INFO] [follower-3]: process has finished cleanly [pid 158]

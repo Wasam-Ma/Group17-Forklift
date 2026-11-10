@@ -5,7 +5,7 @@ import unittest
 from mdp_planner import Config, GridMap, MDPPlanner
 from astar_planner import AStarPlanner
 from evaluation import policy_model, rollout, evaluate_policy, astar_feedback_policy
-from validate_mdp import deterministic_checks, test_maps
+from validate_mdp import deterministic_checks, test_maps as validation_maps
 
 
 class ValidationTests(unittest.TestCase):
@@ -33,7 +33,7 @@ class ValidationTests(unittest.TestCase):
         self.assertLess(result.residual, planner.config.tolerance)
 
     def test_boundaries_and_no_intended_collisions(self):
-        for name, (rows, start, goal) in test_maps().items():
+        for name, (rows, start, goal) in validation_maps().items():
             planner = MDPPlanner(GridMap(rows, resolution=0.5), Config(tolerance=1e-4))
             result = planner.plan(start, goal)
             if name == 'enclosed_goal':
@@ -64,7 +64,7 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(a['success'], b['status'] == 'success')
 
     def test_fixed_policy_value_and_astar_feedback(self):
-        rows, start, goal = test_maps()['obstacles_unknown']
+        rows, start, goal = validation_maps()['obstacles_unknown']
         planner = MDPPlanner(GridMap(rows, resolution=0.5))
         result = planner.plan(start, goal)
         model = policy_model(planner, result.policy, goal)

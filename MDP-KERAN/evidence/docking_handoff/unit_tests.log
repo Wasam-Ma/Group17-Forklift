@@ -1,0 +1,36 @@
+.............................[INFO] [1794318684.179381960] [mdp_follower]: waiting_for_path
+[INFO] [1794318684.180374137] [mdp_follower]: aligning_goal
+[INFO] [1794318684.180703450] [mdp_follower]: stopped
+[INFO] [1794318684.180946397] [mdp_follower]: docking_ready
+.[INFO] [1794318684.200096212] [mdp_follower]: waiting_for_path
+[INFO] [1794318684.201220963] [mdp_follower]: tracking
+[INFO] [1794318684.201503436] [mdp_follower]: stopped
+[INFO] [1794318684.201958320] [mdp_follower]: control_released
+[INFO] [1794318684.202683314] [mdp_follower]: waiting_for_path
+[INFO] [1794318684.203029008] [mdp_follower]: no_path
+[INFO] [1794318684.203640884] [mdp_follower]: tracking
+.[INFO] [1794318684.216605811] [mdp_follower]: waiting_for_path
+[INFO] [1794318684.217673443] [mdp_follower]: tracking
+[INFO] [1794318684.218028886] [mdp_follower]: stopped
+[INFO] [1794318684.218246093] [mdp_follower]: disabled
+.[INFO] [1794318684.236616029] [mdp_follower]: disabled
+.[INFO] [1794318684.250080206] [mdp_follower]: waiting_for_path
+[INFO] [1794318684.250864483] [mdp_follower]: aligning_goal
+[INFO] [1794318684.251186432] [mdp_follower]: tracking
+.[INFO] [1794318684.267009282] [mdp_follower]: waiting_for_path
+..................[INFO] [1794318684.820291536] [mdp_planner]: planning: map changed
+[INFO] [1794318684.876438615] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794318684.889989870] [mdp_planner]: planning: map changed
+[INFO] [1794318684.946119827] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794318684.947110651] [mdp_planner]: invalid_map: Invalid flat map dimensions
+[INFO] [1794318684.947589181] [mdp_planner]: planning: map changed
+[INFO] [1794318685.002142984] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794318685.016848041] [mdp_planner]: planning: map changed
+[INFO] [1794318685.074308358] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794318685.074909804] [mdp_planner]: stale_map
+.[INFO] [1794318685.094173408] [mdp_planner]: planning: map changed
+[INFO] [1794318685.148242243] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794318685.148827978] [mdp_planner]: planning: goal changed
+[INFO] [1794318685.300094003] [mdp_planner]: success
+.....
+60 passed in 3.30s

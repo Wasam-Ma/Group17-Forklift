@@ -1,50 +1,33 @@
-# First runnable handoff — 2026-11-09
+Candidate-map update (2026-11-11): PRE_DOCKING_REVIEW.md records exact upstream map copies and preliminary A/B checks; neither candidate is approved.
 
-## Running / demonstrated
+# Current local handoff — 2026-11-10
 
-- ROS 2 planner and follower run as separate nodes. `/map` and odometry produce `/mdp/path`; the follower publishes the forklift's `TwistStamped` velocity interface.
-- Open map: actual ROS nodes and synthetic kinematic robot reached the goal.
-- Obstacle detour: actual ROS nodes and synthetic kinematic robot followed a route around the obstacle and reached the goal.
-- Unreachable goal: `blocked_route`, empty path, zero velocity commands.
-- Gazebo forklift: all three controllers active; all 21 team smoke-test checks passed, including clock, odometry, joint feedback, IMU, LiDAR and both cameras.
-- An unloaded lift command reached 0.10 m according to joint feedback.
-- Live Gazebo short tracking: MDP + the new follower commanded the actual forklift. Goal odom x=0.20 m, final odom x=0.170226 m and y≈0, inside the configured 0.03 m position tolerance. Evidence uses actual forklift odometry, not synthetic feedback. Ground-truth displacement was not separately checked.
+See DOCKING_HANDOFF.md for the control contract and exact commands. No GitHub changes were submitted in this update.
 
-The Gazebo test uses an artificial local occupancy map with a pallet proxy, not SLAM. It is a short straight tracking check near spawn, not a full-world navigation or transfer demonstration. The graphics process may close when the tool session ends; use README commands to restart it.
+## Implemented and tested
 
-## Tested
+- W6: /map + robot odometry input, TF conversion, nav_msgs/Path output, conservative downsampling and a rotate-and-track follower.
+- Exact requested final goal position is appended after grid-center planning; follower aligns final yaw (0.10 rad default).
+- Natural arrival: one final zero command, docking_ready, then no velocity publications. Explicit SetBool release/acquisition is available. New maps/goals, input loss and shutdown cannot restart a released follower.
+- 60 offline/ROS callback/tracking/ownership tests passed.
+- Synthetic ROS handoff route in map frame, nonidentity map→odom TF: test goal (3.125,-0.375,pi/2), position error 0.0777 m, yaw error 0.0979 rad. Docking stub published 107 commands; follower published zero during docking. The test counted zero and nonzero publications.
+- Actual Gazebo forklift, artificial local occupancy map: short odom goal (-0.2,0,0), final odometry (-0.17163,-0.00135); no further follower publications during the two-second post-release observation. This is an unloaded test near spawn, not the agreed pallet route.
+- Stale pose, empty path and missing TF stop checks passed after the change.
+- Previous stationary SLAM/EKF/map/TF integration and saved-map auditing are recorded in LOCAL_INTEGRATION.md. Enabled=false is now silent; earlier zero-command counts are historical.
 
-| Test | Result | Evidence |
-|---|---|---|
-| ROS package build on Jazzy | Passed | `evidence/build.log` |
-| Original MDP/A* numerical and boundary tests | 29 passed | `evidence/unit_tests.txt` |
-| Tracking limits/goal stop and nonidentity TF conversion | 4 passed | `evidence/tracking_tests.txt` |
-| Open / detour / unreachable end-to-end ROS | Passed | `terminal_recording.txt`, `ros_results.json`, `ros_validation.png` |
-| Stale odometry / empty path / missing TF stopping | Passed | `ros_safety.txt` |
-| Gazebo controller activation | 3 active | `gazebo_controllers.txt` |
-| Team data-flow smoke test | 21 passed | `gazebo_smoke.txt` |
-| Unloaded lift 0.10 m | Reached target | `gazebo_lift.txt` |
-| Actual Gazebo MDP + follower | Short straight route reached tolerance | `gazebo_tracking.txt`, `.json`, `.png` |
+## Pending / blocked
 
-Paths in the table are relative to `evidence/` unless already prefixed. Terminal logs are real captured output. The deliverable includes pictures rather than a video; no fabricated motion video is provided. Raw launch logs may contain expected shutdown messages and graphics warnings; pass/fail is based on the explicit assertions and feedback records, not absence of log warnings.
+- Team pre-docking route acceptance: no agreed map revision, pallet approach pose and pre-docking x/y/yaw yet. Synthetic and short Gazebo targets are explicitly labelled test targets.
+- Current saved maps have no traversable centers under unknown-blocked + provisional conservative footprint settings. More coverage and full footprint calibration are needed.
+- Loaded geometry, precise marker docking, pickup/placement, global task manager and multi-controller command mux remain outside this module.
+- Full Gazebo obstacle-detour/unreachable scenarios on world-matching maps, dynamic avoidance, TF-age/covariance gating and real-time performance remain unverified.
+- Teammate code compatibility changes exist only in the local copied model, not the team repository.
 
-## Unfinished
+## Evidence
 
-- SLAM and localization package integration; the team baseline does not publish `/map` or `map -> odom`.
-- Full Gazebo open/detour/unreachable suite with maps matching world geometry; these three full scenarios are currently validated using the ROS kinematic fixture.
-- Dynamic obstacle handling, laser-based immediate collision avoidance, continuous swept-footprint checking.
-- Final goal orientation, precise pallet docking, pickup, loaded driving and placement.
-- A complete task manager consuming `blocked_route` and deciding retry/abort.
-- Large-map downsampling/local-window planning, incremental/warm-start optimization and performance tuning.
-- Covariance/TF-age gating, action arbitration between docking/navigation/manual control, controller acceleration shaping.
-- Verification on the original ROS Lyrical / Gazebo Jetty reference machine.
+- evidence/docking_handoff/result.json, handoff.png, terminal.log: route and ownership test.
+- evidence/gazebo_tracking.json, gazebo_tracking.png and docking_handoff/gazebo-terminal.log: actual forklift short tracking/release.
+- evidence/docking_handoff/unit_tests.log, build.log, safety.log: tests/build/watchdogs.
+- evidence/ros_results.json, ros_validation.png: synthetic normal/detour/unreachable regression.
 
-## Specific blockers and decisions needed
-
-1. Actual navigation input:provide the agreed SLAM `/map` and localization TF owner for `map -> odom`. Missing TF causes an explicit stop rather than assuming coordinate frames match.
-2. Footprint:confirm unloaded/loaded vehicle envelope and safety margin. Production radius 0.9 m is provisional; synthetic demonstrations use 0.2 m and must not be used as the real forklift's radius.
-3. Version difference:Jazzy could not import `launch.actions.LogError`; the isolated compatibility copy replaces that log action with `LogInfo` and generates SDF 1.9 instead of 1.12. The actual shutdown behaviour remains. These changes are not pushed to the team repository.
-4. Communication environment: ROS shared-memory communication failed across isolated execution contexts. A UDP-only Fast DDS profile restored data flow and is included, with exact environment settings in README.
-5. Map size:grids above 2500 cells are rejected explicitly, pending a conservative downsampling/local planning implementation. Do not present this initial Python implementation as real-time large-map navigation.
-
-No remaining blocker prevents the standalone handoff demos from running on this tested VM. Items 1–2 block claiming readiness for arbitrary real-world/loaded navigation.
+Pictures and terminal logs are provided; no video was recorded. Raw Gazebo logs can include graphics/log-directory or shutdown warnings; inspect the explicit assertions and stated test limits.

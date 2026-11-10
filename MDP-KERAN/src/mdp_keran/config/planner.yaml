@@ -7,7 +7,10 @@ mdp_planner:
     pose_topic: /mdp/pose
     goal_topic: /goal_pose
     path_topic: /mdp/path
-    robot_radius: 0.9
+    # Provisional unloaded bound (0.927 m) plus approximately 0.10 m margin.
+    # Loaded geometry and tracking error still require calibration.
+    robot_radius: 1.03
+    allow_unknown: false
     occupied_threshold: 65
     discount: 0.95
     intended_probability: 0.8
@@ -18,13 +21,15 @@ mdp_planner:
     max_iterations: 2000
     max_cells: 2500
     pose_timeout: 1.0
-    map_timeout: 0.0
+    # Live SLAM publishes every 5 s; stop if map reception stops for 15 s.
+    map_timeout: 15.0
     replan_period: 0.5
 mdp_follower:
   ros__parameters:
     max_speed: 0.12
     max_angular: 0.5
     waypoint_tolerance: 0.08
+    goal_yaw_tolerance: 0.10
     turn_threshold: 0.35
     pose_timeout: 0.7
     path_timeout: 2.0
