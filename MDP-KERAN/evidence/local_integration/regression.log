@@ -1,0 +1,12 @@
+..............................................[INFO] [1794269025.020190970] [mdp_planner]: planning: map changed
+[INFO] [1794269025.080263411] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794269025.099966762] [mdp_planner]: planning: map changed
+[INFO] [1794269025.164155979] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794269025.166191849] [mdp_planner]: invalid_map: Invalid flat map dimensions
+[INFO] [1794269025.167495687] [mdp_planner]: planning: map changed
+[INFO] [1794269025.226943146] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794269025.252331313] [mdp_planner]: planning: map changed
+[INFO] [1794269025.312916535] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794269025.313756578] [mdp_planner]: stale_map
+.....
+53 passed in 3.56s
