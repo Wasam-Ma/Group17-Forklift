@@ -1,0 +1,34 @@
+{
+  "status": "pending_joint_confirmation",
+  "units": {"position": "metres", "yaw": "radians"},
+  "model_commit": "4350449092ef54176515e9fea897b080d69cf59f",
+  "robot_reference_frame": "base_footprint",
+  "map_revision": null,
+  "world_to_map_transform": null,
+  "actual_robot_start_map_xy_yaw": null,
+  "pallet_entry_map_xy_yaw": null,
+  "fork_tip_offset_forward_m": 0.9,
+  "approved_predocking_tip_gap_m": null,
+  "approved_predocking_base_goal_map_xy_yaw": null,
+  "known_free_route_verified": false,
+  "camera2_pose_and_visibility_verified": false,
+  "alignment_to_insertion_handover_verified": false,
+  "final_insertion_depth_m": null,
+  "insertion_lateral_and_yaw_tolerances": null,
+  "loaded_pallet_pose_relative_base_xyz_yaw": null,
+  "loaded_footprint_xy_m": null,
+  "transport_dropoff_B": {
+    "pallet_pose_world_xyz_yaw": null,
+    "pallet_pose_map_xyz_yaw": null,
+    "vehicle_approach_goal_map_xy_yaw": null,
+    "vehicle_placement_goal_map_xy_yaw": null,
+    "withdrawal_direction_and_clearance": null
+  },
+  "confirmations": {
+    "scene_and_geometry_Ruijun": false,
+    "map_and_frames_Sushma": false,
+    "route_and_handover_Keran": false,
+    "vision_and_insertion_Imi": false,
+    "state_machine_signals_Perth": false
+  }
+}

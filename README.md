@@ -54,3 +54,4 @@ The imported Ubuntu version passed driving, full unloaded lift travel, sensor ch
 - [ROS interfaces](docs/INTERFACES.md)
 - [Pallet marker and detection test](docs/MARKER_SPEC.md)
 - [Team handoff](docs/TEAM_HANDOFF.md)
+- [Forklift geometry, footprint and docking distances](docs/geometry/README.md)
