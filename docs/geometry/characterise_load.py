@@ -13,6 +13,7 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 
 
@@ -57,11 +58,28 @@ def parse_model_pose(text):
 
 
 def model_pose(name):
-    result = subprocess.run(["gz", "model", "-m", name, "-p"], capture_output=True,
-                            text=True, timeout=15)
-    if result.returncode != 0:
-        raise RuntimeError("Gazebo pose query failed: " + (result.stderr+result.stdout)[-600:])
-    return parse_model_pose(result.stdout)
+    # A live query may temporarily omit an existing model. Requery rather than
+    # substituting its initial SDF pose or a previous measurement.
+    last_error = ""
+    for attempt in range(1, 4):
+        try:
+            result = subprocess.run(["gz", "model", "-m", name, "-p"],
+                                    capture_output=True, text=True, timeout=15)
+            if result.returncode != 0:
+                last_error = "CLI exit " + str(result.returncode) + ": " + (result.stderr+result.stdout)[-900:]
+            else:
+                try:
+                    return parse_model_pose(result.stdout)
+                except ValueError as exc:
+                    last_error = str(exc)
+        except subprocess.TimeoutExpired:
+            last_error = "CLI query timed out after 15 seconds"
+        if attempt < 3:
+            print("Gazebo pose query for " + repr(name) + " failed (attempt "
+                  + str(attempt) + "/3); retrying.", file=sys.stderr, flush=True)
+            time.sleep(0.35)
+    raise RuntimeError("Cannot read a fresh Gazebo pose for " + repr(name)
+                       + " after 3 attempts: " + last_error)
 
 
 def hull(points):

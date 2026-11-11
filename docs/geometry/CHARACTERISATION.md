@@ -8,6 +8,8 @@ Use the single running reference world `forklift_world`, ROS_DOMAIN_ID=34, with 
 
 Keep `geometry_report.json` next to `characterise_load.py`. No package rebuild or source checkout is required.
 
+Each model-pose query has at most three attempts, with a 15-second timeout per attempt. An omitted model or failed query stops the sequence if retries fail; no initial SDF pose or cached position is substituted. The reference VM has independently listed `pallet` and read its world pose as `(1.55, 0, 0)` after an earlier lookup failed; the cause of that single failure is not yet established.
+
 ## Actions
 
 - `poses`: read the forklift, pallet and B-zone model poses using the native Gazebo CLI.
@@ -17,13 +19,16 @@ Keep `geometry_report.json` next to `characterise_load.py`. No package rebuild o
 Example sequence after sourcing Lyrical and the test workspace:
 
 ```bash
-export ROS_DOMAIN_ID=34
-ros2 run group17_forklift lift.py 0.0 &&
-python3 characterise_load.py poses &&
-python3 characterise_load.py insert &&
-ros2 run group17_forklift lift.py 0.1 &&
-python3 characterise_load.py measure
+export ROS_DOMAIN_ID=34 &&
+forklift_lift_script="$(ros2 pkg prefix group17_forklift)/lib/group17_forklift/lift.py" &&
+python3 "$forklift_lift_script" 0.0 &&
+python3 /tmp/group17_geometry/characterise_load.py poses &&
+python3 /tmp/group17_geometry/characterise_load.py insert &&
+python3 "$forklift_lift_script" 0.1 &&
+python3 /tmp/group17_geometry/characterise_load.py measure
 ```
+
+This example assumes the downloaded diagnostic and geometry report are in `/tmp/group17_geometry/`. Explicit `python3` invocation bypasses a CRLF shebang observed in the installed lift script. It does not edit that script or change its controller interface.
 
 The measurement defaults to `~/Desktop/Group17_Loaded_Geometry.json`. If any command fails, the command chain stops; inspect its output before proceeding. The insertion test sends a final zero command when it owns velocity control. The script does not navigate to B, place the pallet, withdraw, or overwrite the submitted robot modules.
 
@@ -32,3 +37,4 @@ The measurement defaults to `~/Desktop/Group17_Loaded_Geometry.json`. If any com
 The script's syntax, pose-output parser and geometry calculations were checked locally, including a rotated/offset load and a nonidentity world-to-map transform. Actual ROS motion and live pose collection still require execution on the reference Ubuntu VM.
 
 The map conversion is a timestamped snapshot from sequential stationary Gazebo-pose queries and the latest map TF, not a permanent calibration. Refresh it when SLAM corrects the map transform. A route, its known-free coverage, load retention during motion, placement and withdrawal need separate integration tests. Do not use the reported physical enclosing radius without agreed localisation/tracking and grid margins.
+
