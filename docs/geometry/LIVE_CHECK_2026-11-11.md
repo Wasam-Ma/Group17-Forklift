@@ -39,9 +39,25 @@ The installed detector first exited while waiting for CameraInfo because it call
 
 The repository detector and installed original were not edited during this temporary probe. Its result must not be recorded as an unmodified pass of Imi's latest submitted module. The separately auto-launched Camera 1 window is not the Camera 2 evidence.
 
+## Camera 2 pose sample
+
+A later stationary sample was read from `/predocking_probe/tf` at simulation stamp 1449.332 seconds. It reported parent `camera2_optical_frame` and child `aruco_marker_17`:
+
+| Optical translation | Reported value (m) | Model expectation at the recorded stationary pose (m) |
+|---|---:|---:|
+| X, image-right | -0.00172414 | approximately 0 |
+| Y, image-down | +0.04655172 | approximately +0.046 |
+| Z, camera-forward | +0.78794367 | approximately +0.7596 |
+
+The expected forward distance assumes the recorded Gazebo poses stayed unchanged: marker X = 1.55 - 0.302 = 1.248 m, camera X = 0.1484 + 0.34 = 0.4884 m. Their difference is 0.7596 m.
+
+This sample overestimates forward distance by approximately **0.02834 m (2.83 cm, 3.73%)** relative to that geometric expectation. It confirms that the temporary Camera 2 diagnostic publishes a marker pose. It does **not** establish acceptable docking accuracy or identify the cause of the discrepancy. Imi should collect multiple frames and measured distances, checking camera intrinsics, corner estimates and range stability before changing calibration or applying any correction.
+
+Camera-to-marker range is different from fork-tip-to-entry clearance. With the recorded aligned geometry, `tip_gap = optical_Z - 0.558`; the sample would imply approximately 0.22994 m while the model gives 0.2016 m. The difference matters for insertion stopping conditions.
+
 ## Outstanding acceptance checks
 
-1. Read the probe's marker translation and compare forward optical distance with the model expectation, approximately **0.7596 m** at the observed position and zero pitch.
+1. Imi: investigate the single-sample range discrepancy above using multiple frames and measured distances before accepting pose accuracy.
 2. Keran: test the actual route and stopping pose on the appropriate live/saved map with known-free coverage and the agreed footprint. Manual arrival is not a planner reachability test.
 3. Imi: validate pose accuracy, alignment, stale/lost detection handling, the transition to bounded insertion, and independent pickup verification after lift. Complete-marker tracking cannot be assumed throughout deep insertion.
 4. Perth: connect current-route arrival, docking activation, insertion completion and the real lift interface with exclusive velocity ownership.
