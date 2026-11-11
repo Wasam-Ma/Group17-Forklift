@@ -36,7 +36,19 @@
       1.2
     ],
     "collision": false,
-    "live_visual_confirmation": false
+    "live_visual_confirmation": true,
+    "confirmation": {
+      "date": "2026-11-11",
+      "method": "Operator screenshot of successful set_pose response and the displayed zone",
+      "requested_world_xyz": [
+        0,
+        -1,
+        0.002
+      ],
+      "requested_yaw_rad": 0,
+      "service_response": "data: true",
+      "scope": "Visual scene reference confirmed; transport and map reachability not tested"
+    }
   },
   "world_to_map_transform": null,
   "measured_carried_pallet_pose_in_base": null,

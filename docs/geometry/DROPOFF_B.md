@@ -71,3 +71,9 @@ gz service -s /world/forklift_world/set_pose \
 ```
 
 A `data: true` reply acknowledges the request. Confirm the actual zone Pose in the GUI afterwards. This does not move the forklift or the pallet.
+
+## Reference VM display confirmation
+
+On 11 November, the operator spawned the visual zone in the running reference world. The initial create command omitted explicit pose flags and placed it at the default origin. After the documented set_pose correction to world (0,-1,0.002), yaw 0, the service returned `data: true` and the operator's screenshot showed the green zone and +X arrow displaced from the stationary forklift. The shared spawn instructions now include explicit position flags.
+
+This confirms the displayed destination marker and intended scene location, not successful transport, placement, numerical localisation accuracy, or a planner-approved vehicle goal.

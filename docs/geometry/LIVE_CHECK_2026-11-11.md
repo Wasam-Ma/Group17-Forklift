@@ -61,6 +61,12 @@ Camera-to-marker range is different from fork-tip-to-entry clearance. With the r
 2. Keran: test the actual route and stopping pose on the appropriate live/saved map with known-free coverage and the agreed footprint. Manual arrival is not a planner reachability test.
 3. Imi: validate pose accuracy, alignment, stale/lost detection handling, the transition to bounded insertion, and independent pickup verification after lift. Complete-marker tracking cannot be assumed throughout deep insertion.
 4. Perth: connect current-route arrival, docking activation, insertion completion and the real lift interface with exclusive velocity ownership.
-5. Ruijun and the team: confirm the carried-pallet footprint and define transport destination Point B, orientation and withdrawal clearance.
+5. Ruijun and the team: measure the carried-pallet footprint and verify actual placement/withdrawal geometry. Point B's desired world-frame pallet pose is now defined and its visual zone has been displayed, as recorded below.
 
 No autonomous docking, insertion, pickup or A-to-B transfer is claimed by this live check.
+
+## Point B scene definition and displayed zone
+
+Transport destination `dropoff_B` is the desired pallet pose at world XY (0,-1.0), nominal resting Z 0 and yaw 0. The operator displayed the visual-only green zone in Gazebo; after correcting the spawn position through `/world/forklift_world/set_pose` to (0,-1,0.002), yaw 0, the service returned `data: true` and the screenshot showed the zone at the intended scene location. See [DROPOFF_B.md](DROPOFF_B.md) and [dropoff_B_definition.json](dropoff_B_definition.json).
+
+The marker is a scene reference. Robot placement/map goals still depend on the measured carried-pallet transform and current map alignment. The route, autonomous pickup, loaded transfer and placement remain outside this completed static scene/detection check.
