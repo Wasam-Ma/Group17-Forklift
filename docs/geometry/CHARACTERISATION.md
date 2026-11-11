@@ -34,7 +34,7 @@ The measurement defaults to `~/Desktop/Group17_Loaded_Geometry.json`. If any com
 
 ## Scope and validation
 
-The script's syntax, pose-output parser and geometry calculations were checked locally, including a rotated/offset load and a nonidentity world-to-map transform. Actual ROS motion and live pose collection still require execution on the reference Ubuntu VM.
+The script's syntax, pose-output parser and geometry calculations were checked locally, including a rotated/offset load and a nonidentity world-to-map transform. Bounded-query checks cover recovery from an omitted model, timeout and nonzero exit, plus permanent failure without a cached fallback. The operator then completed the sequence on the reference VM and supplied the resulting JSON. Its loaded hull and B-goal calculations were independently recomputed: see [the measurement report](LOADED_GEOMETRY_2026-11-11.md). This confirms that manual fixture run, not the production autonomous docking or transfer modules.
 
 The map conversion is a timestamped snapshot from sequential stationary Gazebo-pose queries and the latest map TF, not a permanent calibration. Refresh it when SLAM corrects the map transform. A route, its known-free coverage, load retention during motion, placement and withdrawal need separate integration tests. Do not use the reported physical enclosing radius without agreed localisation/tracking and grid margins.
 

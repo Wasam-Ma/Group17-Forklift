@@ -2,7 +2,7 @@
 
 Prepared 11 November 2026. All distances are metres and angles are radians unless stated otherwise.
 
-This is an audit of the exported simulation model and its meshes. It does not approve a navigation target, certify map alignment, or change the project plan. No velocity commands were sent and no GitHub branches were modified.
+This handoff contains a pinned audit of the exported simulation model and subsequent operator-run geometry checks on the reference VM. The static audit sends no commands; the separate manual characterisation performs controlled insertion and lifting. These records do not approve a navigation route, certify global map alignment or change the project plan.
 
 The STL model assets are already in [the simulation mesh directory](../../src/group17_forklift/meshes/). The [model generator](../../src/group17_forklift/tools/model.py) and [robot parameters](../../src/group17_forklift/config/robot_parameters.json) define their assembly and collision geometry.
 
@@ -42,7 +42,13 @@ Keran's current 1.03 m radius encloses this reviewed unloaded rectangle. Its rem
 
 The earlier hand sketch reportedly used 0.790 m overall width. The currently exported meshes and collision model use approximately 0.750 m. Use the pinned exported model for these simulation tests and explicitly resolve that discrepancy before applying an intended CAD/physical width.
 
-The loaded envelope remains unconfirmed. Record the carried pallet pose relative to `base_footprint`, including any offset or yaw, and include its four footprint corners. Pallet dimensions alone do not establish the loaded vehicle footprint.
+## Measured loaded vehicle envelope
+
+The operator completed a manual insertion/lift characterisation on 11 November. The pallet origin was measured at `(0.673913,0,0.080999)` relative to `base_footprint`, with relative yaw 0. Its bottom was approximately 81 mm above ground. Combining this pose with the reviewed vehicle geometry gives loaded bounds **X [-0.750000,0.973913], Y [-0.400000,0.400000]**, or **1.723913 × 0.800000 m**. The complete polygon is in [the measurement JSON](loaded_geometry_measurement_2026-11-11.json).
+
+The centred enclosing-circle radius is **1.052856368 m before planning margins**. A 1.03 m transport radius would not enclose this loaded projection; its shortfall is approximately 22.9 mm before localisation/tracking and grid margins. Route acceptance and margin selection remain pending. This is one stationary carried-pallet pose, not a demonstrated bound for every possible shifted/rotated load.
+
+See [the measurement and handoff notes](LOADED_GEOMETRY_2026-11-11.md) for provenance, independently recomputed geometry, current-world B base references and the timestamped map conversion. This manual test does not certify the visual docking controller or autonomous transfer.
 
 ## Forks, pallet and marker
 
@@ -83,7 +89,7 @@ The base goal and the pallet/marker pose are different quantities. The following
 
 The candidate named B is a pre-docking candidate. It is **not** the transport destination Point B.
 
-For static discussion, choosing a nominal 0.200 m gap gives a **world-frame candidate** base pose `(0.150,0,0)`. This is a derived example, not a command to drive there. It has not passed map alignment, known-free route/footprint, actual marker-visibility or docking-capture tests. The current saved-map checks reject the existing candidates; this document does not override that result.
+For static discussion, choosing a nominal 0.200 m gap gives a **world-frame candidate** base pose `(0.150,0,0)`. This is a derived example, not a command to drive there. A later manual check near world X=0.1484 observed static Camera 2 detection, as documented below. Known-free route/footprint acceptance, pose accuracy and docking capture remain unconfirmed. The earlier saved-map checks reject the existing candidates; this document does not override that result.
 
 Keran's current final navigation tolerances are 0.080 m position and 0.100 rad yaw. They are handover tolerances, not insertion tolerances. For scale, the yaw alone can shift a point 0.900 m ahead by about 0.090 m; combined with lateral base error this can exceed the nominal 0.050 m pocket side clearance. Imi's alignment phase must correct those errors before insertion.
 
@@ -111,13 +117,13 @@ An unexpected loss or stale observation during visual alignment must still stop 
 
 | Owner | Next confirmation |
 |---|---|
-| Ruijun | Share these geometry values; define the physical drop-off region, intended pallet orientation and withdrawal space; run the common integration test |
+| Ruijun | Current-fixture scene and measured geometry are supplied; continue the common integration, loaded navigation and placement/withdrawal tests |
 | Sushma | Verify world/map relationship and actual robot start; expand known-free coverage around the whole approach footprint and save the map revision |
 | Keran | Validate a reachable base stopping pose and approach corridor using that map; finish yaw alignment and publish fresh `docking_ready` after releasing velocity control |
 | Imi | Test Camera 2 visibility/pose at the agreed stop; specify alignment and insertion phases, realistic tolerances and independent pickup verification |
 | Perth | Wire the current-route handover, docking activation and live completion/failure signals; prevent overlapping navigation/docking velocity ownership |
 
-The unfilled fields in [target_confirmation.json](target_confirmation.json) remain pending joint confirmation. The physical transport destination Point B is defined in [DROPOFF_B.md](DROPOFF_B.md), with machine-readable data in [dropoff_B_definition.json](dropoff_B_definition.json) and a [visual-only Gazebo zone](dropoff_B_zone.sdf). The loaded footprint and final vehicle/map goals still require the actual carried-pallet pose and route tests.
+The unfilled or unapproved fields in [target_confirmation.json](target_confirmation.json) remain pending joint confirmation. The physical transport destination Point B is defined in [DROPOFF_B.md](DROPOFF_B.md), with machine-readable data in [dropoff_B_definition.json](dropoff_B_definition.json) and a [visual-only Gazebo zone](dropoff_B_zone.sdf). The measured carried-pallet offset, loaded footprint and derived vehicle/world/map-snapshot references are now supplied. Navigation routes and autonomous placement/withdrawal still require live validation; approved map goals remain unset. The green B zone is not an ArUco destination detector.
 
 The reference VM's static Camera 2 detection and measured range discrepancy are recorded in [the live check](LIVE_CHECK_2026-11-11.md).
 
@@ -139,3 +145,4 @@ timeout 10s ros2 run tf2_ros tf2_echo map base_footprint
 ```
 
 Record the simultaneous Gazebo-world robot pose from the model's Pose panel, checking the base-frame convention. A single pair supplies an initial planar transform estimate; verify with a second translated/rotated observation. `map -> base_footprint` alone does not prove world/map alignment. Do not publish the provisional goals until this check and the route checks pass.
+

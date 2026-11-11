@@ -19,19 +19,21 @@ This is the **pallet destination**. It is not the vehicle-base navigation goal. 
 
 The destination pallet footprint is X = [-0.30, 0.30], Y = [-1.40, -0.60]. The reference world has its front wall at X = 3, side wall at Y = 3 and low box at (2,1). The destination and the nominal placement/withdrawal corridor do not overlap these static scene obstacles.
 
-For illustration only, if a measured carried-pallet centre were 0.65 m directly ahead of `base_footprint`, the following world-frame base poses would result:
+The current reference-VM manual insertion/lift test measured the carried-pallet origin **0.673913 m ahead of `base_footprint`**, with zero displayed lateral offset and relative yaw. The pallet bottom was approximately 0.080999 m above ground. These measured values supersede the earlier illustrative 0.65 m offset.
 
-| Phase | X | Y | Yaw | Meaning |
-|---|---:|---:|---:|---|
-| Pre-placement | -0.95 | -1.00 | 0 | 0.30 m before the nominal placement base pose |
-| Placement | -0.65 | -1.00 | 0 | Carried pallet centre would be at (0,-1) |
-| After withdrawal | -1.35 | -1.00 | 0 | Reverse 0.70 m after lowering; nominal fork-tip gap to entry would be 0.15 m |
+| Phase | World base X | World base Y | World yaw | Current map base X | Current map base Y |
+|---|---:|---:|---:|---:|---:|
+| Pre-placement | -0.973913 | -1.000000 | 0 | -0.973915334 | -0.999372679 |
+| Placement | -0.673913 | -1.000000 | 0 | -0.673915334 | -0.999372679 |
+| After reverse withdrawal | -1.373913 | -1.000000 | 0 | -1.373915334 | -0.999372679 |
 
-The 0.65 m offset is a **geometric example**, corresponding to an approximately 0.55 m insertion. It has not been measured after a successful current-session pickup. These illustrative base poses are not approved production goals. Capture the actual carried-pallet pose, then recompute the vehicle poses.
+The map snapshot yaw is approximately zero. These are **calculated candidates**, not approved navigation goals. The snapshot at simulation TF stamp 7025.859 s must be refreshed after SLAM corrections, map reloads or a new scene. The physical destination is a current test-scene definition, not a hardcoded destination for every project map.
 
-For that nominal zero-yaw load offset, the projected loaded envelope is X = [-0.75,0.95], Y = [-0.40,0.40] in the base frame. Its enclosing circle radius is approximately 1.031 m **before** localisation/tracking and grid margins. Do not automatically reuse the 1.03 m unloaded planning radius for transport.
+The measured loaded envelope is X [-0.75,0.973913], Y [-0.40,0.40] in the base frame: 1.723913 m long by 0.800000 m wide. Its enclosing circle centred on `base_footprint` has radius **1.052856368 m before margins**. A 1.03 m radius is insufficient for this loaded projection. This is a single stationary load pose; pallet shift, turning and tracking/localisation errors still need consideration.
 
-At the illustrative placement pose, the loaded envelope spans world X = [-1.40,0.30], Y = [-1.40,-0.60]. Its planar separations from the front wall, side wall and low-box footprints are approximately 2.65 m, 3.55 m and 2.12 m respectively. At the illustrative withdrawal endpoint, the unloaded vehicle spans X = [-2.10,-0.45], Y = [-1.375,-0.625]; the forks are nominally 0.15 m behind the deposited pallet entry face. These checks concern the final arrangement and straight withdrawal area; they do not validate the navigation route, turning sweep, load retention or physical placement.
+At the calculated placement pose, the loaded envelope spans world X [-1.423913,0.30], Y [-1.40,-0.60]. Its planar separations from the front wall, side wall and low box are approximately 2.65 m, 3.55 m and 2.1225 m. A 0.70 m reverse withdrawal would leave an approximately 0.173913 m fork-tip gap behind the deposited pallet entry face. These checks concern the final arrangement and proposed straight withdrawal area; they do not validate the route, turning sweep, load retention or physical placement.
+
+See [the live measurement and handoff](LOADED_GEOMETRY_2026-11-11.md), [measurement JSON](loaded_geometry_measurement_2026-11-11.json) and [independently recomputed values](loaded_geometry_derived_checks_2026-11-11.json). The historical 0.65 m example remains explicitly labelled as superseded in the machine-readable definition.
 
 ## Goal conversion and responsibilities
 
@@ -45,7 +47,7 @@ For an actual carried-pallet planar transform `T_base_pallet`, calculate the tar
 
 ## Display the destination in Gazebo
 
-`dropoff_B_zone.sdf` is static and contains visuals only: no collisions, sensors or motion/control plugins. The original pallet stays at its pickup location. Adding the zone does not validate a path through the occupancy map. The marker must be spawned again after restarting the simulation unless explicitly included in a later scene revision.
+`dropoff_B_zone.sdf` is static and contains visuals only: no collisions, sensors or motion/control plugins. The original pallet stays at its pickup location. Adding the zone does not validate a path through the occupancy map. The visual zone must be spawned again after restarting the simulation unless explicitly included in a later scene revision.
 
 With the reference world already running, from a repository checkout containing this file:
 
@@ -57,7 +59,7 @@ ROS_DOMAIN_ID=34 ros2 run ros_gz_sim create \
   -x 0 -y -1 -z 0.002 -Y 0
 ```
 
-The explicit create position flags are required: this tool sends its own pose, and its zero defaults override the pose embedded in the SDF. Verify the green zone at world (0,-1) and its +X arrow in the GUI before using it as a shared scene reference. World-frame destination definition is complete; live-map reachability, the measured loaded offset and end-to-end transfer remain outstanding.
+The explicit create position flags are required: this tool sends its own pose, and its zero defaults override the pose embedded in the SDF. Verify the green zone at world (0,-1) and its +X arrow in the GUI before using it as a shared scene reference. World-frame destination definition and the current-fixture loaded-offset measurement are supplied; live-map reachability and end-to-end transfer remain outstanding.
 
 ## Correct a zone spawned at the default origin
 
