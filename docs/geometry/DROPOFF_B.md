@@ -53,7 +53,21 @@ With the reference world already running, from a repository checkout containing 
 source /opt/ros/lyrical/setup.bash
 ROS_DOMAIN_ID=34 ros2 run ros_gz_sim create \
   -world forklift_world -name dropoff_B_zone \
-  -file "$PWD/docs/geometry/dropoff_B_zone.sdf"
+  -file "$PWD/docs/geometry/dropoff_B_zone.sdf" \
+  -x 0 -y -1 -z 0.002 -Y 0
 ```
 
-Verify the green zone at world (0,-1) and its +X arrow in the GUI before using it as a shared scene reference. World-frame destination definition is complete; live-map reachability, the measured loaded offset and end-to-end transfer remain outstanding.
+The explicit create position flags are required: this tool sends its own pose, and its zero defaults override the pose embedded in the SDF. Verify the green zone at world (0,-1) and its +X arrow in the GUI before using it as a shared scene reference. World-frame destination definition is complete; live-map reachability, the measured loaded offset and end-to-end transfer remain outstanding.
+
+## Correct a zone spawned at the default origin
+
+For an existing `dropoff_B_zone`, move only that visual marker to the defined world pose:
+
+```bash
+gz service -s /world/forklift_world/set_pose \
+  --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean \
+  --timeout 5000 \
+  --req 'name: "dropoff_B_zone" position { x: 0 y: -1 z: 0.002 } orientation { w: 1 }'
+```
+
+A `data: true` reply acknowledges the request. Confirm the actual zone Pose in the GUI afterwards. This does not move the forklift or the pallet.
