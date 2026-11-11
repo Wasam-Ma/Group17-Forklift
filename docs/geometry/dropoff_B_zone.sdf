@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<sdf version="1.11">
+  <model name="dropoff_B_zone">
+    <static>true</static>
+    <pose>0 -1 0.002 0 0 0</pose>
+    <link name="visual_only_zone">
+      <visual name="green_zone">
+        <cast_shadows>false</cast_shadows>
+        <transparency>0.65</transparency>
+        <geometry><box><size>1.0 1.2 0.002</size></box></geometry>
+        <material><ambient>0.10 0.80 0.25 1</ambient><diffuse>0.10 0.80 0.25 1</diffuse></material>
+      </visual>
+      <visual name="pallet_outline_north">
+        <pose>0 0.4 0.003 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.62 0.02 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="pallet_outline_south">
+        <pose>0 -0.4 0.003 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.62 0.02 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="pallet_outline_west">
+        <pose>-0.3 0 0.003 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.02 0.8 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="pallet_outline_east">
+        <pose>0.3 0 0.003 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.02 0.8 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="heading_shaft">
+        <pose>-0.03 0 0.005 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.30 0.025 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="heading_head_north">
+        <pose>0.135 0.035 0.005 0 0 -0.7853981634</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.10 0.025 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+      <visual name="heading_head_south">
+        <pose>0.135 -0.035 0.005 0 0 0.7853981634</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry><box><size>0.10 0.025 0.003</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,6 +1,9 @@
 {
   "status": "pending_joint_confirmation",
-  "units": {"position": "metres", "yaw": "radians"},
+  "units": {
+    "position": "metres",
+    "yaw": "radians"
+  },
   "model_commit": "4350449092ef54176515e9fea897b080d69cf59f",
   "robot_reference_frame": "base_footprint",
   "map_revision": null,
@@ -18,11 +21,23 @@
   "loaded_pallet_pose_relative_base_xyz_yaw": null,
   "loaded_footprint_xy_m": null,
   "transport_dropoff_B": {
-    "pallet_pose_world_xyz_yaw": null,
+    "status": "world_pallet_target_defined_vehicle_map_goals_pending",
+    "pallet_pose_world_xyz_yaw": [
+      0,
+      -1,
+      0,
+      0
+    ],
     "pallet_pose_map_xyz_yaw": null,
     "vehicle_approach_goal_map_xy_yaw": null,
     "vehicle_placement_goal_map_xy_yaw": null,
-    "withdrawal_direction_and_clearance": null
+    "withdrawal_direction_and_clearance": {
+      "direction": "reverse_along_world_minus_X_at_final_yaw_zero",
+      "nominal_reverse_distance_m": 0.7,
+      "nominal_final_fork_tip_gap_m": 0.15,
+      "requires": "measured_carried_pallet_pose_and_live_withdrawal_test"
+    },
+    "definition_file": "dropoff_B_definition.json"
   },
   "confirmations": {
     "scene_and_geometry_Ruijun": false,

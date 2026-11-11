@@ -117,7 +117,9 @@ An unexpected loss or stale observation during visual alignment must still stop 
 | Imi | Test Camera 2 visibility/pose at the agreed stop; specify alignment and insertion phases, realistic tolerances and independent pickup verification |
 | Perth | Wire the current-route handover, docking activation and live completion/failure signals; prevent overlapping navigation/docking velocity ownership |
 
-The unfilled fields in [target_confirmation.json](target_confirmation.json) are deliberately unapproved. In particular, the transport destination Point B and the loaded footprint have not been chosen or measured by this audit.
+The unfilled fields in [target_confirmation.json](target_confirmation.json) remain pending joint confirmation. The physical transport destination Point B is defined in [DROPOFF_B.md](DROPOFF_B.md), with machine-readable data in [dropoff_B_definition.json](dropoff_B_definition.json) and a [visual-only Gazebo zone](dropoff_B_zone.sdf). The loaded footprint and final vehicle/map goals still require the actual carried-pallet pose and route tests.
+
+The reference VM's static Camera 2 detection and measured range discrepancy are recorded in [the live check](LIVE_CHECK_2026-11-11.md).
 
 ## Reproduce the geometry audit
 

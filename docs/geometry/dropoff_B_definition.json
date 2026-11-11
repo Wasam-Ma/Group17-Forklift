@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "world_destination_defined_navigation_not_validated",
+  "frame_id": "world",
+  "units": {
+    "position": "metres",
+    "yaw": "radians"
+  },
+  "destination_id": "dropoff_B",
+  "pallet_target": {
+    "model_origin_xyz": [
+      0,
+      -1,
+      0
+    ],
+    "yaw_rad": 0,
+    "footprint_xy_m": [
+      0.6,
+      0.8
+    ],
+    "settling": "Z is nominal ground level; confirm physical resting pose"
+  },
+  "approach": {
+    "heading_world_yaw_rad": 0,
+    "direction": "from_world_minus_X"
+  },
+  "withdrawal": {
+    "direction": "world_minus_X",
+    "nominal_distance_m": 0.7,
+    "status": "example_pending_actual_carried_pallet_offset_and_live_test"
+  },
+  "visual_zone": {
+    "sdf_file": "dropoff_B_zone.sdf",
+    "size_xy_m": [
+      1,
+      1.2
+    ],
+    "collision": false,
+    "live_visual_confirmation": false
+  },
+  "world_to_map_transform": null,
+  "measured_carried_pallet_pose_in_base": null,
+  "approved_vehicle_placement_goal_map": null,
+  "nominal_geometric_example": {
+    "actual_load_offset_measured": false,
+    "pallet_forward_offset_m": 0.65,
+    "base_preplacement_world_xy_yaw": [
+      -0.95,
+      -1,
+      0
+    ],
+    "base_placement_world_xy_yaw": [
+      -0.65,
+      -1,
+      0
+    ],
+    "base_after_withdrawal_world_xy_yaw": [
+      -1.35,
+      -1,
+      0
+    ],
+    "loaded_base_frame_bounds_xy_m": {
+      "x": [
+        -0.75,
+        0.95
+      ],
+      "y": [
+        -0.4,
+        0.4
+      ]
+    },
+    "minimum_enclosing_circle_before_margins_m": 1.0307764064044151
+  },
+  "checks": {
+    "static_destination_arrangement": true,
+    "navigation_route": false,
+    "turning_sweep": false,
+    "load_retention": false,
+    "placement_and_withdrawal": false
+  }
+}

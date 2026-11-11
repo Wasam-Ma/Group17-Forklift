@@ -1,0 +1,59 @@
+# Transport destination Point B
+
+Scene definition for the Group 17 MVP. Prepared 11 November 2026 using the generated reference world and the reviewed vehicle/pallet geometry.
+
+## Desired pallet pose
+
+- Identifier: `dropoff_B`.
+- Frame: Gazebo `world`.
+- Desired pallet XY centre: **X = 0.000 m, Y = -1.000 m**.
+- Desired pallet model-origin Z: approximately **0.000 m after settling on the ground**.
+- Desired pallet yaw: **0.000 rad**. The 0.60 m pallet dimension is along world X and the 0.80 m dimension is along world Y.
+- Fork approach is from the west, with the forklift facing +X; reverse withdrawal is towards -X.
+
+The green visual zone is 1.0 m along X and 1.2 m along Y. Its inner white outline represents the 0.60 × 0.80 m pallet footprint and its arrow points +X. These markings are a visual reference, not a replacement for quantitative position/yaw error measurement or agreed acceptance criteria.
+
+This is the **pallet destination**. It is not the vehicle-base navigation goal. It is also different from the old pre-docking candidate named B.
+
+## Model-based space check
+
+The destination pallet footprint is X = [-0.30, 0.30], Y = [-1.40, -0.60]. The reference world has its front wall at X = 3, side wall at Y = 3 and low box at (2,1). The destination and the nominal placement/withdrawal corridor do not overlap these static scene obstacles.
+
+For illustration only, if a measured carried-pallet centre were 0.65 m directly ahead of `base_footprint`, the following world-frame base poses would result:
+
+| Phase | X | Y | Yaw | Meaning |
+|---|---:|---:|---:|---|
+| Pre-placement | -0.95 | -1.00 | 0 | 0.30 m before the nominal placement base pose |
+| Placement | -0.65 | -1.00 | 0 | Carried pallet centre would be at (0,-1) |
+| After withdrawal | -1.35 | -1.00 | 0 | Reverse 0.70 m after lowering; nominal fork-tip gap to entry would be 0.15 m |
+
+The 0.65 m offset is a **geometric example**, corresponding to an approximately 0.55 m insertion. It has not been measured after a successful current-session pickup. These illustrative base poses are not approved production goals. Capture the actual carried-pallet pose, then recompute the vehicle poses.
+
+For that nominal zero-yaw load offset, the projected loaded envelope is X = [-0.75,0.95], Y = [-0.40,0.40] in the base frame. Its enclosing circle radius is approximately 1.031 m **before** localisation/tracking and grid margins. Do not automatically reuse the 1.03 m unloaded planning radius for transport.
+
+At the illustrative placement pose, the loaded envelope spans world X = [-1.40,0.30], Y = [-1.40,-0.60]. Its planar separations from the front wall, side wall and low-box footprints are approximately 2.65 m, 3.55 m and 2.12 m respectively. At the illustrative withdrawal endpoint, the unloaded vehicle spans X = [-2.10,-0.45], Y = [-1.375,-0.625]; the forks are nominally 0.15 m behind the deposited pallet entry face. These checks concern the final arrangement and straight withdrawal area; they do not validate the navigation route, turning sweep, load retention or physical placement.
+
+## Goal conversion and responsibilities
+
+For an actual carried-pallet planar transform `T_base_pallet`, calculate the target vehicle pose as `T_world_base = T_world_pallet_target * inverse(T_base_pallet)`. Then transform that vehicle pose into the current SLAM map frame. This handles load yaw/lateral offset as well as its forward offset.
+
+- **Ruijun:** define this physical destination, provide geometry and validate the common reference setup.
+- **Sushma:** map the route, placement approach and withdrawal area; verify the world/map relationship and save the relevant map revision.
+- **Keran:** use the measured loaded footprint and transformed base targets to validate route reachability, final heading and control handover.
+- **Imi:** agree any final placement correction/verification method and its sensing requirements. The carried pallet's own front marker is not a fixed reference for locating the drop-off area, and Camera 2 has the documented close-range view limitation.
+- **Perth:** connect transport, placement, lowering and withdrawal stages, with current-stage completion/failure signals, timeouts and velocity ownership.
+
+## Display the destination in Gazebo
+
+`dropoff_B_zone.sdf` is static and contains visuals only: no collisions, sensors or motion/control plugins. The original pallet stays at its pickup location. Adding the zone does not validate a path through the occupancy map. The marker must be spawned again after restarting the simulation unless explicitly included in a later scene revision.
+
+With the reference world already running, from a repository checkout containing this file:
+
+```bash
+source /opt/ros/lyrical/setup.bash
+ROS_DOMAIN_ID=34 ros2 run ros_gz_sim create \
+  -world forklift_world -name dropoff_B_zone \
+  -file "$PWD/docs/geometry/dropoff_B_zone.sdf"
+```
+
+Verify the green zone at world (0,-1) and its +X arrow in the GUI before using it as a shared scene reference. World-frame destination definition is complete; live-map reachability, the measured loaded offset and end-to-end transfer remain outstanding.
