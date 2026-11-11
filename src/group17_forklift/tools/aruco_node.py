@@ -15,6 +15,8 @@ from scipy.spatial.transform import Rotation
 class ArUcoNode(Node):
     def __init__(self):
         super().__init__('aruco_node')
+        self.pickup_ok_pub = self.create_publisher(Bool, '/task/pickup_ok', 10)
+        self.pickup_verified = False
         self.declare_parameter('marker_size', 0.1)
         self.marker_size = self.get_parameter('marker_size').value
         self.target_id = 17
@@ -71,6 +73,13 @@ class ArUcoNode(Node):
                     if success:
                         marker_found = True
                         rvec, tvec = rvec.flatten(), tvec.flatten()
+
+                        if not self.pickup_verified:
+                            self.pickup_verified = True
+                            pickup_msg = Bool()
+                            pickup_msg.data = True
+                            self.pickup_ok_pub.publish(pickup_msg)
+                            self.get_logger().info("Pickup verified! Published True to /task/pickup_ok")
                         
                         t = TransformStamped()
                         t.header.stamp = self.get_clock().now().to_msg()
