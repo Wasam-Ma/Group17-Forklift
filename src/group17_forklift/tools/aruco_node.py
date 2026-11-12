@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/init/env python3
 
 import rclpy
 from rclpy.node import Node
@@ -17,6 +17,10 @@ class ArUcoNode(Node):
         super().__init__('aruco_node')
         self.pickup_ok_pub = self.create_publisher(Bool, '/task/pickup_ok', 10)
         self.pickup_verified = False
+        
+        self.docking_start_distance = 1.50
+        self.completion_threshold = 0.05
+        
         self.declare_parameter('marker_size', 0.1)
         self.marker_size = self.get_parameter('marker_size').value
         self.target_id = 17
@@ -47,7 +51,7 @@ class ArUcoNode(Node):
     def image_callback(self, msg: Image):
         status_msg = Bool()
         if self.camera_matrix is None:
-            self.get_logger().warn('Waiting for camera calibration info...', throttle_duration_sec=2.0)
+            self.get_logger().warning('Waiting for camera calibration info...')
             status_msg.data = False
             self.status_pub.publish(status_msg)
             return
@@ -73,7 +77,7 @@ class ArUcoNode(Node):
                     if success:
                         marker_found = True
                         rvec, tvec = rvec.flatten(), tvec.flatten()
-
+                        
                         if not self.pickup_verified:
                             self.pickup_verified = True
                             pickup_msg = Bool()
