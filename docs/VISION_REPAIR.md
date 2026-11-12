@@ -18,6 +18,8 @@ acceptance is still required.
   publish `/task/pickup_ok` from the detector.
 - Replace visibility-only forward motion with an explicitly enabled, bounded
   alignment/insertion prototype. Default behaviour is to publish no velocity.
+- Consume Sushma's guarded wheel/IMU feedback and readiness heartbeat for local
+  docking; do not silently fall back to raw wheel odometry.
 - Add installation rules, dependencies, an optional vision launch, and offline
   regression tests.
 
@@ -78,6 +80,8 @@ wall time, so a very slow VM can time out.
 | `/aruco/image` | `sensor_msgs/Image` | Annotated image; sensor-data QoS |
 | `/docking/set_enabled` | `std_srvs/SetBool` | Explicitly activate or disable local motion |
 | `/mdp/follower/set_control` | `std_srvs/SetBool` | Navigation must acknowledge `false` before docking takes control |
+| `/localisation/odometry/filtered` | `nav_msgs/Odometry` | Guarded wheel/IMU pose and body twist; private `docking_odom` -> `base_footprint` |
+| `/localisation/fusion_status` | `std_msgs/String` | Fresh JSON readiness/fault heartbeat required by default |
 | `/drive_controller/cmd_vel` | `geometry_msgs/TwistStamped` | Exclusive velocity output while docking owns control |
 | `/task/docking_done` | `std_msgs/Bool` | Alignment completed in the current docking run |
 | `/task/insertion_ok` | `std_msgs/Bool` | Bounded odometry insertion completed; not proof of contact/load support |
@@ -86,79 +90,31 @@ wall time, so a very slow VM can time out.
 | `/task/pickup_ok` | `std_msgs/Bool` | Fresh visual evidence of pallet rise with fork-relative stability |
 | `/pickup/status` | `std_msgs/String` | Verification result or missing evidence |
 
-`/drive_controller/odom` must use `odom` -> `base_footprint`. Fresh
-`/joint_states`, `/clock`, and the robot's sensor/fork TF tree are also required.
+The wheel input to Sushma's adapter uses `odom` -> `base_footprint`; Imi now
+consumes the guarded estimate in **`docking_odom` -> `base_footprint`**, plus the
+health heartbeat. This private integration origin is used only for relative
+insertion and stationary body-twist checks. It does not replace the raw TF used
+for image transforms or navigation. Fresh `/joint_states`, `/clock`, and the
+robot's sensor/fork TF tree are also required.
 All measurement poses retain the image timestamp. TF publishes
 `camera2_optical_frame` -> `aruco_marker_17` when using the default camera.
 
 ## Build and first stationary check on Ubuntu
 
-Use an isolated checkout so the existing tested baseline is preserved. These
-commands target the **complete GitHub branch**, not the partial local repair
-directory. Use the existing account-level GitHub SSH key.
+The current consumer requires Sushma's updated localisation package in the same
+workspace. Follow [FUSED_DOCKING.md](FUSED_DOCKING.md) to create the isolated
+combined checkout, install dependencies, build, and launch the simulator, fusion
+pipeline and vision nodes. Launching vision alone no longer supplies the default
+motion-feedback source.
 
-```bash
-GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519_github -o IdentitiesOnly=yes' \
-  git clone --branch feature/Imi-Detection --single-branch \
-  git@github.com:Wasam-Ma/Group17-Forklift.git \
-  "$HOME/Group17_Forklift_Vision_Fix"
+Use `aruco:=false` on the simulation launch to prevent a duplicate detector.
+Wait for fusion status `READY` in `docking_odom`, and compare Camera 2 range,
+lateral sign and heading with the known fixture before enabling motion.
 
-cd "$HOME/Group17_Forklift_Vision_Fix" &&
-source /opt/ros/lyrical/setup.bash &&
-rosdep install --from-paths src --ignore-src -r -y --rosdistro lyrical &&
-python3 -m unittest discover -s src/group17_forklift/test -v &&
-colcon build --symlink-install --base-paths src
-```
-
-If the chosen checkout directory already exists, inspect its changes before
-updating it; do not overwrite it with a second clone. `rosdep` requires the
-standard ROS dependency setup and may request package-install permissions.
-Check that `python3 -c 'import cv2; print(cv2.__version__, hasattr(cv2, "aruco"))'`
-reports ArUco support and that `cv_bridge` imports in the sourced ROS environment.
-
-Close any previous simulation in this test domain before starting another.
-Apply the already tested VM rendering settings when launching Gazebo.
-
-Terminal 1:
-
-```bash
-source /opt/ros/lyrical/setup.bash &&
-source "$HOME/Group17_Forklift_Vision_Fix/install/local_setup.bash" &&
-export ROS_DOMAIN_ID=34 &&
-ros2 launch group17_forklift sim.launch.py \
-  sensors:=true pallet_marker:=true aruco:=false
-```
-
-Terminal 2, stationary vision check:
-
-```bash
-source /opt/ros/lyrical/setup.bash &&
-source "$HOME/Group17_Forklift_Vision_Fix/install/local_setup.bash" &&
-export ROS_DOMAIN_ID=34 &&
-ros2 launch group17_forklift vision.launch.py \
-  show_debug:=true require_navigation_release:=false
-```
-
-`aruco:=false` prevents the simulation launch from starting a duplicate detector.
-`require_navigation_release:=false` is **only for an isolated test with no MDP or
-other velocity publisher**. Docking still starts disabled, so this command alone
-must not drive the robot. For integration, use the default `true` and run Keran's
-release service. That package is on the MDP branch and is not included here.
-
-Terminal 3, inspect the result:
-
-```bash
-source /opt/ros/lyrical/setup.bash &&
-source "$HOME/Group17_Forklift_Vision_Fix/install/local_setup.bash" &&
-export ROS_DOMAIN_ID=34 &&
-ros2 topic echo /aruco/entry_pose geometry_msgs/msg/PoseStamped \
-  --once --no-daemon
-```
-
-Compare range, lateral sign and heading against the known fixture before motion.
-Also confirm `/aruco/status` becomes `valid`, `/aruco/visible` becomes false when
-the stream or marker disappears, and `/task/pickup_ok` remains false with the
-pallet on the ground. The Camera 1 mast view is not a substitute for Camera 2.
+The optional explicit `odom_topic`, `odom_frame`, `require_fusion_health`
+parameters are for controlled source experiments. They do not provide automatic
+fallback, and a raw wheel source with unspecified/zero covariance will be rejected.
+The acceptance path uses guarded wheel/IMU feedback with health checks enabled.
 
 ## Controlled motion and task-manager integration
 
@@ -168,6 +124,11 @@ all other velocity sources have released control:
 ```bash
 ros2 service call /docking/set_enabled std_srvs/srv/SetBool '{data: true}'
 ```
+
+Fresh fused feedback and its READY heartbeat are required by default before
+activation. A fusion fault/status timeout fails active docking and stops command
+output while it owns control. Source timeouts and callback scheduling introduce
+a stop delay that must be measured in Gazebo.
 
 With the default navigation-release requirement, this acknowledges an activation
 request, not completed activation. The node waits for Keran's release-service
