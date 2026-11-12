@@ -6,9 +6,10 @@ ekf_filter_node:
     publish_tf: false
 
     map_frame: map
-    odom_frame: odom
+    # A private integration origin for relative docking; never used as SLAM TF.
+    odom_frame: docking_odom
     base_link_frame: base_footprint
-    world_frame: odom
+    world_frame: docking_odom
 
     odom0: /localisation/odom
     odom0_config: [false, false, false,
@@ -30,3 +31,4 @@ ekf_filter_node:
 
     use_control: false
     print_diagnostics: true
+

@@ -17,7 +17,8 @@ def generate_launch_description():
         package='group17_localisation',
         executable='covariance_adapter.py',
         name='covariance_adapter',
-        output='screen'
+        output='screen',
+        parameters=[{'use_sim_time': True}]
     )
 
     ekf_node = Node(
@@ -28,10 +29,12 @@ def generate_launch_description():
         parameters=[
             ekf_config,
             {'use_sim_time': True}
-        ]
+        ],
+        remappings=[('odometry/filtered', '/localisation/ekf_prediction')]
     )
 
     return LaunchDescription([
         covariance_adapter,
         ekf_node
     ])
+

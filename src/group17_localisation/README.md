@@ -1,128 +1,112 @@
 # Group 17 Forklift — Localisation and SLAM
 
-## Overview
+The package provides local wheel/IMU fusion using robot_localization, plus LiDAR
+mapping with slam_toolbox. The 12 November update adds validated, health-gated
+feedback for Imi's relative docking controller.
 
-This package provides localisation and mapping functionality for the autonomous forklift project.
+See [the combined fusion/docking instructions](../../docs/FUSED_DOCKING.md) for
+the exact cross-branch checkout, Lyrical build, launch and acceptance procedure.
 
-It integrates:
+## Topics and frames
 
-- Wheel odometry from the differential-drive controller
-- IMU angular velocity measurements
-- Extended Kalman Filter (EKF) using `robot_localization`
-- LiDAR-based 2D mapping using `slam_toolbox`
-- Occupancy-grid map saving
+| Topic | Type | Purpose |
+| --- | --- | --- |
+| /drive_controller/odom | nav_msgs/msg/Odometry | Wheel input, odom -> base_footprint |
+| /imu | sensor_msgs/msg/Imu | Gyro input, imu_link |
+| /localisation/odom | nav_msgs/msg/Odometry | Validated wheel velocity; unknown covariance receives a provisional value |
+| /localisation/imu | sensor_msgs/msg/Imu | Validated gyro; unknown covariance receives a provisional value |
+| /localisation/ekf_prediction | nav_msgs/msg/Odometry | Internal EKF prediction in docking_odom; not a health indication |
+| /localisation/odometry/filtered | nav_msgs/msg/Odometry | Guarded feedback for local relative docking |
+| /localisation/fusion_status | std_msgs/msg/String | JSON readiness, fault reason, private frame and ROS timestamp |
+| /scan | sensor_msgs/msg/LaserScan | LiDAR scan for SLAM |
+| /map | nav_msgs/msg/OccupancyGrid | SLAM map |
 
-## ROS 2 Topics
+The EKF fuses forward wheel velocity and IMU yaw rate in 2D. It uses an arbitrary
+private integration origin, **docking_odom**, and **publish_tf: false**. Imi's
+insertion controller uses displacement/yaw relative to its starting sample;
+this output is not a global map pose.
 
-| Topic | Message Type | Purpose |
-|---|---|---|
-| `/drive_controller/odom` | `nav_msgs/msg/Odometry` | Wheel odometry input |
-| `/imu` | `sensor_msgs/msg/Imu` | IMU input |
-| `/scan` | `sensor_msgs/msg/LaserScan` | LiDAR measurements |
-| `/localisation/odom` | `nav_msgs/msg/Odometry` | Odometry with assigned covariance |
-| `/localisation/imu` | `sensor_msgs/msg/Imu` | IMU with assigned covariance |
-| `/odometry/filtered` | `nav_msgs/msg/Odometry` | EKF-filtered odometry |
-| `/map` | `nav_msgs/msg/OccupancyGrid` | SLAM occupancy grid |
-| `/map_metadata` | `nav_msgs/msg/MapMetaData` | Map information |
+The established TF chain is unchanged:
 
-## TF Relationships
+- map -> odom: SLAM Toolbox.
+- odom -> base_footprint: differential-drive controller, once only.
+- Physical robot/sensor/fork transforms: Robot State Publisher.
 
-The intended transform chain is:
+SLAM still uses the drive-controller TF, not the local EKF's private pose. This
+update does not migrate the global localisation architecture.
 
-`map → odom → base_footprint → base_link → lidar_link`
+## Guard and covariance policy
 
-Transform publishers:
+The covariance adapter now also validates frames, finite measurements, covariance
+and time. All three streams (wheel, IMU, filter prediction) must stay fresh for
+0.5 s before READY. The default source timeout is 0.35 s on both wall arrival time
+and ROS message age. Duplicate/old stamps cannot refresh freshness. A steady
+clock checks the pipeline even if the simulation clock stops.
 
-- `map → odom`: SLAM Toolbox
-- `odom → base_footprint`: Differential-drive controller
-- `base_footprint → base_link`: Robot State Publisher
-- `base_link → lidar_link`: Robot State Publisher
+After READY, losing or rejecting any source latches FAULT and stops forwarding
+the consumer estimate. Recover while stopped by restarting localisation and
+resetting/restarting docking. The filter may keep predicting, which is why the
+internal prediction topic must never bypass the guard.
 
-The EKF publishes `/odometry/filtered` but does not publish TF. The SLAM transform chain currently uses the drive controller's odometry rather than the EKF-filtered pose.
+Existing valid nonzero source covariance is retained. Entirely zero covariance
+gets the existing **provisional** fused-component variance:
 
-## Launch Instructions
+- Forward velocity: 0.0025 (m/s)^2.
+- IMU yaw rate: 0.0004 (rad/s)^2.
 
-From the repository root, build the packages:
+These are assumed values, not measured noise or accuracy guarantees. Unavailable
+IMU angular velocity (-1 sentinel), nonfinite, nonsymmetric and indefinite
+covariance are rejected. The EKF output itself must provide valid covariance.
+
+## Build and launch
+
+The target integration environment is Ubuntu 26.04 ARM64 / ROS 2 Lyrical /
+Gazebo Jetty. Install declared dependencies with rosdep, then:
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --base-paths src
-source install/setup.bash
+source /opt/ros/lyrical/setup.bash &&
+colcon build --symlink-install --base-paths src &&
+source install/local_setup.bash
 ```
 
-Start the simulator:
+Run the simulator in a separate terminal using its tested rendering settings.
+For local fusion without a second mapping node:
 
 ```bash
-ros2 launch group17_forklift sim.launch.py sensors:=true
+ros2 launch group17_localisation ekf.launch.py
 ```
 
-In another terminal, source the environment and start localisation:
+For the existing fusion-plus-mapping launch:
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-source install/setup.bash
 ros2 launch group17_localisation localisation.launch.py
 ```
 
-The simulator and localisation launch commands must run in separate terminals.
+Choose one localisation launch, not both: the combined launch already includes
+the EKF/adapter. Source the same overlay and ROS_DOMAIN_ID in all terminals.
 
-## EKF Configuration
+## Tests and evidence
 
-The EKF uses:
+```bash
+python3 -m unittest discover -s src/group17_localisation/test -v
+```
 
-- Wheel odometry forward velocity
-- IMU yaw angular velocity
-- Two-dimensional mode
-- A 30 Hz configured filter frequency
+The added tests run without ROS and explicitly stub ROS wrapper types. They check
+covariance and health-gate failure behaviour, including IMU loss while predictions
+continue. They do not prove the actual EKF, colcon installation or Gazebo control
+has passed. New offline evidence is recorded under docs/evidence.
 
-A covariance adapter republishes the sensor messages with provisional uncertainty values:
+Earlier author-reported tests established sensor publication, EKF output on the
+old /odometry/filtered topic, SLAM map publication, TF visibility, simple motion,
+RViz display and saved preliminary maps. Those tests predate this new guarded
+feedback path and must not be counted as its runtime acceptance. Existing maps
+remain preliminary, not navigation-ready approvals.
 
-- Forward velocity variance: `0.0025 (m/s)²`
-- Yaw angular velocity variance: `0.0004 (rad/s)²`
+## Remaining scope
 
-These are assumed values, not experimentally calibrated sensor noise measurements.
+- Run the combined Lyrical/Jetty acceptance in docs/FUSED_DOCKING.md.
+- Measure localisation/heading error and calibrate uncertainty assumptions.
+- Maintain the existing global TF ownership; do not enable another odom TF.
+- Wheel/gyro integration does not independently measure longitudinal slip.
+- Resolve visibility or alternative load evidence before claiming pickup success.
 
-## SLAM Configuration
-
-SLAM Toolbox uses:
-
-- LiDAR topic: `/scan`
-- Mapping mode: `mapping`
-- Map frame: `map`
-- Odometry frame: `odom`
-- Robot base frame: `base_footprint`
-- Maximum laser range: 15 m
-- Minimum travel distance: 0.05 m
-- Minimum travel heading: 0.05 rad
-
-The reduced movement thresholds allow mapping updates after smaller robot movements, at the cost of potentially increased processing.
-
-## Saved Maps
-
-The `maps/` directory contains:
-
-- `test_map.pgm` and `test_map.yaml`: Initial test map
-- `improved_test_map.pgm` and `improved_test_map.yaml`: Map saved after additional robot movement and SLAM parameter adjustments
-
-These are preliminary test maps, not validated navigation-ready maps.
-
-## Testing Performed
-
-- Verified wheel odometry, IMU and LiDAR topics.
-- Confirmed SLAM Toolbox reached the active lifecycle state.
-- Confirmed `/map` and `/map_metadata` publication.
-- Confirmed EKF output on `/odometry/filtered`.
-- Verified the `map → odom`, `odom → base_footprint` and `base_link → lidar_link` transforms.
-- Performed a forward-motion test and observed both wheel odometry and EKF positions update.
-- Performed rotation tests and observed changes in robot orientation.
-- Visualised the occupancy grid and LiDAR data in RViz.
-- Saved occupancy-grid test maps.
-
-## Known Limitations
-
-- EKF uncertainty parameters are provisional and require calibration.
-- EKF-filtered odometry is not currently used as the SLAM odometry TF source.
-- The saved maps have limited environmental coverage.
-- Some dropped-message and scan-processing warnings were observed.
-- Local simulator compatibility adjustments were needed for ROS 2 Jazzy and Gazebo Harmonic; the team's target environment may differ.
-- No independent ground-truth localisation accuracy validation has been performed.

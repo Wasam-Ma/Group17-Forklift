@@ -12,4 +12,6 @@ install(
   PROGRAMS scripts/covariance_adapter.py
   DESTINATION lib/${PROJECT_NAME}
 )
+install(FILES scripts/fusion_checks.py DESTINATION lib/${PROJECT_NAME})
 ament_package()
+
