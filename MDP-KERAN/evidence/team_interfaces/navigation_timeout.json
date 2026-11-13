@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "upstream_manager_source_unchanged": true,
+  "mock_inputs": false,
+  "scenario": "moving_navigation_timeout",
+  "states": [
+    "NAVIGATE",
+    "TIMEOUT"
+  ],
+  "final_state": "TIMEOUT",
+  "post_timeout_follower_publications": 0,
+  "route_input": "Synthetic map/kinematic plant; test goal only",
+  "docking_controller_provided": false,
+  "pickup_verified": false
+}

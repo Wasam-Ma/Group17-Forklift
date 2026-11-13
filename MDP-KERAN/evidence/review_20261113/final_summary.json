@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-13",
+  "baseline_tests": 78,
+  "final_installed_tests": 95,
+  "primary_root": "/home/ir/\u684c\u9762/MDP-KERAN",
+  "source_install_checks": 22,
+  "all_source_install_checks_match": true,
+  "selected_goal": null,
+  "real_slam_navigation_accepted": false,
+  "actual_gazebo_tested_this_run": false,
+  "github_mutations": false,
+  "original_team_clone_status": "unchanged: mdp...origin/mdp",
+  "historical_evidence_preserved": true,
+  "isolated_test_domains": [
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197
+  ]
+}

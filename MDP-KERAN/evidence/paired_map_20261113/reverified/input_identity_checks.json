@@ -1,0 +1,10 @@
+{
+  "valid_capture_accepted": true,
+  "rejections": {
+    "snapshot.json": "Pinned capture file changed: snapshot.json",
+    "session.json": "Pinned capture file changed: session.json",
+    "map.pgm": "Pinned capture file changed: map.pgm",
+    "map.yaml": "Pinned capture file changed: map.yaml",
+    "missing_pins": "All four capture inputs must be pinned"
+  }
+}

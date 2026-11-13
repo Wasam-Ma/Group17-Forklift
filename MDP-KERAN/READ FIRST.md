@@ -1,8 +1,3 @@
-Pre-docking candidates and downloaded maps: [PRE_DOCKING_REVIEW.md](PRE_DOCKING_REVIEW.md).
+# Start here
 
-Current docking handoff and commands: [DOCKING_HANDOFF.md](DOCKING_HANDOFF.md).
-
-Latest local integration update: see [LOCAL_INTEGRATION.md](LOCAL_INTEGRATION.md).
-
-Not yet completed:
-SLAM integration, complete Gazebo obstacle navigation, cargo loading and pallet handling. At present, team members are required to confirm the map/source of positioning, as well as the actual safe envelope for empty and loaded conditions.
+The current entry points are [README.md](README.md), [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md), and [the mdp publication note](GITHUB_MDP_UPDATE_20261113.md). No live route is approved.

@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/Wasam-Ma/Group17-Forklift",
+  "branch": "sushma-localisation-slam",
+  "commit": "65ee073f1bfd8a3d68ce0fb89e95928761eb6a81",
+  "repository_directory": "mapping_handover/Group17_PairedMap_20261113_023902",
+  "files": {
+    "coverage_review/coverage.json": "c5045269fa36fa6f73d168cb4ece3bbad86db0837ed26247f819fa61b8915360",
+    "coverage_review/coverage.svg": "a56a49a681defc3712c5d50d03e3466953f3316ae4cf2c54d7b5360c01f49c66",
+    "map.pgm": "1e8f43f14053f113e93e06f59ff826fc8daf0d04f913972733988a1df5a3ff40",
+    "map.yaml": "ebbf517b672bd68a15b53f8f2592bf07d9772bba6f14e6b3d56a5571535f234a",
+    "session.json": "1472fd605619b766ae1b201c3131b299142d303ca550e5ab50e9f4a3ec62e183",
+    "snapshot.json": "caa51df9ba19e537f3227a5fbbec2cd8872eb57194881a307028db08a278efa5"
+  },
+  "github_mutations": false,
+  "original_map_files_modified": false
+}

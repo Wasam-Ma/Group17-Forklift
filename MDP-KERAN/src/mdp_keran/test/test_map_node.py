@@ -80,3 +80,22 @@ def test_path_preserves_exact_goal_position_and_heading(planner):
     assert result.poses[-1].pose.position.x==.43
     assert result.poses[-1].pose.position.y==.21
     assert result.poses[-1].pose.orientation.z==pytest.approx(math.sin(.7/2))
+
+
+def test_invalid_goal_orientation_clears_existing_route(planner):
+    from geometry_msgs.msg import PoseStamped
+    from test_follower_handoff import Recorder
+    planner.path_pub=Recorder();planner.map_cb(make_map())
+    pose=PoseStamped();pose.header.frame_id='map';pose.pose.orientation.w=1.
+    planner.pose_cb(pose);planner.goal_cb(pose);planner.tick()
+    assert planner.path_pub.messages[-1].poses
+    invalid=PoseStamped();invalid.header.frame_id='map';invalid.pose.orientation.w=0.
+    planner.goal_cb(invalid);planner.tick()
+    assert not planner.path_pub.messages[-1].poses
+    assert planner.last_status.startswith('input_or_tf_error:')
+
+
+def test_zero_map_quaternion_is_invalid(planner):
+    msg=make_map();msg.info.origin.orientation.w=0.
+    planner.map_cb(msg)
+    assert planner.engine is None and planner.map_error.startswith('invalid_map:')

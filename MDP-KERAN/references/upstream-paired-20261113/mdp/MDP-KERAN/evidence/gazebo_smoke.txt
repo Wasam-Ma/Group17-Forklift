@@ -1,0 +1,22 @@
+PASS  Simulation clock advances (world is running)
+PASS  /clock: messages received
+PASS  /joint_states: messages received
+PASS  /drive_controller/odom: messages received
+PASS  /imu: messages received
+PASS  /scan: messages received
+PASS  /camera1/image_raw: messages received
+PASS  /camera1/camera_info: messages received
+PASS  /camera2/image_raw: messages received
+PASS  /camera2/camera_info: messages received
+PASS  All five joint positions are finite
+PASS  Lift position is within 0..0.40 m (5 mm tolerance)
+PASS  Odometry uses odom -> base_footprint
+PASS  TF contains chassis, lift and sensor frames
+PASS  IMU frame is imu_link
+PASS  LiDAR frame and range limits are valid
+PASS  LiDAR sees at least one wall/obstacle
+PASS  Camera 1: image size and optical frame
+PASS  Camera 1: matching camera_info
+PASS  Camera 2: image size and optical frame
+PASS  Camera 2: matching camera_info
+This checks data flow only; inspect motion, camera views and pickup separately.

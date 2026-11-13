@@ -1,0 +1,60 @@
+{
+  "remote_operations": "GET only",
+  "files": [
+    {
+      "file": "vision/src/group17_forklift/tools/aruco_node.py",
+      "commit": "baf343587b1110968d78237403126b6c73fe5dea",
+      "sha256": "7a690312acb2040aa5458ec02719ad3328595b9e44016fc4745872c135f88622"
+    },
+    {
+      "file": "vision/src/group17_forklift/package.xml",
+      "commit": "baf343587b1110968d78237403126b6c73fe5dea",
+      "sha256": "c1d29f2cad9970ed9dc919477f7f0d2de57e1c1cee404f6b69cd2476864135f4"
+    },
+    {
+      "file": "vision/src/group17_forklift/CMakeLists.txt",
+      "commit": "baf343587b1110968d78237403126b6c73fe5dea",
+      "sha256": "1050fbb3fbfe6fff653efaa8be19d0569a4fea7c2a8bcfd9924c089ccd561317"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/README.md",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "f1067b0e2c8d80edfa15129c82f9bdeaf17569d60714effeb573044b43cff348"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/group17_task_manager/__init__.py",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/group17_task_manager/task_manager.py",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "eb8e3c311a8dfeb4628f9e65874b0f45ff67d6ff2d9ecd49502e5f0e8ebbeb4a"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/launch/task_manager.launch.py",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "357fad9311e866723bdf1eb9dad66bfa54b4575fdb949c04027658153b46d342"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/package.xml",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "55b53190be0b15f05d78a1c705ef6f9cd88f0f8040dbe26773a91f8e5bd03c40"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/resource/group17_task_manager",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/setup.cfg",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "d246eecd0df138bbba489d4b0bc24e8cc6e9ad3bbce30af3fb44d5b8a9900c2b"
+    },
+    {
+      "file": "task-manager/src/group17_task_manager/setup.py",
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "sha256": "5bde997f1f919fe8ada5cf8412171f4cea73e6da24094f343ff6c2b42128ea6b"
+    }
+  ]
+}

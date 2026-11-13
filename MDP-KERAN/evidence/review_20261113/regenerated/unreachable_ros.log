@@ -1,0 +1,22 @@
+[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-13/mdp-keran-kieran-ros-2-gazebo/work/MDP-KERAN/local_integration/ros-log/2026-11-13-02-39-43-705874-ir-PC-120
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fixture-1]: process started with pid [130]
+[INFO] [planner-2]: process started with pid [131]
+[INFO] [follower-3]: process started with pid [132]
+[follower-3] [INFO] [1794508784.475529937] [mdp_follower]: waiting_for_path
+[follower-3] [INFO] [1794508784.528033773] [mdp_follower]: no_path
+[planner-2] [INFO] [1794508784.549321062] [mdp_planner]: planning: goal changed
+[planner-2] [INFO] [1794508784.581868110] [mdp_planner]: planning: map changed
+[planner-2] [INFO] [1794508784.588008858] [mdp_planner]: Map 24x20 -> 24x20, factor=1, resolution=0.250m, inflation=0.377m
+[planner-2] [INFO] [1794508785.005731095] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794508785.502269450] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794508785.504125407] [mdp_planner]: blocked_route
+[planner-2] [INFO] [1794508786.001590194] [mdp_planner]: planning: off path
+[planner-2] [INFO] [1794508786.003018087] [mdp_planner]: blocked_route
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [follower-3]: sending signal 'SIGINT' to process[follower-3]
+[INFO] [planner-2]: sending signal 'SIGINT' to process[planner-2]
+[INFO] [fixture-1]: sending signal 'SIGINT' to process[fixture-1]
+[INFO] [follower-3]: process has finished cleanly [pid 132]
+[INFO] [planner-2]: process has finished cleanly [pid 131]
+[INFO] [fixture-1]: process has finished cleanly [pid 130]

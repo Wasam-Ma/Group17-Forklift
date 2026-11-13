@@ -1,3 +1,5 @@
+Current verified status and commands: [CONTINUATION_20261113.md](CONTINUATION_20261113.md). The material below is the historical 2026-11-10 record; use the current report for footprint profiles, updated docking interfaces and blockers.
+
 # Follower control handoff — local update, 2026-11-10
 
 ## Requirement audit

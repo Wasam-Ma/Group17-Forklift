@@ -2,7 +2,7 @@
 # Source this file before local integration commands.
 MDP_LOCAL_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 source /opt/ros/jazzy/setup.bash
-for mdp_overlay in forklift/install slam-install install; do
+for mdp_overlay in forklift/install slam-install task-install install; do
   if [[ -f "$MDP_LOCAL_ROOT/local_integration/$mdp_overlay/setup.bash" ]]; then
     source "$MDP_LOCAL_ROOT/local_integration/$mdp_overlay/setup.bash"
   fi

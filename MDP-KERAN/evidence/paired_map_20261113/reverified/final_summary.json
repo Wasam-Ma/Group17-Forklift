@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-13",
+  "scope": "conditional_offline_validation_no_vehicle_execution",
+  "source_tests_passed": 115,
+  "installed_spatial_subset_passed": 20,
+  "capture_identity_negative_checks_passed": 5,
+  "installed_files_matching_source": 24,
+  "reference_files_verified_against_github": 413,
+  "map_files_verified_against_github": 6,
+  "world_map_alignment_independently_verified": false,
+  "second_pair_available": false,
+  "selected_goal": null,
+  "autonomous_motion_approved": false,
+  "source_map_modified": false,
+  "github_mutations": false,
+  "vehicle_or_gazebo_launched": false,
+  "live_goals_or_motion_commands_sent": false,
+  "original_team_clone_status": "## mdp...origin/mdp",
+  "production_unknown_policy_changed": false,
+  "production_radius_reduced": false,
+  "current_navigation_follower_supports_reverse": false
+}

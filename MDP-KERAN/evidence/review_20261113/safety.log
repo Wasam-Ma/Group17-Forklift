@@ -1,0 +1,8 @@
+[INFO] [1794508728.985173832] [mdp_follower]: waiting_for_path
+[INFO] [1794508729.037440193] [mdp_follower]: tracking
+[INFO] [1794508730.736311931] [mdp_follower]: stale_input
+PASS stale-pose watchdog
+[INFO] [1794508731.136414548] [mdp_follower]: no_path
+PASS empty-path stop
+[INFO] [1794508731.436864454] [mdp_follower]: missing_tf
+PASS missing-TF stop

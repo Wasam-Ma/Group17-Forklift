@@ -18,9 +18,11 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='false'),
         DeclareLaunchArgument('enabled', default_value='false'),
         DeclareLaunchArgument('algorithm', default_value='mdp'),
+        DeclareLaunchArgument('footprint_profile', default_value='unloaded', choices=['unloaded','loaded']),
         include('group17_forklift', 'sim.launch.py',
                 {'gui':LaunchConfiguration('gui'), 'sensors':'true'}),
         include('group17_localisation', 'localisation.launch.py'),
         include('mdp_keran', 'navigation.launch.py',
                 {'enabled':LaunchConfiguration('enabled'),
+                 'footprint_profile':LaunchConfiguration('footprint_profile'),
                  'algorithm':LaunchConfiguration('algorithm'), 'use_sim_time':'true'})])

@@ -108,3 +108,12 @@ def test_yaw_change_is_new_target(follower):
     feed(follower,goal=(1,0,0));signature=follower.signature
     feed(follower,goal=(1,0,math.pi/2))
     assert signature!=follower.signature
+
+
+def test_invalid_odometry_orientation_stops_tracking(follower):
+    feed(follower,goal=(1,0,0));follower.tick()
+    assert follower.pub.messages[-1].twist.linear.x>0
+    follower.pose.pose.orientation.w=0.
+    follower.tick()
+    assert follower.last_status=='missing_tf'
+    assert follower.pub.messages[-1].twist.linear.x==0.

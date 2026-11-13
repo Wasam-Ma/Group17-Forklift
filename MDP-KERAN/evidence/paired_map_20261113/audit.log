@@ -1,0 +1,74 @@
+Verified hashes/transform; built unchanged production planning masks.
+Finished MDP/A* routes; checking continuous sweeps and turning.
+{
+  "selected_goal": null,
+  "autonomous_motion_approved": false,
+  "routes": [
+    {
+      "start": "current_base",
+      "goal": "predocking_020m_gap",
+      "statuses": {
+        "mdp": "success",
+        "astar": "success"
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "predocking_025m_gap_diagnostic",
+      "statuses": {
+        "mdp": "success",
+        "astar": "success"
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "historical_B_010m_gap",
+      "statuses": {
+        "mdp": "success",
+        "astar": "success"
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "historical_A_past_entry",
+      "statuses": {
+        "mdp": "success",
+        "astar": "success"
+      }
+    },
+    {
+      "start": "pickup_loaded",
+      "goal": "preplacement_base",
+      "statuses": {
+        "mdp": "invalid_goal",
+        "astar": "invalid_goal"
+      }
+    },
+    {
+      "start": "preplacement_base",
+      "goal": "placement_base",
+      "statuses": {
+        "mdp": "invalid_start",
+        "astar": "invalid_start"
+      }
+    },
+    {
+      "start": "placement_base",
+      "goal": "after_reverse_withdrawal_base",
+      "statuses": {
+        "mdp": "invalid_goal",
+        "astar": "invalid_goal"
+      }
+    }
+  ],
+  "blockers": [
+    "independent_world_map_pair_missing",
+    "capture_fusion_not_ready",
+    "reference_scene_and_low_obstacles_unverified",
+    "marker_capture_and_physical_docking_unverified",
+    "loaded_preplacement_blocked_by_production_planner",
+    "withdrawal_turn_intersects_unknown",
+    "3d_placement_and_fork_withdrawal_unverified",
+    "point_b_sensing_team_decision_pending"
+  ]
+}

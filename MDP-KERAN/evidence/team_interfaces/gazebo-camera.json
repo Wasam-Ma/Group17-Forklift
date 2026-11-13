@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "camera": "Actual stationary Gazebo camera2",
+  "images": 10,
+  "raw_visible": true,
+  "guard_valid": true,
+  "marker_pose": {
+    "frame": "fork_carriage_link",
+    "position": [
+      0.94612601427089,
+      0.002749803005167528,
+      0.004091425321739714
+    ]
+  },
+  "upstream_pickup_signals_without_lift": 1,
+  "velocity_or_goal_publishers_created_by_test": false,
+  "seconds": 7.605466402999923,
+  "limitation": "Spawn pose only; no A/B route, docking or lifted-pallet verification"
+}

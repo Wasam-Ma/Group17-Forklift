@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "scope": "HYPOTHETICAL world=map only; NOT verified alignment, NOT live results",
+  "map": {
+    "width": 118,
+    "height": 109,
+    "resolution_m": 0.05,
+    "origin_xy_yaw": [
+      -2.936,
+      -2.484,
+      0.0
+    ],
+    "cells": 12862,
+    "counts": {
+      "free": 3008,
+      "occupied": 37,
+      "unknown": 9817,
+      "uncertain": 0
+    },
+    "unknown_fraction": 0.7632561032498834,
+    "source_grid_sha256": "e6efa673bf19b82cd44d847c36defaeaa21e2898efdf1037a0a7fdc85511591e",
+    "original_resolution_preserved": true
+  },
+  "map_from_world_snapshot_xy_yaw": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "world_map_alignment_verified": false,
+  "selected_navigation_goal": null,
+  "route_executed": false,
+  "low_obstacles_verified": false,
+  "review_poses": [
+    {
+      "name": "predocking_020m_gap",
+      "source": "fixture_world_to_map_snapshot",
+      "load": "unloaded",
+      "coverage": {
+        "pose_map_xy_yaw": [
+          0.15,
+          0.0,
+          0.0
+        ],
+        "review_radius_m": 1.03,
+        "cell_counts": {
+          "free": 631,
+          "occupied": 0,
+          "unknown": 782,
+          "uncertain": 0,
+          "outside": 0
+        },
+        "coverage_only_pass": false,
+        "blocked_patch_corners_map_xy": [
+          [
+            -0.8859999999999997,
+            -1.0339999999999998
+          ],
+          [
+            1.1640000000000006,
+            -1.0339999999999998
+          ],
+          [
+            1.1640000000000006,
+            1.016
+          ],
+          [
+            -0.8859999999999997,
+            1.016
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B_preplacement",
+      "source": "fixture_world_to_map_snapshot",
+      "load": "loaded",
+      "coverage": {
+        "pose_map_xy_yaw": [
+          -0.973913,
+          -1.0,
+          0.0
+        ],
+        "review_radius_m": 1.1528563679671602,
+        "cell_counts": {
+          "free": 0,
+          "occupied": 0,
+          "unknown": 1766,
+          "uncertain": 0,
+          "outside": 0
+        },
+        "coverage_only_pass": false,
+        "blocked_patch_corners_map_xy": [
+          [
+            -2.136,
+            -2.184
+          ],
+          [
+            0.2140000000000004,
+            -2.184
+          ],
+          [
+            0.2140000000000004,
+            0.16600000000000037
+          ],
+          [
+            -2.136,
+            0.16600000000000037
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B_placement",
+      "source": "fixture_world_to_map_snapshot",
+      "load": "loaded",
+      "coverage": {
+        "pose_map_xy_yaw": [
+          -0.673913,
+          -1.0,
+          0.0
+        ],
+        "review_radius_m": 1.1528563679671602,
+        "cell_counts": {
+          "free": 0,
+          "occupied": 0,
+          "unknown": 1766,
+          "uncertain": 0,
+          "outside": 0
+        },
+        "coverage_only_pass": false,
+        "blocked_patch_corners_map_xy": [
+          [
+            -1.8359999999999999,
+            -2.184
+          ],
+          [
+            0.5140000000000002,
+            -2.184
+          ],
+          [
+            0.5140000000000002,
+            0.16600000000000037
+          ],
+          [
+            -1.8359999999999999,
+            0.16600000000000037
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B_withdrawn",
+      "source": "fixture_world_to_map_snapshot",
+      "load": "unloaded",
+      "coverage": {
+        "pose_map_xy_yaw": [
+          -1.373913,
+          -1.0,
+          0.0
+        ],
+        "review_radius_m": 1.03,
+        "cell_counts": {
+          "free": 0,
+          "occupied": 0,
+          "unknown": 1415,
+          "uncertain": 0,
+          "outside": 0
+        },
+        "coverage_only_pass": false,
+        "blocked_patch_corners_map_xy": [
+          [
+            -2.436,
+            -2.034
+          ],
+          [
+            -0.33599999999999985,
+            -2.034
+          ],
+          [
+            -0.33599999999999985,
+            0.06600000000000028
+          ],
+          [
+            -2.436,
+            0.06600000000000028
+          ]
+        ]
+      }
+    }
+  ],
+  "next_checks": [
+    "Expand known-free coverage around failed review disks; do not edit unknown cells into free space.",
+    "Keran must validate a continuous route, final heading and current planner inflation on this exact map revision.",
+    "Confirm low obstacles and pallet geometry independently of the high-mounted 2D LiDAR scan.",
+    "Imi must validate actual marker view and docking capture.",
+    "Refresh world/map correspondence after SLAM corrections."
+  ],
+  "source_commit": "810d77e4d999be111c4da8be98a737dea0686d04"
+}

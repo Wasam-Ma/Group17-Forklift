@@ -1,0 +1,4 @@
+{"scenario": "open", "status": "success", "reached": true, "commands": 283, "passed": true}
+{"scenario": "detour", "status": "success", "reached": true, "commands": 665, "passed": true}
+{"scenario": "unreachable", "status": "blocked_route", "reached": false, "commands": 13, "passed": true}
+PASS: all three ROS scenarios

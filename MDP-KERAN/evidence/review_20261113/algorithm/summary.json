@@ -1,0 +1,216 @@
+{
+  "seed": 20261108,
+  "trials": 1000,
+  "max_steps": 1000,
+  "config": {
+    "discount": 0.95,
+    "intended_probability": 0.8,
+    "goal_reward": 100.0,
+    "collision_reward": -100.0,
+    "step_reward": -1.0,
+    "unknown_cost": 4.0,
+    "proximity_cost": 3.0,
+    "proximity_radius": 1.0,
+    "robot_radius": 0.0,
+    "occupied_threshold": 65,
+    "tolerance": 0.0001,
+    "max_iterations": 2000
+  },
+  "deterministic_checks": {
+    "maps": 18,
+    "reachable_cells_checked": 596,
+    "unreachable_cells_checked": 96,
+    "line_1x5": [
+      97.0,
+      98.0,
+      99.0,
+      100.0,
+      0.0
+    ],
+    "square_3x3": {
+      "V(0,0)": 99.0,
+      "V(1,1)": 100.0,
+      "V(goal)": 0
+    }
+  },
+  "blocked_route": "unreachable (blocked route)",
+  "scenarios": {
+    "obstacles_unknown": {
+      "mdp": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": 47.809908416661266,
+        "return_standard_error": 0.14792220216528923,
+        "return_ci95": [
+          47.5199809004173,
+          48.09983593290523
+        ],
+        "mean_collision_attempts": 0,
+        "collision_trial_rate": 0.0,
+        "mean_min_clearance_m": 0.29507516215959695,
+        "mean_distance_m": 7.130041587013923,
+        "mean_steps": 10.883,
+        "policy_expected_return": 47.75253265995152,
+        "truncation_tail_bound": 1.0583645495489592e-19,
+        "solver_start_value": 47.75253259704777,
+        "solver_policy_value_error": 6.290375154094363e-08,
+        "mc_value_error": 0.05737581961349747,
+        "mc_within_3se_tolerance": true
+      },
+      "astar": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": 27.79877364837426,
+        "return_standard_error": 1.3319855517807082,
+        "return_ci95": [
+          25.188081966884074,
+          30.40946532986445
+        ],
+        "mean_collision_attempts": 0.243,
+        "collision_trial_rate": 0.203,
+        "mean_min_clearance_m": 0.25735229073212246,
+        "mean_distance_m": 6.316953782873632,
+        "mean_steps": 10.624,
+        "policy_expected_return": 27.53893154001264,
+        "truncation_tail_bound": 1.0583645495489592e-19
+      },
+      "collision_difference_astar_minus_mdp": {
+        "mean": 0.243,
+        "ci95": [
+          0.21030679876477362,
+          0.27569320123522634
+        ]
+      }
+    },
+    "wall_start": {
+      "mdp": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": 64.48620150067768,
+        "return_standard_error": 0.10813109308635427,
+        "return_ci95": [
+          64.27426455822842,
+          64.69813844312694
+        ],
+        "mean_collision_attempts": 0,
+        "collision_trial_rate": 0.0,
+        "mean_min_clearance_m": 0.25,
+        "mean_distance_m": 4.561194585326837,
+        "mean_steps": 7.584,
+        "policy_expected_return": 64.45366301587167,
+        "truncation_tail_bound": 1.0583645495489592e-19,
+        "solver_start_value": 64.45366008146807,
+        "solver_policy_value_error": 2.9344035965550574e-06,
+        "mc_value_error": 0.032541419209607625,
+        "mc_within_3se_tolerance": true
+      },
+      "astar": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": 48.233414256035665,
+        "return_standard_error": 1.2135811280716031,
+        "return_ci95": [
+          45.854795245015325,
+          50.612033267056006
+        ],
+        "mean_collision_attempts": 0.125,
+        "collision_trial_rate": 0.109,
+        "mean_min_clearance_m": 0.25,
+        "mean_distance_m": 4.46008484554746,
+        "mean_steps": 7.723,
+        "policy_expected_return": 48.59516379034274,
+        "truncation_tail_bound": 1.0583645495489592e-19
+      },
+      "collision_difference_astar_minus_mdp": {
+        "mean": 0.125,
+        "ci95": [
+          0.10151935391134348,
+          0.14848064608865652
+        ]
+      }
+    },
+    "narrow_corridor": {
+      "mdp": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": -112.42180683789704,
+        "return_standard_error": 3.9626822222411153,
+        "return_ci95": [
+          -120.18866399348963,
+          -104.65494968230445
+        ],
+        "mean_collision_attempts": 1.963,
+        "collision_trial_rate": 0.83,
+        "mean_min_clearance_m": 0.25,
+        "mean_distance_m": 4.0,
+        "mean_steps": 9.963,
+        "policy_expected_return": -115.21951868253481,
+        "truncation_tail_bound": 1.0583645495489592e-19,
+        "solver_start_value": -115.21954853021188,
+        "solver_policy_value_error": 2.9847677069483325e-05,
+        "mc_value_error": 2.797741692314844,
+        "mc_within_3se_tolerance": true
+      },
+      "astar": {
+        "trials": 1000,
+        "successes": 1000,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "success_ci95": [
+          0.9961731014136095,
+          1.0
+        ],
+        "mean_discounted_return": -112.42180683789704,
+        "return_standard_error": 3.9626822222411153,
+        "return_ci95": [
+          -120.18866399348963,
+          -104.65494968230445
+        ],
+        "mean_collision_attempts": 1.963,
+        "collision_trial_rate": 0.83,
+        "mean_min_clearance_m": 0.25,
+        "mean_distance_m": 4.0,
+        "mean_steps": 9.963,
+        "policy_expected_return": -115.21951868253481,
+        "truncation_tail_bound": 1.0583645495489592e-19
+      },
+      "collision_difference_astar_minus_mdp": {
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

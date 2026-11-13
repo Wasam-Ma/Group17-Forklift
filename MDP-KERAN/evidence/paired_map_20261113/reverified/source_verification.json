@@ -1,0 +1,61 @@
+{
+  "branches": {
+    "main": {
+      "commit": "4350449092ef54176515e9fea897b080d69cf59f",
+      "manifest_head_matches": true,
+      "files_verified": 33
+    },
+    "docs/geometry-handoff": {
+      "commit": "37b37da5e60ede9a8887dcbe3eaccab4522eff75",
+      "manifest_head_matches": true,
+      "files_verified": 47
+    },
+    "sushma-localisation-slam": {
+      "commit": "65ee073f1bfd8a3d68ce0fb89e95928761eb6a81",
+      "manifest_head_matches": true,
+      "files_verified": 81
+    },
+    "feature/Imi-Detection": {
+      "commit": "8ef94ea29aad409d150dc1f9591962d35da88adf",
+      "manifest_head_matches": true,
+      "files_verified": 62
+    },
+    "feature/task-manager": {
+      "commit": "d4d26c81cf9d92afbd92dcfe2ae28838a105d17b",
+      "manifest_head_matches": true,
+      "files_verified": 41
+    },
+    "mdp": {
+      "commit": "826815ce2a9b41e3b05a380a00b914432ada979c",
+      "manifest_head_matches": true,
+      "files_verified": 149
+    }
+  },
+  "mismatches": [],
+  "map_files": {
+    "coverage_review/coverage.json": {
+      "git_blob_matches": true,
+      "sha256": "c5045269fa36fa6f73d168cb4ece3bbad86db0837ed26247f819fa61b8915360"
+    },
+    "coverage_review/coverage.svg": {
+      "git_blob_matches": true,
+      "sha256": "a56a49a681defc3712c5d50d03e3466953f3316ae4cf2c54d7b5360c01f49c66"
+    },
+    "map.pgm": {
+      "git_blob_matches": true,
+      "sha256": "1e8f43f14053f113e93e06f59ff826fc8daf0d04f913972733988a1df5a3ff40"
+    },
+    "map.yaml": {
+      "git_blob_matches": true,
+      "sha256": "ebbf517b672bd68a15b53f8f2592bf07d9772bba6f14e6b3d56a5571535f234a"
+    },
+    "session.json": {
+      "git_blob_matches": true,
+      "sha256": "1472fd605619b766ae1b201c3131b299142d303ca550e5ab50e9f4a3ec62e183"
+    },
+    "snapshot.json": {
+      "git_blob_matches": true,
+      "sha256": "caa51df9ba19e537f3227a5fbbec2cd8872eb57194881a307028db08a278efa5"
+    }
+  }
+}

@@ -35,6 +35,8 @@ class FollowerNode(Node):
         self.pub=self.create_publisher(TwistStamped,self.p('cmd_topic'),10)
         self.status_pub=self.create_publisher(String,'/mdp/follower_status',durable)
         self.create_service(SetBool,'/mdp/follower/set_control',self.set_control)
+        self.create_subscription(String,'/task/state',self.task_state_cb,10)
+        self.task_state=None
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.path=self.pose=None
         self.path_time=self.pose_time=0.0
@@ -57,12 +59,22 @@ class FollowerNode(Node):
         self.owns_control=False
         self.publish_status(status)
 
+    def task_state_cb(self,msg):
+        self.task_state=msg.data
+        if msg.data != 'NAVIGATE':
+            if self.owns_control:
+                self.release_control('task_aborted' if msg.data=='TIMEOUT' else 'control_released')
+
     def set_control(self,request,response):
         if not request.data:
             self.release_control('control_released')
             response.success=True
             response.message='Follower released; no more velocity publications until explicit acquisition'
         else:
+            if self.task_state not in (None,'NAVIGATE'):
+                response.success=False
+                response.message='Cannot acquire navigation control while task state is '+self.task_state
+                return response
             if not self.owns_control:
                 self.set_parameters([Parameter('enabled',value=True)])
                 self.path=None;self.path_time=0.0;self.signature=None;self.index=0

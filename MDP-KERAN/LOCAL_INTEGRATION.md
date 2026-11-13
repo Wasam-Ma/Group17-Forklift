@@ -1,3 +1,5 @@
+Current verified status and commands: [CONTINUATION_20261113.md](CONTINUATION_20261113.md). The material below is the historical 2026-11-10 record; use the current report for footprint profiles, updated docking interfaces and blockers.
+
 后续控制权交接更新请优先查看 [DOCKING_HANDOFF.md](DOCKING_HANDOFF.md)。下文中的静止联调次数属于先前版本记录；最新版 enabled=false 完全不发布速度，已加入回归测试。
 
 # 本地集成更新 — 2026-11-10

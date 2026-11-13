@@ -1,0 +1,14 @@
+[INFO] [1794508837.840512583] [aruco_node]: waiting_for_calibration
+[INFO] [1794508837.869791630] [aruco_node]: image_stream_stale
+[INFO] [1794508837.900268207] [mdp_vision_guard]: marker_not_visible
+[INFO] [1794508837.924062647] [aruco_node]: valid
+[INFO] [1794508837.949879088] [mdp_vision_guard]: fresh_marker_transform
+[INFO] [1794508838.611422476] [aruco_node]: marker_not_uniquely_visible
+[INFO] [1794508838.649689642] [mdp_vision_guard]: marker_not_visible
+[INFO] [1794508838.662082619] [aruco_node]: valid
+[INFO] [1794508838.700462147] [mdp_vision_guard]: fresh_marker_transform
+[INFO] [1794508839.171724579] [aruco_node]: image_stream_stale
+[INFO] [1794508839.200347271] [mdp_vision_guard]: marker_not_visible
+[INFO] [1794508839.699933176] [mdp_vision_guard]: visibility_timeout
+PASS exact upstream detector: synthetic ID17 -> fork-frame TF; blank image invalidates marker
+PASS local guard: source silence invalidates visibility; pickup_ok is NOT accepted as verified pickup

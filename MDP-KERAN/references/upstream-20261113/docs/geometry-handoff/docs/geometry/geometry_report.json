@@ -1,0 +1,541 @@
+{
+  "status": "geometry_audit_only_not_a_navigation_or_docking_approval",
+  "repository": "Wasam-Ma/Group17-Forklift",
+  "main_commit": "4350449092ef54176515e9fea897b080d69cf59f",
+  "mdp_commit": "826815ce2a9b41e3b05a380a00b914432ada979c",
+  "units": "metres_radians",
+  "reference_frame": "base_footprint",
+  "axes": {
+    "x": "forward",
+    "y": "left",
+    "z": "up"
+  },
+  "source_matches": {
+    "model_and_parameters": true,
+    "meshes": [
+      {
+        "file": "caster_plate.stl",
+        "git_blob_sha": "45cc1472f4f44b9b284ffb1d54932dde1995a086",
+        "matches": true
+      },
+      {
+        "file": "caster_wheel.stl",
+        "git_blob_sha": "85f722aa1283603d4886eda8373e64194fa4258c",
+        "matches": true
+      },
+      {
+        "file": "caster_yoke.stl",
+        "git_blob_sha": "29036f4d5b95998da1817bceb5dde9b00b07778c",
+        "matches": true
+      },
+      {
+        "file": "chassis.stl",
+        "git_blob_sha": "6fc31abab1da87fcb8f5b2d50e6955b679e5e75a",
+        "matches": true
+      },
+      {
+        "file": "fork_carriage.stl",
+        "git_blob_sha": "24e6d83f138ab0f4b018a331e782f284341d0580",
+        "matches": true
+      },
+      {
+        "file": "left_wheel.stl",
+        "git_blob_sha": "e30bdc3da394a96ec3c00a5116a2be4c48259253",
+        "matches": true
+      },
+      {
+        "file": "pallet.stl",
+        "git_blob_sha": "5a92bc8c31b1e2f9b6dadb39320e205264762ed4",
+        "matches": true
+      },
+      {
+        "file": "right_wheel.stl",
+        "git_blob_sha": "a7b4681032c080f0b59a04c852575f620a3b4fad",
+        "matches": true
+      }
+    ]
+  },
+  "unloaded_zero_lift": {
+    "visual_bounds": {
+      "min_m": [
+        -0.75,
+        -0.375000025331974,
+        -2.980232227667301e-09
+      ],
+      "max_m": [
+        0.9000000119209289,
+        0.3750000029802322,
+        1.000000011920929
+      ]
+    },
+    "collision_bounds": {
+      "min_m": [
+        -0.75,
+        -0.3750000000410207,
+        -1.5382750628845088e-11
+      ],
+      "max_m": [
+        0.9,
+        0.3750000000410207,
+        0.95
+      ]
+    },
+    "combined_bounding_rectangle_xy_m": [
+      [
+        -0.75,
+        -0.375000025331974
+      ],
+      [
+        0.9000000119209289,
+        -0.375000025331974
+      ],
+      [
+        0.9000000119209289,
+        0.3750000029802322
+      ],
+      [
+        -0.75,
+        0.3750000029802322
+      ]
+    ],
+    "length_m": 1.650000011920929,
+    "width_m": 0.7500000283122062,
+    "combined_convex_hull_xy_m": [
+      [
+        -0.75,
+        -0.3
+      ],
+      [
+        -0.633378088,
+        -0.321239203
+      ],
+      [
+        -0.619320631,
+        -0.323703855
+      ],
+      [
+        -0.616794646,
+        -0.324056834
+      ],
+      [
+        -0.2,
+        -0.375
+      ],
+      [
+        -0.155000001,
+        -0.375000025
+      ],
+      [
+        0.154907629,
+        -0.375000025
+      ],
+      [
+        0.2,
+        -0.375
+      ],
+      [
+        0.9,
+        -0.22
+      ],
+      [
+        0.900000012,
+        -0.210000008
+      ],
+      [
+        0.900000012,
+        0.209999993
+      ],
+      [
+        0.9,
+        0.22
+      ],
+      [
+        0.2,
+        0.375
+      ],
+      [
+        0.155000001,
+        0.375000003
+      ],
+      [
+        -0.154907674,
+        0.375000003
+      ],
+      [
+        -0.2,
+        0.375
+      ],
+      [
+        -0.616794646,
+        0.324056834
+      ],
+      [
+        -0.625747025,
+        0.322690934
+      ],
+      [
+        -0.75,
+        0.3
+      ]
+    ],
+    "rectangle_circumscribed_radius_m": 0.9750000207470015,
+    "caster_swivel_sweep_radius_m": 0.1767766952995374,
+    "caster_sweep_inside_envelope": true,
+    "planning_tracking_margin_m": null
+  },
+  "forks": {
+    "tip_from_base_m": 0.9,
+    "tine_length_m": 0.55,
+    "tine_width_m": 0.08,
+    "tine_thickness_m": 0.025,
+    "centres_y_m": [
+      -0.18,
+      0.18
+    ],
+    "top_at_zero_m": 0.091,
+    "lift_travel_m": 0.4,
+    "top_at_max_m": 0.491
+  },
+  "camera2_at_zero_xyz_m": [
+    0.33999999999999997,
+    0.0,
+    0.116
+  ],
+  "camera2_visibility_geometry_only": {
+    "assumptions": "Initial pallet pose, centred approach, zero lift, zero camera pitch; no occlusion or image-quality test",
+    "minimum_forward_distance_for_full_black_square_m": 0.1770903528352742,
+    "minimum_forward_distance_for_full_white_quiet_zone_m": 0.2088269752071871,
+    "base_world_x_at_black_square_limit_m": 0.7309096471647258,
+    "base_world_x_at_quiet_zone_limit_m": 0.699173024792813,
+    "illustrative_insertion_not_an_approved_goal": {
+      "fork_tip_insertion_depth_m": 0.55,
+      "base_world_x_m": 0.9,
+      "camera2_to_marker_forward_m": 0.008000000000000007,
+      "camera_near_clip_m": 0.02
+    },
+    "requires": "Agree and test a pose-alignment to bounded-insertion handover or revise sensing; ordinary unexpected marker loss must still stop motion"
+  },
+  "pallet": {
+    "initial_pose_world_xyz_rpy": [
+      1.55,
+      0.0,
+      0.003,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_m": [
+      0.6,
+      0.8,
+      0.14
+    ],
+    "entry_face_world_x_m": 1.25,
+    "pocket_centres_y_m": [
+      -0.18,
+      0.18
+    ],
+    "pocket_width_m": 0.18,
+    "pocket_z_relative_pallet_m": [
+      0.02,
+      0.11
+    ],
+    "nominal_side_clearance_m": 0.05,
+    "marker_id": 17,
+    "marker_black_square_side_m": 0.1,
+    "marker_face_centre_relative_pallet_xyz_m": [
+      -0.302,
+      0.0,
+      0.07
+    ]
+  },
+  "existing_predocking_candidates": [
+    {
+      "candidate_label": "A",
+      "supplied_map_pose": [
+        0.55,
+        0.0,
+        0.0
+      ],
+      "only_if_world_and_map_align": {
+        "fork_tip_x_m": 1.4500000000000002,
+        "tip_to_entry_gap_m": -0.20000000000000007,
+        "camera2_to_marker_forward_m": 0.358
+      },
+      "approved": false
+    },
+    {
+      "candidate_label": "B",
+      "supplied_map_pose": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "only_if_world_and_map_align": {
+        "fork_tip_x_m": 1.15,
+        "tip_to_entry_gap_m": 0.09999999999999998,
+        "camera2_to_marker_forward_m": 0.658
+      },
+      "approved": false
+    }
+  ],
+  "goal_formula": "base_xy = entry_xy - (fork_tip_from_base + positive_tip_gap) * [cos(yaw), sin(yaw)]",
+  "candidate_for_static_review_only": {
+    "frame_id": "world",
+    "base_xy_yaw": [
+      0.15,
+      0.0,
+      0.0
+    ],
+    "tip_gap_m": 0.2,
+    "approved": false,
+    "requires": [
+      "map_world_alignment",
+      "known_free_route_and_footprint",
+      "live_marker_pose_and_visibility",
+      "docking_capture_test"
+    ]
+  },
+  "pending": {
+    "world_to_map_transform": null,
+    "actual_robot_start_map_pose": null,
+    "selected_predocking_goal_map": null,
+    "loaded_pallet_pose_in_base": null,
+    "loaded_footprint": null,
+    "dropoff_B_pallet_pose_world": null,
+    "dropoff_B_robot_goal_map": null
+  },
+  "collision_parts": [
+    {
+      "name": "chassis_main",
+      "link": "base_link",
+      "min_m": [
+        -0.75,
+        -0.3,
+        0.16000000000000003
+      ],
+      "max_m": [
+        0.15000000000000002,
+        0.3,
+        0.52
+      ]
+    },
+    {
+      "name": "mast_-1",
+      "link": "base_link",
+      "min_m": [
+        0.21000000000000002,
+        -0.325,
+        0.09999999999999998
+      ],
+      "max_m": [
+        0.24,
+        -0.26999999999999996,
+        0.9
+      ]
+    },
+    {
+      "name": "mast_1",
+      "link": "base_link",
+      "min_m": [
+        0.21000000000000002,
+        0.26999999999999996,
+        0.09999999999999998
+      ],
+      "max_m": [
+        0.24,
+        0.325,
+        0.9
+      ]
+    },
+    {
+      "name": "mast_crossbeam",
+      "link": "base_link",
+      "min_m": [
+        0.20500000000000002,
+        -0.325,
+        0.85
+      ],
+      "max_m": [
+        0.245,
+        0.325,
+        0.9
+      ]
+    },
+    {
+      "name": "guard_-1",
+      "link": "base_link",
+      "min_m": [
+        -0.2356022164277368,
+        -0.315,
+        0.44500961503552317
+      ],
+      "max_m": [
+        0.03560221642773678,
+        -0.27999999999999997,
+        0.9349903849644767
+      ]
+    },
+    {
+      "name": "guard_1",
+      "link": "base_link",
+      "min_m": [
+        -0.2356022164277368,
+        0.27999999999999997,
+        0.44500961503552317
+      ],
+      "max_m": [
+        0.03560221642773678,
+        0.315,
+        0.9349903849644767
+      ]
+    },
+    {
+      "name": "guard_top",
+      "link": "base_link",
+      "min_m": [
+        0.060000000000000005,
+        -0.325,
+        0.9099999999999999
+      ],
+      "max_m": [
+        0.14,
+        0.325,
+        0.95
+      ]
+    },
+    {
+      "name": "left_wheel_link_collision",
+      "link": "left_wheel_link",
+      "min_m": [
+        -0.2,
+        0.2249999999589793,
+        -1.5382750628845088e-11
+      ],
+      "max_m": [
+        0.2,
+        0.3750000000410207,
+        0.4000000000153828
+      ]
+    },
+    {
+      "name": "right_wheel_link_collision",
+      "link": "right_wheel_link",
+      "min_m": [
+        -0.2,
+        -0.3750000000410207,
+        -1.5382750628845088e-11
+      ],
+      "max_m": [
+        0.2,
+        -0.2249999999589793,
+        0.4000000000153828
+      ]
+    },
+    {
+      "name": "caster_top",
+      "link": "caster_swivel_link",
+      "min_m": [
+        -0.55,
+        -0.055,
+        0.22999999999999998
+      ],
+      "max_m": [
+        -0.45,
+        0.055,
+        0.25
+      ]
+    },
+    {
+      "name": "caster_yoke_-1",
+      "link": "caster_swivel_link",
+      "min_m": [
+        -0.6000000000000001,
+        -0.055,
+        0.09999999999999998
+      ],
+      "max_m": [
+        -0.48000000000000004,
+        -0.04,
+        0.24
+      ]
+    },
+    {
+      "name": "caster_yoke_1",
+      "link": "caster_swivel_link",
+      "min_m": [
+        -0.6000000000000001,
+        0.04,
+        0.09999999999999998
+      ],
+      "max_m": [
+        -0.48000000000000004,
+        0.055,
+        0.24
+      ]
+    },
+    {
+      "name": "caster_wheel_link_collision",
+      "link": "caster_wheel_link",
+      "min_m": [
+        -0.6749999999999999,
+        -0.025000000020510345,
+        -5.127578917019093e-12
+      ],
+      "max_m": [
+        -0.475,
+        0.025000000020510345,
+        0.20000000000512758
+      ]
+    },
+    {
+      "name": "carriage_plate",
+      "link": "fork_carriage_link",
+      "min_m": [
+        0.24999999999999997,
+        -0.25,
+        0.091
+      ],
+      "max_m": [
+        0.32999999999999996,
+        0.25,
+        0.366
+      ]
+    },
+    {
+      "name": "fork_tine_-1",
+      "link": "fork_carriage_link",
+      "min_m": [
+        0.35,
+        -0.22,
+        0.066
+      ],
+      "max_m": [
+        0.9,
+        -0.13999999999999999,
+        0.091
+      ]
+    },
+    {
+      "name": "fork_tine_1",
+      "link": "fork_carriage_link",
+      "min_m": [
+        0.35,
+        0.13999999999999999,
+        0.066
+      ],
+      "max_m": [
+        0.9,
+        0.22,
+        0.091
+      ]
+    }
+  ],
+  "notes": [
+    "This audits the pinned exported simulation model, not physical manufactured dimensions.",
+    "Projected envelopes include elevated structure and intentionally overapproximate low-obstacle interactions.",
+    "Only caster swivel changes planar shape; its full sweep fits the stated unloaded envelope.",
+    "A loaded footprint requires measured pallet position and orientation relative to the base.",
+    "Predocking candidate B and transport destination Point B are different concepts.",
+    "No goals, commands, files in the simulation workspace, or GitHub branches were modified."
+  ]
+}

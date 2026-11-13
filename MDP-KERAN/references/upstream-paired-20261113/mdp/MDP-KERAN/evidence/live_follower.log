@@ -1,0 +1,6 @@
+[INFO] [1794318853.666362504] [mdp_follower]: waiting_for_path
+[INFO] [1794318853.717947824] [mdp_follower]: no_path
+[INFO] [1794318854.518102195] [mdp_follower]: tracking
+[INFO] [1794318866.518426655] [mdp_follower]: aligning_goal
+[INFO] [1794318874.868095219] [mdp_follower]: stopped
+[INFO] [1794318874.868646259] [mdp_follower]: docking_ready

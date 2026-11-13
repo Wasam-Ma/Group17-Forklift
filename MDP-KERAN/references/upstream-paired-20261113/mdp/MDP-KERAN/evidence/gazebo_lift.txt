@@ -1,0 +1,2 @@
+Lift target 0.100 m; current -0.000 m; trajectory 2.0 simulated seconds.
+Lift reached target.

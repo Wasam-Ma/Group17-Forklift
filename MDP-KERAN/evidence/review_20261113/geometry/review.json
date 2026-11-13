@@ -1,0 +1,701 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "profiles": {
+    "schema_version": 1,
+    "reference_frame": "base_footprint",
+    "geometry_branch_commit": "37b37da5e60ede9a8887dcbe3eaccab4522eff75",
+    "model_commit": "4350449092ef54176515e9fea897b080d69cf59f",
+    "allowance_status": "provisional_combined_tracking_localisation_load_allowance_not_calibrated",
+    "runtime_grid_allowance": "Add planning resolution / sqrt(2) separately; do not add it twice",
+    "profiles": {
+      "unloaded": {
+        "hull_xy_m": [
+          [
+            -0.75,
+            -0.3
+          ],
+          [
+            -0.633378088,
+            -0.321239203
+          ],
+          [
+            -0.619320631,
+            -0.323703855
+          ],
+          [
+            -0.616794646,
+            -0.324056834
+          ],
+          [
+            -0.2,
+            -0.375
+          ],
+          [
+            -0.155000001,
+            -0.375000025
+          ],
+          [
+            0.154907629,
+            -0.375000025
+          ],
+          [
+            0.2,
+            -0.375
+          ],
+          [
+            0.9,
+            -0.22
+          ],
+          [
+            0.900000012,
+            -0.210000008
+          ],
+          [
+            0.900000012,
+            0.209999993
+          ],
+          [
+            0.9,
+            0.22
+          ],
+          [
+            0.2,
+            0.375
+          ],
+          [
+            0.155000001,
+            0.375000003
+          ],
+          [
+            -0.154907674,
+            0.375000003
+          ],
+          [
+            -0.2,
+            0.375
+          ],
+          [
+            -0.616794646,
+            0.324056834
+          ],
+          [
+            -0.625747025,
+            0.322690934
+          ],
+          [
+            -0.75,
+            0.3
+          ]
+        ],
+        "engineering_allowance_m": 0.1,
+        "navigation_radius_m": 1.03,
+        "geometry_source": "geometry_report.json",
+        "validated_live_route": false,
+        "limitations": "Model projection, including forks and caster sweep; not physical hardware calibration"
+      },
+      "loaded": {
+        "hull_xy_m": [
+          [
+            -0.75,
+            -0.3
+          ],
+          [
+            -0.633378088,
+            -0.321239203
+          ],
+          [
+            -0.619320631,
+            -0.323703855
+          ],
+          [
+            -0.616794646,
+            -0.324056834
+          ],
+          [
+            -0.2,
+            -0.375
+          ],
+          [
+            0.3739130000000001,
+            -0.4
+          ],
+          [
+            0.973913,
+            -0.4
+          ],
+          [
+            0.973913,
+            0.4
+          ],
+          [
+            0.3739130000000001,
+            0.4
+          ],
+          [
+            -0.2,
+            0.375
+          ],
+          [
+            -0.616794646,
+            0.324056834
+          ],
+          [
+            -0.625747025,
+            0.322690934
+          ],
+          [
+            -0.75,
+            0.3
+          ]
+        ],
+        "engineering_allowance_m": 0.1,
+        "navigation_radius_m": 1.16,
+        "geometry_source": "target_confirmation.json",
+        "validated_live_route": false,
+        "limitations": "Fixed load pose only; shifted/rotated load requires a new envelope"
+      }
+    }
+  },
+  "point_b_candidates": {
+    "approved": false,
+    "selected_goal": null,
+    "world": {
+      "placement_base": [
+        -0.673913,
+        -1.0,
+        0.0
+      ],
+      "preplacement_base": [
+        -0.973913,
+        -1.0,
+        0.0
+      ],
+      "after_reverse_withdrawal_base": [
+        -1.373913,
+        -1.0,
+        0.0
+      ]
+    },
+    "map_candidates": null,
+    "historical_map_snapshot_candidates": {
+      "placement_base": [
+        -0.6739153340448215,
+        -0.999372678849838,
+        1.0617487631929841e-15
+      ],
+      "preplacement_base": [
+        -0.9739153340448216,
+        -0.9993726788498384,
+        1.0617487631929841e-15
+      ],
+      "after_reverse_withdrawal_base": [
+        -1.3739153340448216,
+        -0.9993726788498388,
+        1.0617487631929841e-15
+      ]
+    },
+    "historical_map_transform_sim_stamp": {
+      "sec": 7025,
+      "nanosec": 859000000
+    },
+    "current_map_transform_verified": false,
+    "reference_geometry_branch": "37b37da5e60ede9a8887dcbe3eaccab4522eff75"
+  },
+  "maps": [
+    {
+      "map_file": "improved_test_map.yaml",
+      "map_yaml_sha256": "eab229c437ef1496d66e332bc7c90a002a76a847c73fbb0420f51a937c6900d1",
+      "image_sha256": "f494e0ec0c4821d8c9d376b3e98d900c4c2bffbbea737c4747a3a3be46af07a9",
+      "map_commit": "810d77e4d999be111c4da8be98a737dea0686d04",
+      "source_shape": [
+        118,
+        109
+      ],
+      "source_resolution_m": 0.05,
+      "unknown_fraction": 0.7632561032498834,
+      "footprint_profile": "unloaded",
+      "physical_radius_m": 0.9264987857520376,
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.03,
+      "rounding_extra_m": 0.003501214247962431,
+      "pooling_factor": 3,
+      "planning_resolution_m": 0.15000000000000002,
+      "effective_radius_m": 1.1360660171779822,
+      "traversable_centers": 0,
+      "current_start_supplied": false,
+      "real_navigation_accepted": false,
+      "transport_candidates": [
+        {
+          "phase": "placement_base",
+          "map_pose_historical_snapshot": [
+            -0.6739153340448215,
+            -0.999372678849838,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "preplacement_base",
+          "map_pose_historical_snapshot": [
+            -0.9739153340448216,
+            -0.9993726788498384,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "after_reverse_withdrawal_base",
+          "map_pose_historical_snapshot": [
+            -1.3739153340448216,
+            -0.9993726788498388,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        }
+      ],
+      "predocking_review": {
+        "frame_id": "map",
+        "map_alignment_verified": false,
+        "source_shape": [
+          118,
+          109
+        ],
+        "source_resolution_m": 0.05,
+        "source_unknown_cells": 9817,
+        "pooling_factor": 3,
+        "planning_shape": [
+          40,
+          37
+        ],
+        "planning_resolution_m": 0.15000000000000002,
+        "effective_radius_m": 1.1360660171779822,
+        "usable_center_cells": 0,
+        "start_pose_supplied": false,
+        "selected_goal": null,
+        "candidates": [
+          {
+            "name": "A",
+            "pose": [
+              0.55,
+              0.0,
+              0.0
+            ],
+            "conditional_geometry": {
+              "conditional_on_map_alignment": true,
+              "fork_tip_gap_to_entry_m": -0.20000000000000018,
+              "base_distance_to_pallet_rectangle_m": 0.7,
+              "nominal_circle_gap_m": -0.33000000000000007,
+              "inflated_circle_gap_m": -0.4360660171779822,
+              "would_start_insertion": true,
+              "approach_yaw_matches": true,
+              "circle_clear": false
+            },
+            "conditional_camera_geometry": {
+              "camera1": {
+                "forward_range_m": 0.4179999999999999,
+                "marker_center_in_geometric_fov": false,
+                "runtime_visibility_verified": false
+              },
+              "camera2": {
+                "forward_range_m": 0.35799999999999993,
+                "marker_center_in_geometric_fov": true,
+                "runtime_visibility_verified": false
+              }
+            },
+            "raw_clearances_m": {
+              "unknown": 0.22880559433720105,
+              "occupied": 2.3640000000000008
+            },
+            "route_status": "not_tested",
+            "raw_cell": [
+              69,
+              49
+            ],
+            "raw_cell_value": 0,
+            "planning_cell": [
+              23,
+              16
+            ],
+            "planning_cell_value": 0,
+            "planning_cell_blocked": true,
+            "blockers": [
+              "map_frame_alignment_unverified",
+              "docking_standoff_unverified",
+              "aruco_visibility_unverified",
+              "conditional_pallet_circle_clearance_failed",
+              "conditional_fork_tip_past_entry",
+              "goal_blocked_after_inflation",
+              "robot_start_not_supplied"
+            ],
+            "ready_for_acceptance_test": false
+          },
+          {
+            "name": "B",
+            "pose": [
+              0.25,
+              0.0,
+              0.0
+            ],
+            "conditional_geometry": {
+              "conditional_on_map_alignment": true,
+              "fork_tip_gap_to_entry_m": 0.10000000000000009,
+              "base_distance_to_pallet_rectangle_m": 1.0,
+              "nominal_circle_gap_m": -0.030000000000000027,
+              "inflated_circle_gap_m": -0.13606601717798217,
+              "would_start_insertion": false,
+              "approach_yaw_matches": true,
+              "circle_clear": false
+            },
+            "conditional_camera_geometry": {
+              "camera1": {
+                "forward_range_m": 0.718,
+                "marker_center_in_geometric_fov": false,
+                "runtime_visibility_verified": false
+              },
+              "camera2": {
+                "forward_range_m": 0.6579999999999999,
+                "marker_center_in_geometric_fov": true,
+                "runtime_visibility_verified": false
+              }
+            },
+            "raw_clearances_m": {
+              "unknown": 0.049517673612559356,
+              "occupied": 2.6640000000000006
+            },
+            "route_status": "not_tested",
+            "raw_cell": [
+              63,
+              49
+            ],
+            "raw_cell_value": 0,
+            "planning_cell": [
+              21,
+              16
+            ],
+            "planning_cell_value": 0,
+            "planning_cell_blocked": true,
+            "blockers": [
+              "map_frame_alignment_unverified",
+              "docking_standoff_unverified",
+              "aruco_visibility_unverified",
+              "conditional_pallet_circle_clearance_failed",
+              "goal_blocked_after_inflation",
+              "robot_start_not_supplied"
+            ],
+            "ready_for_acceptance_test": false
+          }
+        ]
+      }
+    },
+    {
+      "map_file": "improved_test_map.yaml",
+      "map_yaml_sha256": "eab229c437ef1496d66e332bc7c90a002a76a847c73fbb0420f51a937c6900d1",
+      "image_sha256": "f494e0ec0c4821d8c9d376b3e98d900c4c2bffbbea737c4747a3a3be46af07a9",
+      "map_commit": "810d77e4d999be111c4da8be98a737dea0686d04",
+      "source_shape": [
+        118,
+        109
+      ],
+      "source_resolution_m": 0.05,
+      "unknown_fraction": 0.7632561032498834,
+      "footprint_profile": "loaded",
+      "physical_radius_m": 1.05285636796716,
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.16,
+      "rounding_extra_m": 0.007143632032839825,
+      "pooling_factor": 3,
+      "planning_resolution_m": 0.15000000000000002,
+      "effective_radius_m": 1.266066017177982,
+      "traversable_centers": 0,
+      "current_start_supplied": false,
+      "real_navigation_accepted": false,
+      "transport_candidates": [
+        {
+          "phase": "placement_base",
+          "map_pose_historical_snapshot": [
+            -0.6739153340448215,
+            -0.999372678849838,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "preplacement_base",
+          "map_pose_historical_snapshot": [
+            -0.9739153340448216,
+            -0.9993726788498384,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "after_reverse_withdrawal_base",
+          "map_pose_historical_snapshot": [
+            -1.3739153340448216,
+            -0.9993726788498388,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        }
+      ]
+    },
+    {
+      "map_file": "test_map.yaml",
+      "map_yaml_sha256": "0d92722da203fa90d39ce85456b47ab95338c27c763163e2a329d4cea80620f0",
+      "image_sha256": "8d5a669b8d539bd298c54823d6721e27c7d1e1b062c0fd53edb1330d4de820bd",
+      "map_commit": "810d77e4d999be111c4da8be98a737dea0686d04",
+      "source_shape": [
+        118,
+        108
+      ],
+      "source_resolution_m": 0.05,
+      "unknown_fraction": 0.9431889516635279,
+      "footprint_profile": "unloaded",
+      "physical_radius_m": 0.9264987857520376,
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.03,
+      "rounding_extra_m": 0.003501214247962431,
+      "pooling_factor": 3,
+      "planning_resolution_m": 0.15000000000000002,
+      "effective_radius_m": 1.1360660171779822,
+      "traversable_centers": 0,
+      "current_start_supplied": false,
+      "real_navigation_accepted": false,
+      "transport_candidates": [
+        {
+          "phase": "placement_base",
+          "map_pose_historical_snapshot": [
+            -0.6739153340448215,
+            -0.999372678849838,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "preplacement_base",
+          "map_pose_historical_snapshot": [
+            -0.9739153340448216,
+            -0.9993726788498384,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "after_reverse_withdrawal_base",
+          "map_pose_historical_snapshot": [
+            -1.3739153340448216,
+            -0.9993726788498388,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        }
+      ],
+      "predocking_review": {
+        "frame_id": "map",
+        "map_alignment_verified": false,
+        "source_shape": [
+          118,
+          108
+        ],
+        "source_resolution_m": 0.05,
+        "source_unknown_cells": 12020,
+        "pooling_factor": 3,
+        "planning_shape": [
+          40,
+          36
+        ],
+        "planning_resolution_m": 0.15000000000000002,
+        "effective_radius_m": 1.1360660171779822,
+        "usable_center_cells": 0,
+        "start_pose_supplied": false,
+        "selected_goal": null,
+        "candidates": [
+          {
+            "name": "A",
+            "pose": [
+              0.55,
+              0.0,
+              0.0
+            ],
+            "conditional_geometry": {
+              "conditional_on_map_alignment": true,
+              "fork_tip_gap_to_entry_m": -0.20000000000000018,
+              "base_distance_to_pallet_rectangle_m": 0.7,
+              "nominal_circle_gap_m": -0.33000000000000007,
+              "inflated_circle_gap_m": -0.4360660171779822,
+              "would_start_insertion": true,
+              "approach_yaw_matches": true,
+              "circle_clear": false
+            },
+            "conditional_camera_geometry": {
+              "camera1": {
+                "forward_range_m": 0.4179999999999999,
+                "marker_center_in_geometric_fov": false,
+                "runtime_visibility_verified": false
+              },
+              "camera2": {
+                "forward_range_m": 0.35799999999999993,
+                "marker_center_in_geometric_fov": true,
+                "runtime_visibility_verified": false
+              }
+            },
+            "raw_clearances_m": {
+              "unknown": 0.22420080285315636,
+              "occupied": 3.0886349735765153
+            },
+            "route_status": "not_tested",
+            "raw_cell": [
+              69,
+              48
+            ],
+            "raw_cell_value": 0,
+            "planning_cell": [
+              23,
+              16
+            ],
+            "planning_cell_value": 0,
+            "planning_cell_blocked": true,
+            "blockers": [
+              "map_frame_alignment_unverified",
+              "docking_standoff_unverified",
+              "aruco_visibility_unverified",
+              "conditional_pallet_circle_clearance_failed",
+              "conditional_fork_tip_past_entry",
+              "goal_blocked_after_inflation",
+              "robot_start_not_supplied"
+            ],
+            "ready_for_acceptance_test": false
+          },
+          {
+            "name": "B",
+            "pose": [
+              0.25,
+              0.0,
+              0.0
+            ],
+            "conditional_geometry": {
+              "conditional_on_map_alignment": true,
+              "fork_tip_gap_to_entry_m": 0.10000000000000009,
+              "base_distance_to_pallet_rectangle_m": 1.0,
+              "nominal_circle_gap_m": -0.030000000000000027,
+              "inflated_circle_gap_m": -0.13606601717798217,
+              "would_start_insertion": false,
+              "approach_yaw_matches": true,
+              "circle_clear": false
+            },
+            "conditional_camera_geometry": {
+              "camera1": {
+                "forward_range_m": 0.718,
+                "marker_center_in_geometric_fov": false,
+                "runtime_visibility_verified": false
+              },
+              "camera2": {
+                "forward_range_m": 0.6579999999999999,
+                "marker_center_in_geometric_fov": true,
+                "runtime_visibility_verified": false
+              }
+            },
+            "raw_clearances_m": {
+              "unknown": 0.04545327270945348,
+              "occupied": 3.2003540429146278
+            },
+            "route_status": "not_tested",
+            "raw_cell": [
+              63,
+              48
+            ],
+            "raw_cell_value": 0,
+            "planning_cell": [
+              21,
+              16
+            ],
+            "planning_cell_value": 0,
+            "planning_cell_blocked": true,
+            "blockers": [
+              "map_frame_alignment_unverified",
+              "docking_standoff_unverified",
+              "aruco_visibility_unverified",
+              "conditional_pallet_circle_clearance_failed",
+              "goal_blocked_after_inflation",
+              "robot_start_not_supplied"
+            ],
+            "ready_for_acceptance_test": false
+          }
+        ]
+      }
+    },
+    {
+      "map_file": "test_map.yaml",
+      "map_yaml_sha256": "0d92722da203fa90d39ce85456b47ab95338c27c763163e2a329d4cea80620f0",
+      "image_sha256": "8d5a669b8d539bd298c54823d6721e27c7d1e1b062c0fd53edb1330d4de820bd",
+      "map_commit": "810d77e4d999be111c4da8be98a737dea0686d04",
+      "source_shape": [
+        118,
+        108
+      ],
+      "source_resolution_m": 0.05,
+      "unknown_fraction": 0.9431889516635279,
+      "footprint_profile": "loaded",
+      "physical_radius_m": 1.05285636796716,
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.16,
+      "rounding_extra_m": 0.007143632032839825,
+      "pooling_factor": 3,
+      "planning_resolution_m": 0.15000000000000002,
+      "effective_radius_m": 1.266066017177982,
+      "traversable_centers": 0,
+      "current_start_supplied": false,
+      "real_navigation_accepted": false,
+      "transport_candidates": [
+        {
+          "phase": "placement_base",
+          "map_pose_historical_snapshot": [
+            -0.6739153340448215,
+            -0.999372678849838,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "preplacement_base",
+          "map_pose_historical_snapshot": [
+            -0.9739153340448216,
+            -0.9993726788498384,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        },
+        {
+          "phase": "after_reverse_withdrawal_base",
+          "map_pose_historical_snapshot": [
+            -1.3739153340448216,
+            -0.9993726788498388,
+            1.0617487631929841e-15
+          ],
+          "approved": false,
+          "blocked_after_inflation": true
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    "approved_map_revision_missing",
+    "current_map_start_missing",
+    "approved_predocking_goal_missing",
+    "current_world_to_map_missing",
+    "live_docking_acceptance_pending",
+    "allowance_calibration_pending"
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "date": "2026-11-13",
+  "baseline_tests_reproduced": 78,
+  "baseline_source_and_install_matched": true,
+  "offline_core_matches_ros_core": true,
+  "changed_source_files": [
+    {
+      "path": "src/mdp_keran/setup.py",
+      "change": "modified",
+      "sha256": "567c47f8bf4251ef5df84d6a23d8d1ceb19b18cf098549481da64afbaf286921"
+    },
+    {
+      "path": "src/mdp_keran/config/footprint_profiles.json",
+      "change": "added",
+      "sha256": "789e90b75bd96072eac791208464d280a52a7018f9580c5390b0c1c186dfe0a9"
+    },
+    {
+      "path": "src/mdp_keran/config/planner.yaml",
+      "change": "modified",
+      "sha256": "33ce98e5139fbb8b5fde9259519e36a1cc3e2ecaba37f73d624b30e0780e0242"
+    },
+    {
+      "path": "src/mdp_keran/launch/local_integration.launch.py",
+      "change": "modified",
+      "sha256": "fd54ba13e942da444a26d7aa7490a5bedf4ad136a44d14f2f8183a79af30e222"
+    },
+    {
+      "path": "src/mdp_keran/launch/navigation.launch.py",
+      "change": "modified",
+      "sha256": "d53e4a9eb4314e00e970457d0a7241ffeeddfe94cc2f109fe8055303dcf5bf35"
+    },
+    {
+      "path": "src/mdp_keran/launch/team_interfaces.launch.py",
+      "change": "modified",
+      "sha256": "d01b63abeb4fc601031b00950b7370c3ebd22b7fb0c80a5ab41871689fe285ea"
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/geometry.py",
+      "change": "added",
+      "sha256": "ad86a89db5737fb2de4a0abcde193c9ae31a9ed2563d36fa8e967eda5c08a062"
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/ros_utils.py",
+      "change": "modified",
+      "sha256": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c"
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/task_bridge_node.py",
+      "change": "modified",
+      "sha256": "d4cc506e5da44c2975c1e4764c0c3b4ea6f2ccdecab1504a98f92e2bdb361586"
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/follower_node.py",
+      "change": "modified",
+      "sha256": "a86f63e9e84ef65b0549ea86a2587302a02cf4fcef59f6bd041cd0de98a6aff7"
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/docking_abort_node.py",
+      "change": "added",
+      "sha256": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a"
+    },
+    {
+      "path": "src/mdp_keran/test/test_geometry.py",
+      "change": "added",
+      "sha256": "1261d52c15a14f7f8e4579f9b26281a668d2af743d178a3045273388844a9008"
+    },
+    {
+      "path": "src/mdp_keran/test/test_team_interfaces.py",
+      "change": "modified",
+      "sha256": "fb705eb6f31832f49a33a14d0d137fb013443130f4b19c1e1a696ec678612f73"
+    },
+    {
+      "path": "src/mdp_keran/test/test_map_node.py",
+      "change": "modified",
+      "sha256": "ee63d86c000e1ec72d33afd3d1dd08376d5fd30e41166d1022d16c319f4b42db"
+    },
+    {
+      "path": "src/mdp_keran/test/test_docking_abort.py",
+      "change": "added",
+      "sha256": "4fdeac07b412ab47665656ade33990cfa6e9c5db8060bca398ad8f98c00d4cd4"
+    },
+    {
+      "path": "src/mdp_keran/test/test_follower_handoff.py",
+      "change": "modified",
+      "sha256": "24e39c10e5f8e2c3f855a1fe5e036812a14c56d5329a9943e7ab47042de6e680"
+    },
+    {
+      "path": "scripts/review_navigation_geometry.py",
+      "change": "added",
+      "sha256": "1e2c9942da2063e85fe6e801f78878c315b487ee96ec78f996538e13c93cd005"
+    },
+    {
+      "path": "scripts/package_handoff.py",
+      "change": "added",
+      "sha256": "91ebf3f8ecf9ffe389ea8a686672739c05a7f67b4f5ec319a0dd27af09a04692"
+    },
+    {
+      "path": "scripts/validate_launch_profiles.py",
+      "change": "added",
+      "sha256": "c85702b7e6f3ff2bcf2a02ca42596da08094b4fc8a9075daa55a69bb2838c528"
+    },
+    {
+      "path": "scripts/validate_current_docking.py",
+      "change": "added",
+      "sha256": "d4add12720dae060b828a76fdc20b2b6fbf56e1fe691dc21e371ddd7ec45bbf1"
+    },
+    {
+      "path": "scripts/validate_team_interfaces.py",
+      "change": "modified",
+      "sha256": "ccae60b7ce541e0b661865c9db2186c2f45f94b115ed7f7009a040f33b3b1426"
+    }
+  ],
+  "staged_install_checks": [
+    {
+      "path": "src/mdp_keran/mdp_keran/planner_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/geometry.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/ros_utils.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/tracking.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/map_adapter.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/astar.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/core.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/vision_guard_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/task_bridge_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/predocking.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/__init__.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/follower_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/fixture_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/mdp_keran/docking_abort_node.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/config/predocking_candidates.json",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/config/footprint_profiles.json",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/config/planner.yaml",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/config/dds_udp.xml",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/launch/local_integration.launch.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/launch/demo.launch.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/launch/navigation.launch.py",
+      "installed_matches": true
+    },
+    {
+      "path": "src/mdp_keran/launch/team_interfaces.launch.py",
+      "installed_matches": true
+    }
+  ],
+  "github_mutations_performed": false,
+  "original_team_clone_modified": false,
+  "baseline_source_sha256": {
+    "src/mdp_keran/package.xml": "4645172e98bf47525489b7da7942d0a63737d468f643ba6243dc1fb89cf33cff",
+    "src/mdp_keran/setup.cfg": "7e02bbe6fa430ec0efa0d37ab2bf6926c67a3cc4675934856c1746549fd426ab",
+    "src/mdp_keran/setup.py": "ee1c7e284738e8950fe128557bd901f69acaba3096c0a7d3500b75e6be5d6253",
+    "src/mdp_keran/resource/mdp_keran": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/config/predocking_candidates.json": "3e88cc6776c949fb749925d34537f7da08431a8e3588660b45234ebb1d5504b3",
+    "src/mdp_keran/config/planner.yaml": "2d0e38de93ba3bd3e0855d194b33258dcb3ca8af217bcf35565aa9b13755e3a8",
+    "src/mdp_keran/config/dds_udp.xml": "c894af01be09235525ff66126edeed6dae750b4e6ea5febf7f4b44aab7668905",
+    "src/mdp_keran/launch/local_integration.launch.py": "54ad071113a194c7566ecfb27b10ddd9d301ea06783e902af0ef58fffdcb49cc",
+    "src/mdp_keran/launch/demo.launch.py": "c9bace80e9f909ee55d9d81b8cb2f4495a612aaa97c0535a45ab9adbb5b0fbad",
+    "src/mdp_keran/launch/navigation.launch.py": "64aa126d7371514499917e1c8f09ce293230337bc6a787630078230f447af121",
+    "src/mdp_keran/launch/team_interfaces.launch.py": "7fc94dacb193278545b7e6dbf6211ec92af65ed58983829e473296019b8d05b9",
+    "src/mdp_keran/mdp_keran/planner_node.py": "fa8bc1d0c00111c5f75a41c0200f517ef52475e2bdd683de96113c8e9485aa4b",
+    "src/mdp_keran/mdp_keran/ros_utils.py": "463c6fae38acd35ec7165db49f2858a85e0d01ec5a6a1c52a69eb1e457a890f6",
+    "src/mdp_keran/mdp_keran/tracking.py": "3f5579c801ceb3acd7665c3d5852daff9a0b33524472508d80b834de0f48f454",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "1dbfe8234ceee4088abcb44e6d9ec5c8a9b00eb778286505d38649610c21b239",
+    "src/mdp_keran/mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "src/mdp_keran/mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57",
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": "6e4ab0ed47922ff267f692773a99221ffb9eaa664ed33d61d79e9eee11809699",
+    "src/mdp_keran/mdp_keran/predocking.py": "a04c6810f8d457221cbe8341f1ded3596e4b383b7c1b1d85bd76dcb9ca8e494f",
+    "src/mdp_keran/mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/mdp_keran/follower_node.py": "a4f8e5d3b5324336fb5165379eecb3cd240bf448675c96add51b8260e7823df1",
+    "src/mdp_keran/mdp_keran/fixture_node.py": "fb2eeb54716961ab83de39ace5affd791960fb9c9c8ad1673d93fe48f4447ab0",
+    "src/mdp_keran/test/test_predocking.py": "c697f92a28843b1415fc129fb4706ecfbd011d35db7479e7faa413acd6bc790b",
+    "src/mdp_keran/test/test_ros_geometry.py": "0035599453079502b4f33ff78e794b948d7ab94b1166a5f20e75f529d17a2772",
+    "src/mdp_keran/test/test_tracking.py": "d670d627e55a41a8eb11e1dec3eebc07cadcfd14a819d11666f7941e04498ff0",
+    "src/mdp_keran/test/test_map_adapter.py": "0f0e5d613ec9185148f604861b01e5382181a16c64a4a6dd9fbc666103219678",
+    "src/mdp_keran/test/test_team_interfaces.py": "6a6aa00499dab19d76537d712f80370953a9bf4ff0f5b91e658b4b57b8f51603",
+    "src/mdp_keran/test/test_map_node.py": "6425bd64b9ab11dd9cd5e581895c0f01126ad84faaa3c9f3cbbc04c447d0cbee",
+    "src/mdp_keran/test/test_follower_handoff.py": "e2ea355f552178283eea51f3ca78c66fc7c47c6d645aa782b6f641544a2f393b",
+    "scripts/prepare_forklift.sh": "0093037f02351f0b68f2ae2095c9a80eb43ffc0b7a22abc4ae98474a8de4f9e9",
+    "scripts/build.sh": "14506a2560b322f6d7b7a3f002f0cfa6fcd559d6d468ef45b3e250ec0b70ee48",
+    "scripts/validate_docking_handoff.py": "6ce0ee182fa1b078d88d872b597389072d744fb888781119b81b8706a7d64c47",
+    "scripts/local_env.sh": "9b110c4d4f877194e7f66a82f5df19cb1857f9adb31bd420685c6ff14aae2081",
+    "scripts/build_local_integration.sh": "9290e3f1fc9ca62bc2f695aa8d1648a9a07f20227f8e82f727f0b9fcb6097a1d",
+    "scripts/validate_safety.py": "4b87dc0bca44bbc555960ce980c23f032fcff24dcee20beb5144842b8ab65012",
+    "scripts/validate_forklift.py": "e27177ce2d1d620c3a7ee86bac8418f79838796b08d50f1d38a05d10655f43d5",
+    "scripts/send_goal.py": "7dbc970bca026ec98ec36643d6a37f565de41418a7d662e580cef3c33a54e38c",
+    "scripts/check_predocking.py": "f1f85f37e13ea6fb538fd7c3c1d01f4d49a9260f723d0ecf8a0bef51389d14f9",
+    "scripts/audit_saved_maps.py": "826419c76fc3b7efdcd11f9e27572773380c49402dcdf618c2ad6c4bbbe58c1f",
+    "scripts/validate_gazebo_aruco.py": "cc553765928978ffb6a0b4f824cbca6b50e9e70ca866e9216b6192c1a6eb8354",
+    "scripts/validate_live_inputs.py": "10b26d4b6455c72775ba0cb6504e9eef6d53288377d36644d8a36e3f20dd37c0",
+    "scripts/validate_team_interfaces.py": "2c6a3760feea312544761ae7c4b44023fa35dd9120df8472c7da7aa48ae0fce4",
+    "scripts/validate_ros.py": "5e9a61689d8636d1d48eaa950eabd1b0c23d82013934c94e07cd93a86f4ecffa",
+    "offline/mdp_planner.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "offline/validate_mdp.py": "0752d91ba5b999d5dc5efb209975f60f40f1d2bb0e94e3ef4fccef793290b063",
+    "offline/test_mdp_planner.py": "7f67495f9eea4d7c3c738840fb316e66231740f39db4ccc27748eebaaed92478",
+    "offline/evaluation.py": "9d0ef1dc506cb89835af1cc06e04eabaf58264a92821d99c75d0ee037aac170d",
+    "offline/demo.py": "6db2287572734757a94a47dabdb6112160ed4fe8962d94dac3df4abdc1ecdb2b",
+    "offline/test_astar.py": "873ac6ce8ae16f470e1b5ddf89f1ceeba20a215650e923f850c83fe1c452fbd0",
+    "offline/compare_planners.py": "fab78fbe4f0d9250ef3539401c5388b355f64f7c498b9d70516aaac54efc970b",
+    "offline/test_validation.py": "3f3cbeb5a755b7418e14d6a70848c33b2541a39fbb7e2e755f82845fa30645e4",
+    "offline/astar_planner.py": "f758cb541f09e3d1e7307d9f0a80b051f7a3822c1311c17d129b0539d6c9df54",
+    "offline/visualization.py": "112780f24cb5d33b8beb2958df81d84cd851e780e1282590412491404defbab2"
+  },
+  "final_source_sha256": {
+    "src/mdp_keran/package.xml": "4645172e98bf47525489b7da7942d0a63737d468f643ba6243dc1fb89cf33cff",
+    "src/mdp_keran/setup.cfg": "7e02bbe6fa430ec0efa0d37ab2bf6926c67a3cc4675934856c1746549fd426ab",
+    "src/mdp_keran/setup.py": "567c47f8bf4251ef5df84d6a23d8d1ceb19b18cf098549481da64afbaf286921",
+    "src/mdp_keran/resource/mdp_keran": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/config/predocking_candidates.json": "3e88cc6776c949fb749925d34537f7da08431a8e3588660b45234ebb1d5504b3",
+    "src/mdp_keran/config/footprint_profiles.json": "789e90b75bd96072eac791208464d280a52a7018f9580c5390b0c1c186dfe0a9",
+    "src/mdp_keran/config/planner.yaml": "33ce98e5139fbb8b5fde9259519e36a1cc3e2ecaba37f73d624b30e0780e0242",
+    "src/mdp_keran/config/dds_udp.xml": "c894af01be09235525ff66126edeed6dae750b4e6ea5febf7f4b44aab7668905",
+    "src/mdp_keran/launch/local_integration.launch.py": "fd54ba13e942da444a26d7aa7490a5bedf4ad136a44d14f2f8183a79af30e222",
+    "src/mdp_keran/launch/demo.launch.py": "c9bace80e9f909ee55d9d81b8cb2f4495a612aaa97c0535a45ab9adbb5b0fbad",
+    "src/mdp_keran/launch/navigation.launch.py": "d53e4a9eb4314e00e970457d0a7241ffeeddfe94cc2f109fe8055303dcf5bf35",
+    "src/mdp_keran/launch/team_interfaces.launch.py": "d01b63abeb4fc601031b00950b7370c3ebd22b7fb0c80a5ab41871689fe285ea",
+    "src/mdp_keran/mdp_keran/planner_node.py": "fa8bc1d0c00111c5f75a41c0200f517ef52475e2bdd683de96113c8e9485aa4b",
+    "src/mdp_keran/mdp_keran/geometry.py": "ad86a89db5737fb2de4a0abcde193c9ae31a9ed2563d36fa8e967eda5c08a062",
+    "src/mdp_keran/mdp_keran/ros_utils.py": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+    "src/mdp_keran/mdp_keran/tracking.py": "3f5579c801ceb3acd7665c3d5852daff9a0b33524472508d80b834de0f48f454",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "1dbfe8234ceee4088abcb44e6d9ec5c8a9b00eb778286505d38649610c21b239",
+    "src/mdp_keran/mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "src/mdp_keran/mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57",
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": "d4cc506e5da44c2975c1e4764c0c3b4ea6f2ccdecab1504a98f92e2bdb361586",
+    "src/mdp_keran/mdp_keran/predocking.py": "a04c6810f8d457221cbe8341f1ded3596e4b383b7c1b1d85bd76dcb9ca8e494f",
+    "src/mdp_keran/mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/mdp_keran/follower_node.py": "a86f63e9e84ef65b0549ea86a2587302a02cf4fcef59f6bd041cd0de98a6aff7",
+    "src/mdp_keran/mdp_keran/fixture_node.py": "fb2eeb54716961ab83de39ace5affd791960fb9c9c8ad1673d93fe48f4447ab0",
+    "src/mdp_keran/mdp_keran/docking_abort_node.py": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a",
+    "src/mdp_keran/test/test_predocking.py": "c697f92a28843b1415fc129fb4706ecfbd011d35db7479e7faa413acd6bc790b",
+    "src/mdp_keran/test/test_ros_geometry.py": "0035599453079502b4f33ff78e794b948d7ab94b1166a5f20e75f529d17a2772",
+    "src/mdp_keran/test/test_tracking.py": "d670d627e55a41a8eb11e1dec3eebc07cadcfd14a819d11666f7941e04498ff0",
+    "src/mdp_keran/test/test_map_adapter.py": "0f0e5d613ec9185148f604861b01e5382181a16c64a4a6dd9fbc666103219678",
+    "src/mdp_keran/test/test_geometry.py": "1261d52c15a14f7f8e4579f9b26281a668d2af743d178a3045273388844a9008",
+    "src/mdp_keran/test/test_team_interfaces.py": "fb705eb6f31832f49a33a14d0d137fb013443130f4b19c1e1a696ec678612f73",
+    "src/mdp_keran/test/test_map_node.py": "ee63d86c000e1ec72d33afd3d1dd08376d5fd30e41166d1022d16c319f4b42db",
+    "src/mdp_keran/test/test_docking_abort.py": "4fdeac07b412ab47665656ade33990cfa6e9c5db8060bca398ad8f98c00d4cd4",
+    "src/mdp_keran/test/test_follower_handoff.py": "24e39c10e5f8e2c3f855a1fe5e036812a14c56d5329a9943e7ab47042de6e680",
+    "scripts/review_navigation_geometry.py": "1e2c9942da2063e85fe6e801f78878c315b487ee96ec78f996538e13c93cd005",
+    "scripts/prepare_forklift.sh": "0093037f02351f0b68f2ae2095c9a80eb43ffc0b7a22abc4ae98474a8de4f9e9",
+    "scripts/build.sh": "14506a2560b322f6d7b7a3f002f0cfa6fcd559d6d468ef45b3e250ec0b70ee48",
+    "scripts/package_handoff.py": "91ebf3f8ecf9ffe389ea8a686672739c05a7f67b4f5ec319a0dd27af09a04692",
+    "scripts/validate_docking_handoff.py": "6ce0ee182fa1b078d88d872b597389072d744fb888781119b81b8706a7d64c47",
+    "scripts/validate_launch_profiles.py": "c85702b7e6f3ff2bcf2a02ca42596da08094b4fc8a9075daa55a69bb2838c528",
+    "scripts/local_env.sh": "9b110c4d4f877194e7f66a82f5df19cb1857f9adb31bd420685c6ff14aae2081",
+    "scripts/build_local_integration.sh": "9290e3f1fc9ca62bc2f695aa8d1648a9a07f20227f8e82f727f0b9fcb6097a1d",
+    "scripts/validate_safety.py": "4b87dc0bca44bbc555960ce980c23f032fcff24dcee20beb5144842b8ab65012",
+    "scripts/validate_forklift.py": "e27177ce2d1d620c3a7ee86bac8418f79838796b08d50f1d38a05d10655f43d5",
+    "scripts/send_goal.py": "7dbc970bca026ec98ec36643d6a37f565de41418a7d662e580cef3c33a54e38c",
+    "scripts/check_predocking.py": "f1f85f37e13ea6fb538fd7c3c1d01f4d49a9260f723d0ecf8a0bef51389d14f9",
+    "scripts/audit_saved_maps.py": "826419c76fc3b7efdcd11f9e27572773380c49402dcdf618c2ad6c4bbbe58c1f",
+    "scripts/validate_current_docking.py": "d4add12720dae060b828a76fdc20b2b6fbf56e1fe691dc21e371ddd7ec45bbf1",
+    "scripts/validate_gazebo_aruco.py": "cc553765928978ffb6a0b4f824cbca6b50e9e70ca866e9216b6192c1a6eb8354",
+    "scripts/validate_live_inputs.py": "10b26d4b6455c72775ba0cb6504e9eef6d53288377d36644d8a36e3f20dd37c0",
+    "scripts/validate_team_interfaces.py": "ccae60b7ce541e0b661865c9db2186c2f45f94b115ed7f7009a040f33b3b1426",
+    "scripts/validate_ros.py": "5e9a61689d8636d1d48eaa950eabd1b0c23d82013934c94e07cd93a86f4ecffa",
+    "offline/mdp_planner.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "offline/validate_mdp.py": "0752d91ba5b999d5dc5efb209975f60f40f1d2bb0e94e3ef4fccef793290b063",
+    "offline/test_mdp_planner.py": "7f67495f9eea4d7c3c738840fb316e66231740f39db4ccc27748eebaaed92478",
+    "offline/evaluation.py": "9d0ef1dc506cb89835af1cc06e04eabaf58264a92821d99c75d0ee037aac170d",
+    "offline/demo.py": "6db2287572734757a94a47dabdb6112160ed4fe8962d94dac3df4abdc1ecdb2b",
+    "offline/test_astar.py": "873ac6ce8ae16f470e1b5ddf89f1ceeba20a215650e923f850c83fe1c452fbd0",
+    "offline/compare_planners.py": "fab78fbe4f0d9250ef3539401c5388b355f64f7c498b9d70516aaac54efc970b",
+    "offline/test_validation.py": "3f3cbeb5a755b7418e14d6a70848c33b2541a39fbb7e2e755f82845fa30645e4",
+    "offline/astar_planner.py": "f758cb541f09e3d1e7307d9f0a80b051f7a3822c1311c17d129b0539d6c9df54",
+    "offline/visualization.py": "112780f24cb5d33b8beb2958df81d84cd851e780e1282590412491404defbab2"
+  }
+}

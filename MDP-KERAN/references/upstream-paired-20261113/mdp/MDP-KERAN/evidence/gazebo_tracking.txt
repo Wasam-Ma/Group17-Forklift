@@ -1,0 +1,1 @@
+PASS live Gazebo MDP + follower: final odometry (0.17022600929608434, 2.0032745265438777e-08)

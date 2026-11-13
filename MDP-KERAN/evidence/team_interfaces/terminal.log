@@ -1,0 +1,51 @@
+[INFO] [1794392543.716801619] [aruco_node]: ArUco Node initialized for Camera 2, listening with Best Effort QoS...
+[INFO] [1794392543.775233907] [mdp_vision_guard]: waiting_for_detector
+[INFO] [1794392543.792192547] [aruco_node]: Pickup verified! Published True to /task/pickup_ok
+[INFO] [1794392543.825029017] [mdp_vision_guard]: fresh_marker_transform
+[INFO] [1794392543.925117711] [mdp_vision_guard]: marker_not_visible
+[INFO] [1794392543.975215933] [mdp_vision_guard]: fresh_marker_transform
+[INFO] [1794392544.475186949] [mdp_vision_guard]: visibility_timeout
+PASS exact upstream detector: synthetic ID17 -> fork-frame TF; blank image invalidates marker
+PASS local guard: source silence invalidates visibility; pickup_ok is NOT accepted as verified pickup
+[INFO] [1794392544.536875321] [mdp_follower]: waiting_for_path
+[INFO] [1794392544.588686500] [mdp_follower]: no_path
+[INFO] [1794392544.618751298] [task_manager]: STATE IDLE -> NAVIGATE
+[INFO] [1794392544.620112648] [mdp_task_bridge]: waiting_for_current_goal
+[INFO] [1794392545.027317048] [mdp_planner]: waiting_for_map
+[INFO] [1794392545.051687023] [mdp_planner]: planning: map changed
+[INFO] [1794392545.058072552] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794392545.527232602] [mdp_planner]: waiting_for_goal
+[INFO] [1794392545.552099267] [mdp_planner]: planning: goal changed
+[INFO] [1794392545.552932860] [mdp_task_bridge]: waiting_for_matching_path
+[INFO] [1794392546.214332861] [mdp_planner]: success
+[INFO] [1794392546.239748821] [mdp_follower]: tracking
+[INFO] [1794392546.241014924] [mdp_task_bridge]: following_current_route
+[INFO] [1794392563.689304312] [mdp_follower]: aligning_goal
+[INFO] [1794392566.639090508] [mdp_follower]: stopped
+[INFO] [1794392566.639425468] [mdp_follower]: docking_ready
+[INFO] [1794392566.640614157] [mdp_task_bridge]: navigation_done: follower released
+[INFO] [1794392566.719489140] [task_manager]: STATE NAVIGATE -> DOCK
+[INFO] [1794392566.720794405] [mdp_task_bridge]: inactive: DOCK
+[ERROR] [1794392568.819079367] [task_manager]: timeout in DOCK after 2.1 s -> stopping forklift, mission aborted
+[INFO] [1794392568.820245013] [task_manager]: STATE DOCK -> TIMEOUT
+[INFO] [1794392568.821660030] [mdp_task_bridge]: inactive: TIMEOUT
+PASS real upstream task manager: real_navigation_bridge_then_missing_docking_timeout -> TIMEOUT; follower silent
+[INFO] [1794392569.883616991] [mdp_follower]: waiting_for_path
+[INFO] [1794392569.935159086] [mdp_follower]: no_path
+[INFO] [1794392569.970393357] [task_manager]: STATE IDLE -> NAVIGATE
+[INFO] [1794392569.971495866] [mdp_task_bridge]: waiting_for_current_goal
+[INFO] [1794392570.378659926] [mdp_planner]: waiting_for_map
+[INFO] [1794392570.397146169] [mdp_planner]: planning: map changed
+[INFO] [1794392570.403250950] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794392570.878639918] [mdp_planner]: waiting_for_goal
+[INFO] [1794392570.897081948] [mdp_task_bridge]: waiting_for_matching_path
+[INFO] [1794392570.897883450] [mdp_planner]: planning: goal changed
+[INFO] [1794392571.538765941] [mdp_planner]: success
+[INFO] [1794392571.585584083] [mdp_follower]: tracking
+[INFO] [1794392571.586605823] [mdp_task_bridge]: following_current_route
+[ERROR] [1794392573.970873537] [task_manager]: timeout in NAVIGATE after 4.0 s -> stopping forklift, mission aborted
+[INFO] [1794392573.971706548] [task_manager]: STATE NAVIGATE -> TIMEOUT
+[INFO] [1794392573.972734369] [mdp_task_bridge]: inactive: TIMEOUT
+[INFO] [1794392573.973203246] [mdp_follower]: stopped
+[INFO] [1794392573.973475459] [mdp_follower]: task_aborted
+PASS real upstream task manager: moving_navigation_timeout -> TIMEOUT; follower silent

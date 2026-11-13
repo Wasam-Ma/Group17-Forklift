@@ -1,0 +1,11 @@
+[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-13/mdp-keran-kieran-ros-2-gazebo/work/MDP-KERAN/local_integration/ros-log/2026-11-13-02-45-35-454501-ir-PC-82
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [planner-1]: process started with pid [85]
+[INFO] [follower-2]: process started with pid [86]
+[follower-2] [INFO] [1794509136.076993340] [mdp_follower]: disabled
+[planner-1] [INFO] [1794509136.548588951] [mdp_planner]: waiting_for_map
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [follower-2]: sending signal 'SIGINT' to process[follower-2]
+[INFO] [planner-1]: sending signal 'SIGINT' to process[planner-1]
+[INFO] [planner-1]: process has finished cleanly [pid 85]
+[INFO] [follower-2]: process has finished cleanly [pid 86]

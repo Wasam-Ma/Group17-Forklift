@@ -1,0 +1,30 @@
+[INFO] [launch]: All log files can be found below /home/ir/Documents/Codex/2026-11-13/mdp-keran-kieran-ros-2-gazebo/work/MDP-KERAN/local_integration/ros-log/2026-11-13-02-39-05-406689-ir-PC-74
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fixture-1]: process started with pid [84]
+[INFO] [planner-2]: process started with pid [85]
+[INFO] [follower-3]: process started with pid [86]
+[follower-3] [INFO] [1794508746.152855569] [mdp_follower]: waiting_for_path
+[follower-3] [INFO] [1794508746.204621069] [mdp_follower]: no_path
+[planner-2] [INFO] [1794508746.257106110] [mdp_planner]: planning: goal changed
+[planner-2] [INFO] [1794508746.259170680] [mdp_planner]: planning: map changed
+[planner-2] [INFO] [1794508746.262531084] [mdp_planner]: Map 24x20 -> 24x20, factor=1, resolution=0.250m, inflation=0.377m
+[planner-2] [INFO] [1794508746.706776336] [mdp_planner]: success
+[follower-3] [INFO] [1794508746.754708162] [mdp_follower]: tracking
+[planner-2] [INFO] [1794508767.119415276] [mdp_planner]: planning: off path
+[follower-3] [INFO] [1794508767.155137360] [mdp_follower]: no_path
+[planner-2] [INFO] [1794508767.259659000] [mdp_planner]: success
+[follower-3] [INFO] [1794508767.305687249] [mdp_follower]: tracking
+[planner-2] [INFO] [1794508767.619671758] [mdp_planner]: planning: off path
+[follower-3] [INFO] [1794508767.655092725] [mdp_follower]: no_path
+[planner-2] [INFO] [1794508767.715506525] [mdp_planner]: success
+[follower-3] [INFO] [1794508767.754951953] [mdp_follower]: tracking
+[follower-3] [INFO] [1794508779.354426781] [mdp_follower]: aligning_goal
+[follower-3] [INFO] [1794508782.956983216] [mdp_follower]: stopped
+[follower-3] [INFO] [1794508782.957448580] [mdp_follower]: docking_ready
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [follower-3]: sending signal 'SIGINT' to process[follower-3]
+[INFO] [planner-2]: sending signal 'SIGINT' to process[planner-2]
+[INFO] [fixture-1]: sending signal 'SIGINT' to process[fixture-1]
+[INFO] [fixture-1]: process has finished cleanly [pid 84]
+[INFO] [follower-3]: process has finished cleanly [pid 86]
+[INFO] [planner-2]: process has finished cleanly [pid 85]

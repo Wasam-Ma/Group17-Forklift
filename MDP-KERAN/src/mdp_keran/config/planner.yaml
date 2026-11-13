@@ -7,8 +7,8 @@ mdp_planner:
     pose_topic: /mdp/pose
     goal_topic: /goal_pose
     path_topic: /mdp/path
-    # Provisional unloaded bound (0.927 m) plus approximately 0.10 m margin.
-    # Loaded geometry and tracking error still require calibration.
+    # Default unloaded profile; navigation.launch.py selects the profile floor.
+    # Loaded uses 1.16 m. The 0.10 m engineering allowance is not calibrated.
     robot_radius: 1.03
     allow_unknown: false
     occupied_threshold: 65

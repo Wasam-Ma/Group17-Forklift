@@ -1,0 +1,17 @@
+[
+  {
+    "profile": "unloaded",
+    "launch_started": true,
+    "enabled": false,
+    "installed_robot_radius_m": 1.03
+  },
+  {
+    "profile": "loaded",
+    "launch_started": true,
+    "enabled": false,
+    "installed_robot_radius_m": 1.16
+  },
+  {
+    "unsafe_loaded_override_rejected": true
+  }
+]

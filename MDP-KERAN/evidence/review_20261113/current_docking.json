@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "date": "2026-11-13",
+  "synthetic_sensors": true,
+  "real_docking_wrapper": true,
+  "real_dds_service_handshake": true,
+  "source_commit": "3c510baaacbe106144855f1a41c8fac15f15aff7",
+  "follower_publications_during_docking": 0,
+  "final_follower_stop_before_release": true,
+  "fusion_fault_stops_docking": true,
+  "failed_run_requires_disable": true,
+  "task_timeout_disables_real_docking": true,
+  "synthetic_timeout_disable_latency_s": 0.06657964699979857,
+  "next_leg_explicit_acquisition": true,
+  "disabled_docking_publications_during_next_leg": 0,
+  "actual_ekf_tested": false,
+  "gazebo_tested": false,
+  "pickup_verified": false,
+  "limitation": "Synthetic timestamped sensor/status fixtures; not physical docking or SLAM acceptance"
+}

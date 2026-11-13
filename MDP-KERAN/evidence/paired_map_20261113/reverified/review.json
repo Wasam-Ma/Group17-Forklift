@@ -1,0 +1,2952 @@
+{
+  "schema_version": 1,
+  "scope": "conditional_offline_review_no_motion",
+  "source_commit": "65ee073f1bfd8a3d68ce0fb89e95928761eb6a81",
+  "evidence": {
+    "source_grid_sha256": "3c832528b77f772f0d79d6fe02ef01c0338e38b0e20af1f2afa11ac04eebcdd8",
+    "map_from_world_snapshot": [
+      -0.005246985226568279,
+      -0.013884808910274948,
+      0.06458799930507708
+    ],
+    "composition_errors": {
+      "transform_xy_m": 0.0,
+      "transform_yaw_rad": 0.0,
+      "tf_chain_xy_m": 0.0,
+      "tf_chain_yaw_rad": 2.7755575615628914e-17
+    },
+    "paired_observations": 1,
+    "independently_verified_alignment": false,
+    "input_observation_pass": false,
+    "failed_capture_checks": [
+      "/localisation/odometry/filtered fresh",
+      "fusion READY"
+    ],
+    "map_stamp_ns": 940500000000,
+    "pose_stamp_ns": 943088000000,
+    "scope": "single sequential stationary pair; conditional geometry only",
+    "saved_image_matches_snapshot": true,
+    "saved_files_sha256": {
+      "map.pgm": "1e8f43f14053f113e93e06f59ff826fc8daf0d04f913972733988a1df5a3ff40",
+      "map.yaml": "ebbf517b672bd68a15b53f8f2592bf07d9772bba6f14e6b3d56a5571535f234a"
+    },
+    "capture_utc": "2026-11-13T02:39:23.503931+00:00",
+    "map_pose_time_gap_s": 2.588,
+    "stationary_capture": true,
+    "second_independent_pair_available": false,
+    "pinned_capture_files_verified": [
+      "map.pgm",
+      "map.yaml",
+      "session.json",
+      "snapshot.json"
+    ]
+  },
+  "map_shape": [
+    126,
+    126
+  ],
+  "map_resolution_m": 0.05000000074505806,
+  "map_origin": [
+    -3.1550336440914304,
+    -3.160270552820671,
+    0.0
+  ],
+  "map_counts": {
+    "free": 13372,
+    "occupied": 640,
+    "unknown": 1864
+  },
+  "planner_parameters": {
+    "algorithm": "mdp",
+    "map_topic": "/map",
+    "odom_topic": "/drive_controller/odom",
+    "pose_source": "odom",
+    "pose_topic": "/mdp/pose",
+    "goal_topic": "/goal_pose",
+    "path_topic": "/mdp/path",
+    "robot_radius": 1.03,
+    "allow_unknown": false,
+    "occupied_threshold": 65,
+    "discount": 0.95,
+    "intended_probability": 0.8,
+    "unknown_cost": 4.0,
+    "proximity_cost": 3.0,
+    "proximity_radius": 1.0,
+    "tolerance": 0.0001,
+    "max_iterations": 2000,
+    "max_cells": 2500,
+    "pose_timeout": 1.0,
+    "map_timeout": 15.0,
+    "replan_period": 0.5
+  },
+  "pooling_factor": 3,
+  "planning_resolution_m": 0.15000000223517418,
+  "planner_profiles": {
+    "unloaded": {
+      "navigation_radius_m": 1.03,
+      "effective_radius_m": 1.136066018758489,
+      "usable_center_cells": 398,
+      "engine_construction_seconds": 0.694543340999644,
+      "pose_blocked": {
+        "predocking_020m_gap": false,
+        "predocking_025m_gap_diagnostic": false,
+        "historical_B_010m_gap": false,
+        "historical_A_past_entry": false,
+        "placement_base": false,
+        "preplacement_base": true,
+        "after_reverse_withdrawal_base": true,
+        "pickup_loaded": false,
+        "current_base": false
+      },
+      "pose_blocker_details": {
+        "predocking_020m_gap": {
+          "blocked": false,
+          "requested_pose": [
+            0.14444025279878572,
+            -0.0042033435077122785,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            21,
+            21
+          ],
+          "center_map": [
+            0.06996640396481446,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "predocking_025m_gap_diagnostic": {
+          "blocked": false,
+          "requested_pose": [
+            0.0945445067903344,
+            -0.007430498641899834,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            21,
+            21
+          ],
+          "center_map": [
+            0.06996640396481446,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "historical_B_010m_gap": {
+          "blocked": false,
+          "requested_pose": [
+            0.24423174481568838,
+            0.002250966760662835,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            22,
+            21
+          ],
+          "center_map": [
+            0.21996640619998864,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "historical_A_past_entry": {
+          "blocked": false,
+          "requested_pose": [
+            0.5436062208663964,
+            0.021613897565788177,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            24,
+            21
+          ],
+          "center_map": [
+            0.519966410670337,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "placement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.6132117201386864,
+            -1.0552961650382162,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            16,
+            14
+          ],
+          "center_map": [
+            -0.6800336072110564,
+            -0.9852705204106456
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "preplacement_base": {
+          "blocked": true,
+          "requested_pose": [
+            -0.9125861961893944,
+            -1.0746590958433417,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            14,
+            13
+          ],
+          "center_map": [
+            -0.9800336116814048,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                8,
+                8
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    24,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    25,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                9
+              ],
+              "distance_m": 1.1073617460184806,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    28
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    29
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                21,
+                28
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                29
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                24,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                25,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        },
+        "after_reverse_withdrawal_base": {
+          "blocked": true,
+          "requested_pose": [
+            -1.311752164257005,
+            -1.1004763369168422,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            12,
+            13
+          ],
+          "center_map": [
+            -1.2800336161517532,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                7,
+                7
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    23,
+                    23
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                8,
+                8
+              ],
+              "distance_m": 0.8551315815668068,
+              "source_cells": [
+                {
+                  "cell": [
+                    24,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    25,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                9
+              ],
+              "distance_m": 0.8551315815668068,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    28
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    29
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                21,
+                28
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                29
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                23,
+                23
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                24,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                25,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        },
+        "pickup_loaded": {
+          "blocked": false,
+          "requested_pose": [
+            0.8690133034395537,
+            0.042660564290624536,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            26,
+            21
+          ],
+          "center_map": [
+            0.8199664151406854,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "current_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.08475785697464475,
+            -0.03038408958735095,
+            0.22246499930507707
+          ],
+          "planning_cell": [
+            20,
+            20
+          ],
+          "center_map": [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        }
+      }
+    },
+    "loaded": {
+      "navigation_radius_m": 1.16,
+      "effective_radius_m": 1.266066018758489,
+      "usable_center_cells": 364,
+      "engine_construction_seconds": 0.7030262629996287,
+      "pose_blocked": {
+        "predocking_020m_gap": false,
+        "predocking_025m_gap_diagnostic": false,
+        "historical_B_010m_gap": false,
+        "historical_A_past_entry": false,
+        "placement_base": false,
+        "preplacement_base": true,
+        "after_reverse_withdrawal_base": true,
+        "pickup_loaded": false,
+        "current_base": false
+      },
+      "pose_blocker_details": {
+        "predocking_020m_gap": {
+          "blocked": false,
+          "requested_pose": [
+            0.14444025279878572,
+            -0.0042033435077122785,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            21,
+            21
+          ],
+          "center_map": [
+            0.06996640396481446,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "predocking_025m_gap_diagnostic": {
+          "blocked": false,
+          "requested_pose": [
+            0.0945445067903344,
+            -0.007430498641899834,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            21,
+            21
+          ],
+          "center_map": [
+            0.06996640396481446,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "historical_B_010m_gap": {
+          "blocked": false,
+          "requested_pose": [
+            0.24423174481568838,
+            0.002250966760662835,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            22,
+            21
+          ],
+          "center_map": [
+            0.21996640619998864,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "historical_A_past_entry": {
+          "blocked": false,
+          "requested_pose": [
+            0.5436062208663964,
+            0.021613897565788177,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            24,
+            21
+          ],
+          "center_map": [
+            0.519966410670337,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "placement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.6132117201386864,
+            -1.0552961650382162,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            16,
+            14
+          ],
+          "center_map": [
+            -0.6800336072110564,
+            -0.9852705204106456
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "preplacement_base": {
+          "blocked": true,
+          "requested_pose": [
+            -0.9125861961893944,
+            -1.0746590958433417,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            14,
+            13
+          ],
+          "center_map": [
+            -0.9800336116814048,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                8,
+                8
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    24,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    25,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                9
+              ],
+              "distance_m": 1.1073617460184806,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    28
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    29
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                21,
+                28
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                29
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                24,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                25,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        },
+        "after_reverse_withdrawal_base": {
+          "blocked": true,
+          "requested_pose": [
+            -1.311752164257005,
+            -1.1004763369168422,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            12,
+            13
+          ],
+          "center_map": [
+            -1.2800336161517532,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                7,
+                6
+              ],
+              "distance_m": 1.1858541402337457,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    18
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    19
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                7
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    23,
+                    23
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                5,
+                8
+              ],
+              "distance_m": 1.1858541402337457,
+              "source_cells": [
+                {
+                  "cell": [
+                    16,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    17,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                8,
+                8
+              ],
+              "distance_m": 0.8551315815668068,
+              "source_cells": [
+                {
+                  "cell": [
+                    24,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    25,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                9
+              ],
+              "distance_m": 0.8551315815668068,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    28
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    29
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                16,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                17,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                21,
+                18
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                21,
+                28
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                19
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                29
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                23,
+                23
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                24,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                25,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        },
+        "pickup_loaded": {
+          "blocked": false,
+          "requested_pose": [
+            0.8690133034395537,
+            0.042660564290624536,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            26,
+            21
+          ],
+          "center_map": [
+            0.8199664151406854,
+            0.0647294952355737
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "current_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.08475785697464475,
+            -0.03038408958735095,
+            0.22246499930507707
+          ],
+          "planning_cell": [
+            20,
+            20
+          ],
+          "center_map": [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        }
+      }
+    }
+  },
+  "world_poses": {
+    "predocking_020m_gap": [
+      0.15,
+      0.0,
+      0.0
+    ],
+    "predocking_025m_gap_diagnostic": [
+      0.1,
+      0.0,
+      0.0
+    ],
+    "historical_B_010m_gap": [
+      0.25,
+      0.0,
+      0.0
+    ],
+    "historical_A_past_entry": [
+      0.55,
+      0.0,
+      0.0
+    ],
+    "placement_base": [
+      -0.673913,
+      -1.0,
+      0.0
+    ],
+    "preplacement_base": [
+      -0.973913,
+      -1.0,
+      0.0
+    ],
+    "after_reverse_withdrawal_base": [
+      -1.373913,
+      -1.0,
+      0.0
+    ],
+    "pickup_loaded": [
+      0.8760870000000001,
+      0.0,
+      0.0
+    ],
+    "current_base": [
+      -0.08041,
+      -0.011333,
+      0.157877
+    ]
+  },
+  "conditional_map_poses": {
+    "predocking_020m_gap": [
+      0.14444025279878572,
+      -0.0042033435077122785,
+      0.06458799930507708
+    ],
+    "predocking_025m_gap_diagnostic": [
+      0.0945445067903344,
+      -0.007430498641899834,
+      0.06458799930507708
+    ],
+    "historical_B_010m_gap": [
+      0.24423174481568838,
+      0.002250966760662835,
+      0.06458799930507708
+    ],
+    "historical_A_past_entry": [
+      0.5436062208663964,
+      0.021613897565788177,
+      0.06458799930507708
+    ],
+    "placement_base": [
+      -0.6132117201386864,
+      -1.0552961650382162,
+      0.06458799930507708
+    ],
+    "preplacement_base": [
+      -0.9125861961893944,
+      -1.0746590958433417,
+      0.06458799930507708
+    ],
+    "after_reverse_withdrawal_base": [
+      -1.311752164257005,
+      -1.1004763369168422,
+      0.06458799930507708
+    ],
+    "pickup_loaded": [
+      0.8690133034395537,
+      0.042660564290624536,
+      0.06458799930507708
+    ],
+    "current_base": [
+      -0.08475785697464475,
+      -0.03038408958735095,
+      0.22246499930507707
+    ]
+  },
+  "predocking_candidates": [
+    {
+      "name": "predocking_020m_gap",
+      "world_pose": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "conditional_map_pose": [
+        0.14444025279878572,
+        -0.0042033435077122785,
+        0.06458799930507708
+      ],
+      "fork_tip_gap_m": 0.20000000000000007,
+      "would_start_insertion": false,
+      "actual_marker_visibility_verified": false,
+      "selected": false,
+      "pallet_circle_gap_in_production_m": -0.036066018758488916
+    },
+    {
+      "name": "predocking_025m_gap_diagnostic",
+      "world_pose": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "conditional_map_pose": [
+        0.0945445067903344,
+        -0.007430498641899834,
+        0.06458799930507708
+      ],
+      "fork_tip_gap_m": 0.2499999999999999,
+      "would_start_insertion": false,
+      "actual_marker_visibility_verified": false,
+      "selected": false,
+      "pallet_circle_gap_in_production_m": 0.013933981241510907
+    },
+    {
+      "name": "historical_B_010m_gap",
+      "world_pose": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "conditional_map_pose": [
+        0.24423174481568838,
+        0.002250966760662835,
+        0.06458799930507708
+      ],
+      "fork_tip_gap_m": 0.09999999999999998,
+      "would_start_insertion": false,
+      "actual_marker_visibility_verified": false,
+      "selected": false,
+      "pallet_circle_gap_in_production_m": -0.136066018758489
+    },
+    {
+      "name": "historical_A_past_entry",
+      "world_pose": [
+        0.55,
+        0.0,
+        0.0
+      ],
+      "conditional_map_pose": [
+        0.5436062208663964,
+        0.021613897565788177,
+        0.06458799930507708
+      ],
+      "fork_tip_gap_m": -0.20000000000000007,
+      "would_start_insertion": true,
+      "actual_marker_visibility_verified": false,
+      "selected": false,
+      "pallet_circle_gap_in_production_m": -0.43606601875848905
+    }
+  ],
+  "routes": [
+    {
+      "start": "current_base",
+      "goal": "predocking_020m_gap",
+      "load": "unloaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "success",
+          "solve_seconds": 0.1028537300003336,
+          "iterations": 21,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              0.0647294952355737
+            ],
+            [
+              0.14444025279878572,
+              -0.0042033435077122785
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 3,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.487217357684008,
+              "occupied": 2.77859270586302,
+              "uncertain": null,
+              "boundary": 3.0005261969870993
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": true,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.8732379704463984,
+              "side_wall": 2.116847340376932,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957014453568368,
+              "low_box": 1.0059062625869626,
+              "pickup_pallet_solid_envelope": 0.17323797044639822
+            },
+            "blockers": [],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.6639339812415113,
+            "side_wall": 1.7403380996974356,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7475240880765468,
+            "low_box": 0.7645917621163323,
+            "pickup_pallet_solid_envelope": -0.036066018758488916
+          }
+        },
+        "astar": {
+          "status": "success",
+          "solve_seconds": 8.587199999965378e-05,
+          "iterations": 0,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              0.0647294952355737
+            ],
+            [
+              0.14444025279878572,
+              -0.0042033435077122785
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 3,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.487217357684008,
+              "occupied": 2.77859270586302,
+              "uncertain": null,
+              "boundary": 3.0005261969870993
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": true,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.8732379704463984,
+              "side_wall": 2.116847340376932,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957014453568368,
+              "low_box": 1.0059062625869626,
+              "pickup_pallet_solid_envelope": 0.17323797044639822
+            },
+            "blockers": [],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.6639339812415113,
+            "side_wall": 1.7403380996974356,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7475240880765468,
+            "low_box": 0.7645917621163323,
+            "pickup_pallet_solid_envelope": -0.036066018758488916
+          }
+        }
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "predocking_025m_gap_diagnostic",
+      "load": "unloaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "success",
+          "solve_seconds": 0.10460467899974901,
+          "iterations": 21,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              0.0647294952355737
+            ],
+            [
+              0.0945445067903344,
+              -0.007430498641899834
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 3,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.487217357684008,
+              "occupied": 2.779797776462691,
+              "uncertain": null,
+              "boundary": 3.0504219429955506
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": true,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.9232322694240434,
+              "side_wall": 2.06847534008249,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957014453568368,
+              "low_box": 1.0059035222685115,
+              "pickup_pallet_solid_envelope": 0.2232322694240432
+            },
+            "blockers": [],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.713933981241511,
+            "side_wall": 1.7403380996974356,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7475240880765468,
+            "low_box": 0.7966111759421335,
+            "pickup_pallet_solid_envelope": 0.013933981241510907
+          }
+        },
+        "astar": {
+          "status": "success",
+          "solve_seconds": 7.078299995555426e-05,
+          "iterations": 0,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              0.0647294952355737
+            ],
+            [
+              0.0945445067903344,
+              -0.007430498641899834
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 3,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.487217357684008,
+              "occupied": 2.779797776462691,
+              "uncertain": null,
+              "boundary": 3.0504219429955506
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": true,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.9232322694240434,
+              "side_wall": 2.06847534008249,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957014453568368,
+              "low_box": 1.0059035222685115,
+              "pickup_pallet_solid_envelope": 0.2232322694240432
+            },
+            "blockers": [],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.713933981241511,
+            "side_wall": 1.7403380996974356,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7475240880765468,
+            "low_box": 0.7966111759421335,
+            "pickup_pallet_solid_envelope": 0.013933981241510907
+          }
+        }
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "historical_B_010m_gap",
+      "load": "unloaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "success",
+          "solve_seconds": 0.10551638100014316,
+          "iterations": 22,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              0.0647294952355737
+            ],
+            [
+              0.21996640619998864,
+              0.0647294952355737
+            ],
+            [
+              0.24423174481568838,
+              0.002250966760662835
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 4,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.4751262962880256,
+              "occupied": 2.678905386564824,
+              "uncertain": null,
+              "boundary": 2.900734704970197
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": false,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.7732328110871856,
+              "side_wall": 2.078228516515316,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957014453568368,
+              "low_box": 0.9414795603532085,
+              "pickup_pallet_solid_envelope": 0.0732328110871853
+            },
+            "blockers": [
+              "pickup_pallet_solid_envelope"
+            ],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.5639339812415112,
+            "side_wall": 1.7403380996974356,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7475240880765468,
+            "low_box": 0.6647451482334754,
+            "pickup_pallet_solid_envelope": -0.136066018758489
+          }
+        },
+        "astar": {
+          "status": "success",
+          "solve_seconds": 0.00011986600020463811,
+          "iterations": 0,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              -0.08527050699960048
+            ],
+            [
+              0.21996640619998864,
+              0.0647294952355737
+            ],
+            [
+              0.24423174481568838,
+              0.002250966760662835
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 4,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.4751262962880256,
+              "occupied": 2.678905386564824,
+              "uncertain": null,
+              "boundary": 2.900734704970197
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": false,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.7732328110871856,
+              "side_wall": 2.078270665888174,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957001834654517,
+              "low_box": 0.8741732646767081,
+              "pickup_pallet_solid_envelope": 0.0732328110871853
+            },
+            "blockers": [
+              "pickup_pallet_solid_envelope"
+            ],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.5639339812415112,
+            "side_wall": 1.750019565244263,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.737842622529719,
+            "low_box": 0.6647451482334756,
+            "pickup_pallet_solid_envelope": -0.136066018758489
+          }
+        }
+      }
+    },
+    {
+      "start": "current_base",
+      "goal": "historical_A_past_entry",
+      "load": "unloaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "success",
+          "solve_seconds": 0.11349143899997216,
+          "iterations": 24,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              -0.08527050699960048
+            ],
+            [
+              0.21996640619998864,
+              -0.08527050699960048
+            ],
+            [
+              0.3699664084351628,
+              0.0647294952355737
+            ],
+            [
+              0.519966410670337,
+              0.0647294952355737
+            ],
+            [
+              0.5436062208663964,
+              0.021613897565788177
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 6,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.269636568598421,
+              "occupied": 2.380000841478543,
+              "uncertain": null,
+              "boundary": 2.601360228919489
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": false,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.4732408450382752,
+              "side_wall": 2.098686186510611,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957001834654517,
+              "low_box": 0.7454596187513828,
+              "pickup_pallet_solid_envelope": -0.0002814587363663384
+            },
+            "blockers": [
+              "pickup_pallet_solid_envelope"
+            ],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.2639339812415114,
+            "side_wall": 1.7597010307910907,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7281611569828912,
+            "low_box": 0.410957026861861,
+            "pickup_pallet_solid_envelope": -0.43606601875848905
+          }
+        },
+        "astar": {
+          "status": "success",
+          "solve_seconds": 0.0003107940001427778,
+          "iterations": 0,
+          "waypoints_map": [
+            [
+              -0.08003359827035972,
+              -0.08527050699960048
+            ],
+            [
+              0.06996640396481446,
+              -0.08527050699960048
+            ],
+            [
+              0.21996640619998864,
+              -0.08527050699960048
+            ],
+            [
+              0.3699664084351628,
+              -0.08527050699960048
+            ],
+            [
+              0.519966410670337,
+              0.0647294952355737
+            ],
+            [
+              0.5436062208663964,
+              0.021613897565788177
+            ]
+          ],
+          "continuous_circle_map": {
+            "clear": true,
+            "margin_m": 1.03,
+            "continuous_envelope_pieces": 6,
+            "maximum_interpolation_padding_m": 0.0,
+            "clearance_lower_bounds_m": {
+              "unknown": 2.269636568598421,
+              "occupied": 2.380000841478543,
+              "uncertain": null,
+              "boundary": 2.601360228919489
+            },
+            "blocked_cells": [],
+            "outside_map": false
+          },
+          "ideal_motion_kinematics": {
+            "compatible": true,
+            "invalid_segments": [],
+            "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+          },
+          "reference_scene_ideal_polygon": {
+            "clear": false,
+            "margin_m": 0.1,
+            "clearance_lower_bounds_m": {
+              "front_wall": 1.4732408450382752,
+              "side_wall": 2.098683886029614,
+              "rear_wall": 2.061540940956885,
+              "back_wall": 1.957001834654517,
+              "low_box": 0.6205214200465305,
+              "pickup_pallet_solid_envelope": -0.0002814587363663384
+            },
+            "blockers": [
+              "pickup_pallet_solid_envelope"
+            ],
+            "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+          },
+          "reference_scene_circle_planning_gaps_m": {
+            "front_wall": 1.2639339812415114,
+            "side_wall": 1.7693824963379186,
+            "rear_wall": 1.7335239812415106,
+            "back_wall": 1.7184796914360634,
+            "low_box": 0.410957026861861,
+            "pickup_pallet_solid_envelope": -0.43606601875848905
+          }
+        }
+      }
+    },
+    {
+      "start": "pickup_loaded",
+      "goal": "preplacement_base",
+      "load": "loaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "invalid_goal",
+          "solve_seconds": 2.1329999981389847e-05,
+          "iterations": 0,
+          "waypoints_map": []
+        },
+        "astar": {
+          "status": "invalid_goal",
+          "solve_seconds": 9.668000075180316e-06,
+          "iterations": 0,
+          "waypoints_map": []
+        }
+      }
+    },
+    {
+      "start": "preplacement_base",
+      "goal": "placement_base",
+      "load": "loaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "invalid_start",
+          "solve_seconds": 5.1500001063686796e-06,
+          "iterations": 0,
+          "waypoints_map": []
+        },
+        "astar": {
+          "status": "invalid_start",
+          "solve_seconds": 4.1980001697083935e-06,
+          "iterations": 0,
+          "waypoints_map": []
+        }
+      }
+    },
+    {
+      "start": "placement_base",
+      "goal": "after_reverse_withdrawal_base",
+      "load": "unloaded",
+      "approved": false,
+      "algorithms": {
+        "mdp": {
+          "status": "invalid_goal",
+          "solve_seconds": 5.691000296792481e-06,
+          "iterations": 0,
+          "waypoints_map": []
+        },
+        "astar": {
+          "status": "invalid_goal",
+          "solve_seconds": 5.319999672792619e-06,
+          "iterations": 0,
+          "waypoints_map": []
+        }
+      }
+    }
+  ],
+  "static_poses": {
+    "current_base": {
+      "load": "unloaded",
+      "raw_disk": {
+        "radius_m": 1.03,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.7169798762158732,
+          "occupied": 2.004616178482697,
+          "uncertain": null,
+          "boundary": 2.2725680120223712
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    },
+    "predocking_020m_gap": {
+      "load": "unloaded",
+      "raw_disk": {
+        "radius_m": 1.03,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.798191877711297,
+          "occupied": 1.8702167692451772,
+          "uncertain": null,
+          "boundary": 2.0882032862445508
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    },
+    "pickup_loaded": {
+      "load": "loaded",
+      "raw_disk": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.1345095610446359,
+          "occupied": 1.0702167745457596,
+          "uncertain": null,
+          "boundary": 1.278253591626254
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    },
+    "preplacement_base": {
+      "load": "loaded",
+      "raw_disk": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.43428530037476765,
+          "occupied": 1.1278913899163856,
+          "uncertain": null,
+          "boundary": 1.4746483269701405
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    },
+    "placement_base": {
+      "load": "loaded",
+      "raw_disk": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.6869761386136373,
+          "occupied": 1.427891389916386,
+          "uncertain": null,
+          "boundary": 1.7178476721823195
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    },
+    "after_reverse_withdrawal_base": {
+      "load": "unloaded",
+      "raw_disk": {
+        "radius_m": 1.03,
+        "clear": false,
+        "outside_map": false,
+        "blocked_cells": [
+          {
+            "cell": [
+              24,
+              24
+            ],
+            "category": "unknown",
+            "distance_m": 1.0038672891160372,
+            "corners_map": [
+              [
+                -1.955033626210037,
+                -1.9602705349392777
+              ],
+              [
+                -1.905033625464979,
+                -1.9602705349392777
+              ],
+              [
+                -1.905033625464979,
+                -1.9102705341942197
+              ],
+              [
+                -1.955033626210037,
+                -1.9102705341942197
+              ]
+            ]
+          },
+          {
+            "cell": [
+              25,
+              25
+            ],
+            "category": "unknown",
+            "distance_m": 0.9340460194053138,
+            "corners_map": [
+              [
+                -1.905033625464979,
+                -1.9102705341942197
+              ],
+              [
+                -1.8550336247199208,
+                -1.9102705341942197
+              ],
+              [
+                -1.8550336247199208,
+                -1.8602705334491616
+              ],
+              [
+                -1.905033625464979,
+                -1.8602705334491616
+              ]
+            ]
+          },
+          {
+            "cell": [
+              21,
+              28
+            ],
+            "category": "unknown",
+            "distance_m": 0.9614136951888571,
+            "corners_map": [
+              [
+                -2.105033628445211,
+                -1.7602705319590455
+              ],
+              [
+                -2.055033627700153,
+                -1.7602705319590455
+              ],
+              [
+                -2.055033627700153,
+                -1.7102705312139874
+              ],
+              [
+                -2.105033628445211,
+                -1.7102705312139874
+              ]
+            ]
+          },
+          {
+            "cell": [
+              22,
+              29
+            ],
+            "category": "unknown",
+            "distance_m": 0.8910716725692918,
+            "corners_map": [
+              [
+                -2.055033627700153,
+                -1.7102705312139874
+              ],
+              [
+                -2.005033626955095,
+                -1.7102705312139874
+              ],
+              [
+                -2.005033626955095,
+                -1.6602705304689294
+              ],
+              [
+                -2.055033627700153,
+                -1.6602705304689294
+              ]
+            ]
+          }
+        ]
+      },
+      "fixed_heading_polygon": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.2064715770180578,
+          "occupied": 0.727891389916386,
+          "uncertain": null,
+          "boundary": 1.0754823589025302
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      }
+    }
+  },
+  "turns": {
+    "current_base": {
+      "load": "unloaded",
+      "map_polygon_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.0002790581205280232,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.59196070552382,
+          "occupied": 1.8530224326834936,
+          "uncertain": null,
+          "boundary": 2.14363623506728
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.03,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.1036433743876213,
+          "side_wall": 2.0345663743876212,
+          "rear_wall": 1.9428233743876204,
+          "back_wall": 2.0119003743876207,
+          "low_box": 1.187169790858769,
+          "pickup_pallet_solid_envelope": 0.40364337438762093
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "predocking_020m_gap": {
+      "load": "unloaded",
+      "map_polygon_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.000279058120528023,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.6506651334037656,
+          "occupied": 1.8519674005139617,
+          "uncertain": null,
+          "boundary": 2.0737929049643125
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.03,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.8732371744256644,
+          "side_wall": 2.0232371744256645,
+          "rear_wall": 2.1732371744256644,
+          "back_wall": 2.023237174425664,
+          "low_box": 0.9740923030690876,
+          "pickup_pallet_solid_envelope": 0.17323717442566428
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "pickup_loaded": {
+      "load": "loaded",
+      "map_polygon_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.0003171165723572889,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.0252963560396604,
+          "occupied": 1.0023096344299829,
+          "uncertain": null,
+          "boundary": 1.222862048368756
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.0207442233349422,
+          "side_wall": 1.896831223334942,
+          "rear_wall": 2.7729182233349414,
+          "back_wall": 1.8968312233349416,
+          "low_box": 0.23976788110035718
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "preplacement_base": {
+      "load": "loaded",
+      "map_polygon_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.0003171165723572889,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.17384996339205608,
+          "occupied": 0.8007193471826246,
+          "uncertain": null,
+          "boundary": 1.0325203589997536
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.870744223334942,
+          "side_wall": 2.8968312233349423,
+          "rear_wall": 0.9229182233349414,
+          "back_wall": 0.8968312233349415,
+          "low_box": 2.3227969474918213
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "placement_base": {
+      "load": "loaded",
+      "map_polygon_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.0003171165723572889,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.42699821485789585,
+          "occupied": 0.8018832860795887,
+          "uncertain": null,
+          "boundary": 1.051883289804879
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.16,
+        "clear": true,
+        "outside_map": false,
+        "blocked_cells": []
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.570744223334942,
+          "side_wall": 2.896831223334942,
+          "rear_wall": 1.2229182233349418,
+          "back_wall": 0.8968312233349415,
+          "low_box": 2.0761508730210188
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "after_reverse_withdrawal_base": {
+      "load": "unloaded",
+      "map_polygon_full_turn": {
+        "clear": false,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 128,
+        "maximum_interpolation_padding_m": 0.000279058120528023,
+        "clearance_lower_bounds_m": {
+          "unknown": -0.000279058120528023,
+          "occupied": 0.5665481825962322,
+          "uncertain": null,
+          "boundary": 0.9165481878116386
+        },
+        "blocked_cells": [
+          {
+            "cell": [
+              21,
+              28
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              22,
+              29
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              24,
+              24
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              25,
+              25
+            ],
+            "category": "unknown"
+          }
+        ],
+        "outside_map": false
+      },
+      "map_circle_all_yaw": {
+        "radius_m": 1.03,
+        "clear": false,
+        "outside_map": false,
+        "blocked_cells": [
+          {
+            "cell": [
+              24,
+              24
+            ],
+            "category": "unknown",
+            "distance_m": 1.0038672891160372,
+            "corners_map": [
+              [
+                -1.955033626210037,
+                -1.9602705349392777
+              ],
+              [
+                -1.905033625464979,
+                -1.9602705349392777
+              ],
+              [
+                -1.905033625464979,
+                -1.9102705341942197
+              ],
+              [
+                -1.955033626210037,
+                -1.9102705341942197
+              ]
+            ]
+          },
+          {
+            "cell": [
+              25,
+              25
+            ],
+            "category": "unknown",
+            "distance_m": 0.9340460194053138,
+            "corners_map": [
+              [
+                -1.905033625464979,
+                -1.9102705341942197
+              ],
+              [
+                -1.8550336247199208,
+                -1.9102705341942197
+              ],
+              [
+                -1.8550336247199208,
+                -1.8602705334491616
+              ],
+              [
+                -1.905033625464979,
+                -1.8602705334491616
+              ]
+            ]
+          },
+          {
+            "cell": [
+              21,
+              28
+            ],
+            "category": "unknown",
+            "distance_m": 0.9614136951888571,
+            "corners_map": [
+              [
+                -2.105033628445211,
+                -1.7602705319590455
+              ],
+              [
+                -2.055033627700153,
+                -1.7602705319590455
+              ],
+              [
+                -2.055033627700153,
+                -1.7102705312139874
+              ],
+              [
+                -2.105033628445211,
+                -1.7102705312139874
+              ]
+            ]
+          },
+          {
+            "cell": [
+              22,
+              29
+            ],
+            "category": "unknown",
+            "distance_m": 0.8910716725692918,
+            "corners_map": [
+              [
+                -2.055033627700153,
+                -1.7102705312139874
+              ],
+              [
+                -2.005033626955095,
+                -1.7102705312139874
+              ],
+              [
+                -2.005033626955095,
+                -1.6602705304689294
+              ],
+              [
+                -2.055033627700153,
+                -1.6602705304689294
+              ]
+            ]
+          }
+        ]
+      },
+      "reference_scene_full_turn": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 3.3971501744256645,
+          "side_wall": 3.023237174425665,
+          "rear_wall": 0.649324174425664,
+          "back_wall": 1.0232371744256639,
+          "low_box": 2.7903349322460524,
+          "deposited_pallet_solid_envelope": 0.14715017442566425
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    }
+  },
+  "strokes": {
+    "loaded_transport_direct_diagnostic": {
+      "start": "pickup_loaded",
+      "end": "preplacement_base",
+      "load": "loaded",
+      "kinematics": {
+        "compatible": false,
+        "invalid_segments": [
+          0
+        ],
+        "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+      },
+      "motion_approved": false,
+      "polygon_map": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.43428530037476765,
+          "occupied": 1.0702167745457596,
+          "uncertain": null,
+          "boundary": 1.278253591626254
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "circle_map": {
+        "clear": true,
+        "margin_m": 1.16,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.2269443697417108,
+          "occupied": 1.8535918492460521,
+          "uncertain": null,
+          "boundary": 2.0856114569773294
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "reference_scene": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.1,
+          "side_wall": 2.5500000000000003,
+          "rear_wall": 1.2260869999999997,
+          "back_wall": 1.5499999999999998,
+          "low_box": 0.44999999999999996
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "placement_approach": {
+      "start": "preplacement_base",
+      "end": "placement_base",
+      "load": "loaded",
+      "kinematics": {
+        "compatible": true,
+        "invalid_segments": [],
+        "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+      },
+      "motion_approved": false,
+      "polygon_map": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.43428530037476765,
+          "occupied": 1.1278913899163856,
+          "uncertain": null,
+          "boundary": 1.4746483269701405
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "circle_map": {
+        "clear": true,
+        "margin_m": 1.16,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.2269443697417108,
+          "occupied": 1.8484073000542987,
+          "uncertain": null,
+          "boundary": 2.0856114569773294
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "reference_scene": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.6500000000000004,
+          "side_wall": 3.5500000000000003,
+          "rear_wall": 1.2260869999999997,
+          "back_wall": 1.5499999999999998,
+          "low_box": 2.1224985276791126
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    "reverse_withdrawal": {
+      "start": "placement_base",
+      "end": "after_reverse_withdrawal_base",
+      "load": "unloaded",
+      "kinematics": {
+        "compatible": true,
+        "invalid_segments": [],
+        "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+      },
+      "motion_approved": false,
+      "polygon_map": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.2064715770180578,
+          "occupied": 0.727891389916386,
+          "uncertain": null,
+          "boundary": 1.0754823589025302
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "circle_map": {
+        "clear": false,
+        "margin_m": 1.03,
+        "continuous_envelope_pieces": 1,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.8910716725692918,
+          "occupied": 1.493281474619019,
+          "uncertain": null,
+          "boundary": 1.8432814798344255
+        },
+        "blocked_cells": [
+          {
+            "cell": [
+              21,
+              28
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              22,
+              29
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              24,
+              24
+            ],
+            "category": "unknown"
+          },
+          {
+            "cell": [
+              25,
+              25
+            ],
+            "category": "unknown"
+          }
+        ],
+        "outside_map": false
+      },
+      "reference_scene": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.7239129880000004,
+          "side_wall": 3.574999997,
+          "rear_wall": 0.8260869999999998,
+          "back_wall": 1.5749999749999997,
+          "low_box": 2.3008679735197757
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      },
+      "fork_tip_gap_after_withdrawal_m": 0.17391299999999993,
+      "fork_pallet_overlap_initially_expected": true,
+      "fork_pocket_3d_clearance_verified": false,
+      "turn_before_fork_clear_approved": false,
+      "current_follower_reverse_supported": false,
+      "requires_dedicated_reverse_stage": true,
+      "deposited_pallet_in_reference_scene_sweep": false
+    },
+    "loaded_transport_rotate_straight_rotate_diagnostic": {
+      "start": "pickup_loaded",
+      "end": "preplacement_base",
+      "load": "loaded",
+      "poses_map": [
+        [
+          0.8690133034395537,
+          0.042660564290624536,
+          0.06458799930507708
+        ],
+        [
+          0.8690133034395537,
+          0.042660564290624536,
+          -2.5814529807988875
+        ],
+        [
+          -0.9125861961893944,
+          -1.0746590958433417,
+          -2.5814529807988875
+        ],
+        [
+          -0.9125861961893944,
+          -1.0746590958433417,
+          0.06458799930507708
+        ]
+      ],
+      "kinematics": {
+        "compatible": true,
+        "invalid_segments": [],
+        "scope": "ideal rotate/straight or reverse geometry, not live controller validation"
+      },
+      "motion_approved": false,
+      "scope": "candidate motion geometry; production planner rejects its endpoint",
+      "polygon_map": {
+        "clear": true,
+        "margin_m": 0.1,
+        "continuous_envelope_pieces": 107,
+        "maximum_interpolation_padding_m": 0.00032803526459662305,
+        "clearance_lower_bounds_m": {
+          "unknown": 0.1740879491374799,
+          "occupied": 0.8004838853952572,
+          "uncertain": null,
+          "boundary": 1.0324302311907585
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "reference_scene": {
+        "clear": true,
+        "margin_m": 0.1,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.0207780649659088,
+          "side_wall": 2.141904422426059,
+          "rear_wall": 0.9287945412327471,
+          "back_wall": 0.8969103770984593,
+          "low_box": 0.44967196473540333
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    }
+  },
+  "four_unknown_sensitivity": {
+    "scope": "four-cell sensitivity in memory only; not a repaired or approved map",
+    "unknown_cells": [
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        21,
+        28
+      ],
+      [
+        22,
+        29
+      ]
+    ],
+    "poses_blocked": {
+      "unloaded": {
+        "preplacement_base": false,
+        "placement_base": false,
+        "after_reverse_withdrawal_base": true
+      },
+      "loaded": {
+        "preplacement_base": false,
+        "placement_base": false,
+        "after_reverse_withdrawal_base": true
+      }
+    },
+    "remaining_blocker_details": {
+      "unloaded": {
+        "preplacement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.9125861961893944,
+            -1.0746590958433417,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            14,
+            13
+          ],
+          "center_map": [
+            -0.9800336116814048,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "placement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.6132117201386864,
+            -1.0552961650382162,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            16,
+            14
+          ],
+          "center_map": [
+            -0.6800336072110564,
+            -0.9852705204106456
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "after_reverse_withdrawal_base": {
+          "blocked": true,
+          "requested_pose": [
+            -1.311752164257005,
+            -1.1004763369168422,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            12,
+            13
+          ],
+          "center_map": [
+            -1.2800336161517532,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.136066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                7,
+                7
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    23,
+                    23
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                23,
+                23
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        }
+      },
+      "loaded": {
+        "preplacement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.9125861961893944,
+            -1.0746590958433417,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            14,
+            13
+          ],
+          "center_map": [
+            -0.9800336116814048,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "placement_base": {
+          "blocked": false,
+          "requested_pose": [
+            -0.6132117201386864,
+            -1.0552961650382162,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            16,
+            14
+          ],
+          "center_map": [
+            -0.6800336072110564,
+            -0.9852705204106456
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [],
+          "source_blockers": []
+        },
+        "after_reverse_withdrawal_base": {
+          "blocked": true,
+          "requested_pose": [
+            -1.311752164257005,
+            -1.1004763369168422,
+            0.06458799930507708
+          ],
+          "planning_cell": [
+            12,
+            13
+          ],
+          "center_map": [
+            -1.2800336161517532,
+            -1.1352705226458197
+          ],
+          "effective_radius_m": 1.266066018758489,
+          "outside_map": false,
+          "blocked_pool_cells": [
+            {
+              "planning_cell": [
+                7,
+                6
+              ],
+              "distance_m": 1.1858541402337457,
+              "source_cells": [
+                {
+                  "cell": [
+                    21,
+                    18
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    22,
+                    19
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                7,
+                7
+              ],
+              "distance_m": 1.0659502961502891,
+              "source_cells": [
+                {
+                  "cell": [
+                    23,
+                    23
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            },
+            {
+              "planning_cell": [
+                5,
+                8
+              ],
+              "distance_m": 1.1858541402337457,
+              "source_cells": [
+                {
+                  "cell": [
+                    16,
+                    24
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                },
+                {
+                  "cell": [
+                    17,
+                    25
+                  ],
+                  "value": -1,
+                  "category": "unknown"
+                }
+              ],
+              "partial_edge": false
+            }
+          ],
+          "source_blockers": [
+            {
+              "cell": [
+                16,
+                24
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                17,
+                25
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                21,
+                18
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                22,
+                19
+              ],
+              "value": -1,
+              "category": "unknown"
+            },
+            {
+              "cell": [
+                23,
+                23
+              ],
+              "value": -1,
+              "category": "unknown"
+            }
+          ]
+        }
+      }
+    },
+    "source_unknown_values_preserved": true
+  },
+  "deposited_pallet": {
+    "map_pose": [
+      0.05929611745718285,
+      -1.0117997290793015,
+      0.06458799930507708
+    ],
+    "map_footprint": {
+      "clear": true,
+      "margin_m": 0.1,
+      "continuous_envelope_pieces": 1,
+      "maximum_interpolation_padding_m": 0.0,
+      "clearance_lower_bounds_m": {
+        "unknown": 1.5226809744874488,
+        "occupied": 1.4501460362187575,
+        "uncertain": null,
+        "boundary": 1.7299419248686336
+      },
+      "blocked_cells": [],
+      "outside_map": false
+    },
+    "reference_scene": {
+      "clear": true,
+      "margin_m": 0.1,
+      "clearance_lower_bounds_m": {
+        "front_wall": 2.6500000000000004,
+        "side_wall": 3.5500000000000003,
+        "rear_wall": 2.65,
+        "back_wall": 1.5499999999999998,
+        "low_box": 2.1224985276791126
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "support_surface_and_fork_pockets_3d_verified": false,
+    "placement_approved": false
+  },
+  "selected_goal": null,
+  "autonomous_motion_approved": false,
+  "blockers": [
+    "independent_world_map_pair_missing",
+    "capture_fusion_not_ready",
+    "reference_scene_and_low_obstacles_unverified",
+    "marker_capture_and_physical_docking_unverified",
+    "loaded_preplacement_blocked_by_production_planner",
+    "withdrawal_turn_intersects_unknown",
+    "current_path_follower_is_forward_only",
+    "3d_placement_and_fork_withdrawal_unverified",
+    "point_b_sensing_team_decision_pending"
+  ]
+}

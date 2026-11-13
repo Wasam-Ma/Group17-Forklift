@@ -1,0 +1,75 @@
+.............................[INFO] [1794392426.778216100] [mdp_follower]: waiting_for_path
+[INFO] [1794392426.779269051] [mdp_follower]: aligning_goal
+[INFO] [1794392426.779803636] [mdp_follower]: stopped
+[INFO] [1794392426.780119965] [mdp_follower]: docking_ready
+.[INFO] [1794392426.800065033] [mdp_follower]: waiting_for_path
+[INFO] [1794392426.801202641] [mdp_follower]: tracking
+[INFO] [1794392426.801607044] [mdp_follower]: stopped
+[INFO] [1794392426.802078121] [mdp_follower]: control_released
+[INFO] [1794392426.802661417] [mdp_follower]: waiting_for_path
+[INFO] [1794392426.803694130] [mdp_follower]: no_path
+[INFO] [1794392426.804206023] [mdp_follower]: tracking
+.[INFO] [1794392426.822045150] [mdp_follower]: waiting_for_path
+[INFO] [1794392426.823453743] [mdp_follower]: tracking
+[INFO] [1794392426.824099766] [mdp_follower]: stopped
+[INFO] [1794392426.824375158] [mdp_follower]: disabled
+.[INFO] [1794392426.837789045] [mdp_follower]: disabled
+.[INFO] [1794392426.851873651] [mdp_follower]: waiting_for_path
+[INFO] [1794392426.853385527] [mdp_follower]: aligning_goal
+[INFO] [1794392426.854672904] [mdp_follower]: tracking
+.[INFO] [1794392426.870339204] [mdp_follower]: waiting_for_path
+..................[INFO] [1794392427.455985502] [mdp_planner]: planning: map changed
+[INFO] [1794392427.509858928] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794392427.524029310] [mdp_planner]: planning: map changed
+[INFO] [1794392427.579718545] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794392427.582691440] [mdp_planner]: invalid_map: Invalid flat map dimensions
+[INFO] [1794392427.583807508] [mdp_planner]: planning: map changed
+[INFO] [1794392427.636104859] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+.[INFO] [1794392427.652950693] [mdp_planner]: planning: map changed
+[INFO] [1794392427.704825497] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794392427.705859302] [mdp_planner]: stale_map
+.[INFO] [1794392427.720414892] [mdp_planner]: planning: map changed
+[INFO] [1794392427.771510835] [mdp_planner]: Map 118x109 -> 40x37, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794392427.772637533] [mdp_planner]: planning: goal changed
+[INFO] [1794392427.911346249] [mdp_planner]: success
+..........[INFO] [1794392428.183235031] [mdp_task_bridge]: waiting_for_current_goal
+[INFO] [1794392428.183631149] [mdp_task_bridge]: waiting_for_matching_path
+[INFO] [1794392428.184060749] [mdp_task_bridge]: handoff_rejected: no current tracking event
+[INFO] [1794392428.184330401] [mdp_task_bridge]: following_current_route
+[INFO] [1794392428.184664142] [mdp_task_bridge]: navigation_done: follower released
+[INFO] [1794392428.184934225] [mdp_task_bridge]: inactive: DOCK
+.[INFO] [1794392428.197083704] [mdp_task_bridge]: waiting_for_current_goal
+[INFO] [1794392428.197473860] [mdp_task_bridge]: waiting_for_matching_path
+[INFO] [1794392428.197768529] [mdp_task_bridge]: following_current_route
+[INFO] [1794392428.198110375] [mdp_task_bridge]: waiting_for_matching_path
+.[INFO] [1794392428.215502224] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.215890026] [mdp_follower]: stopped
+[INFO] [1794392428.216476828] [mdp_follower]: control_released
+[INFO] [1794392428.217226704] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.232039361] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.233106037] [mdp_follower]: stopped
+[INFO] [1794392428.233476346] [mdp_follower]: control_released
+[INFO] [1794392428.234036700] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.252287487] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.252929102] [mdp_follower]: stopped
+[INFO] [1794392428.253333405] [mdp_follower]: control_released
+[INFO] [1794392428.253789634] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.269483932] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.270364832] [mdp_follower]: stopped
+[INFO] [1794392428.270885391] [mdp_follower]: control_released
+[INFO] [1794392428.271652479] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.286136886] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.286563971] [mdp_follower]: stopped
+[INFO] [1794392428.286941254] [mdp_follower]: control_released
+[INFO] [1794392428.287334536] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.302319793] [mdp_follower]: waiting_for_path
+[INFO] [1794392428.303208928] [mdp_follower]: stopped
+[INFO] [1794392428.303569530] [mdp_follower]: task_aborted
+[INFO] [1794392428.304362776] [mdp_follower]: waiting_for_path
+.[INFO] [1794392428.318528218] [mdp_vision_guard]: fresh_marker_transform
+[INFO] [1794392428.318940917] [mdp_vision_guard]: visibility_timeout
+[INFO] [1794392428.319216089] [mdp_vision_guard]: marker_not_visible
+.[INFO] [1794392428.332713768] [mdp_vision_guard]: missing_marker_tf
+[INFO] [1794392428.333337770] [mdp_vision_guard]: stale_marker_tf
+....
+78 passed in 4.36s

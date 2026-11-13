@@ -1,0 +1,27 @@
+[INFO] [1794508729.092760738] [mdp_follower]: waiting_for_path
+[INFO] [1794508729.144896047] [mdp_follower]: no_path
+[INFO] [1794508729.562297379] [mdp_planner]: waiting_for_map
+[INFO] [1794508729.610930971] [mdp_planner]: planning: map changed
+[INFO] [1794508729.630969455] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794508730.061471052] [mdp_planner]: waiting_for_goal
+[INFO] [1794508730.110188444] [mdp_planner]: planning: goal changed
+[INFO] [1794508730.800605762] [mdp_planner]: success
+[INFO] [1794508730.845504869] [mdp_follower]: tracking
+[INFO] [1794508748.245774561] [mdp_follower]: aligning_goal
+[INFO] [1794508751.194965169] [mdp_follower]: stopped
+[INFO] [1794508751.195398724] [mdp_follower]: docking_ready
+[INFO] [1794508751.197367142] [mdp_planner]: planning: map changed
+[INFO] [1794508751.206242650] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.136m
+[INFO] [1794508751.208413248] [mdp_planner]: planning: goal changed
+[INFO] [1794508751.749413767] [mdp_planner]: success
+[INFO] [1794508753.562179621] [mdp_planner]: planning: off path
+[INFO] [1794508753.738338189] [mdp_planner]: success
+PASS route: test map-frame goal (3.125, -0.375, pi/2); position/yaw within tolerance
+PASS automatic handoff: final zero, docking_ready, zero further follower publications
+PASS docking stub: new map/goal and follower shutdown do not reclaim control
+[INFO] [1794508754.707325582] [mdp_follower]: waiting_for_path
+[INFO] [1794508754.744750986] [mdp_follower]: no_path
+[INFO] [1794508755.095286515] [mdp_follower]: tracking
+[INFO] [1794508755.096633667] [mdp_follower]: stopped
+[INFO] [1794508755.096924383] [mdp_follower]: control_released
+PASS SetBool service: explicit reacquire, then release while moving; no further publications

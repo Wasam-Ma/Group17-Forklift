@@ -1,0 +1,34 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    publish_tf: false
+
+    map_frame: map
+    # A private integration origin for relative docking; never used as SLAM TF.
+    odom_frame: docking_odom
+    base_link_frame: base_footprint
+    world_frame: docking_odom
+
+    odom0: /localisation/odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+
+    imu0: /localisation/imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_differential: false
+    imu0_relative: false
+
+    use_control: false
+    print_diagnostics: true
+
