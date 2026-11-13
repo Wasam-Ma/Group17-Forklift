@@ -1,0 +1,1136 @@
+{
+  "scope": "conditional offline goal provider; not sensor, localization or motion acceptance",
+  "source_grid_sha256": "3c832528b77f772f0d79d6fe02ef01c0338e38b0e20af1f2afa11ac04eebcdd8",
+  "world_map_alignment_verified": false,
+  "source_map_unchanged": true,
+  "configuration": {
+    "observation_range": 3.0,
+    "field_of_view": 3.141592653589793,
+    "extra_clearance": 0.05,
+    "minimum_travel": 0.3,
+    "minimum_gain_area": 0.01,
+    "focused_minimum_gain_cells": 1,
+    "exclusion_radius": 0.5,
+    "max_cells": 2500,
+    "visibility_candidates": 64,
+    "route_candidates": 4,
+    "map_wait_seconds": 20.0,
+    "execution_timeout": 120.0,
+    "max_failed_steps": 3
+  },
+  "B_focus_bounds_map": [
+    -2.105033628445211,
+    -2.010270535684336,
+    -1.8550336247199208,
+    -1.6602705304689294
+  ],
+  "B_unknown_cells": [
+    {
+      "cell": [
+        24,
+        24
+      ],
+      "value": -1
+    },
+    {
+      "cell": [
+        25,
+        25
+      ],
+      "value": -1
+    },
+    {
+      "cell": [
+        21,
+        28
+      ],
+      "value": -1
+    },
+    {
+      "cell": [
+        22,
+        29
+      ],
+      "value": -1
+    },
+    {
+      "cell": [
+        23,
+        23
+      ],
+      "value": -1
+    }
+  ],
+  "sensor_range_FOV_and_origin_calibrated": false,
+  "autonomous_motion_approved": false,
+  "results": [
+    {
+      "focus": "all_frontiers",
+      "profile": "unloaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.7109874220000165,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          0.21996640619998864,
+          0.9647295086466188,
+          1.0040671092713902
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.08003359827035972,
+            0.0647294952355737
+          ],
+          [
+            -0.08003359827035972,
+            0.21472949747074788
+          ],
+          [
+            -0.08003359827035972,
+            0.36472949970592206
+          ],
+          [
+            -0.08003359827035972,
+            0.5147295019410962
+          ],
+          [
+            -0.08003359827035972,
+            0.6647295041762704
+          ],
+          [
+            0.06996640396481446,
+            0.8147295064114446
+          ],
+          [
+            0.21996640619998864,
+            0.9647295086466188
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            103,
+            99
+          ],
+          [
+            107,
+            105
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            115,
+            108
+          ],
+          [
+            31,
+            113
+          ],
+          [
+            20,
+            114
+          ],
+          [
+            88,
+            115
+          ],
+          [
+            29,
+            116
+          ],
+          [
+            107,
+            117
+          ],
+          [
+            112,
+            117
+          ],
+          [
+            115,
+            117
+          ],
+          [
+            27,
+            119
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            110,
+            121
+          ],
+          [
+            105,
+            124
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 192,
+        "focus_bounds_map": null,
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 374,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 15,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 4,
+        "predicted_boundary_area_m2": 0.0375000011175871,
+        "path_length_m": 1.2293534448615364,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.08,
+          "continuous_envelope_pieces": 8,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 1.9212626343131287,
+            "occupied": 1.9750000294297934,
+            "uncertain": null,
+            "boundary": 2.1750000324100256
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 0
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.8405291597087916,
+          "side_wall": 1.1313690454226344,
+          "rear_wall": 2.061540940956885,
+          "back_wall": 1.957020666236507,
+          "low_box": 0.778670816349317,
+          "pickup_pallet": 0.40256184212686336
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "all_frontiers",
+      "profile": "unloaded",
+      "algorithm": "mdp",
+      "solve_seconds": 0.6666843799998787,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          0.21996640619998864,
+          0.9647295086466188,
+          1.0040671092713902
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.08003359827035972,
+            0.0647294952355737
+          ],
+          [
+            -0.08003359827035972,
+            0.21472949747074788
+          ],
+          [
+            -0.08003359827035972,
+            0.36472949970592206
+          ],
+          [
+            0.06996640396481446,
+            0.5147295019410962
+          ],
+          [
+            0.06996640396481446,
+            0.6647295041762704
+          ],
+          [
+            0.21996640619998864,
+            0.8147295064114446
+          ],
+          [
+            0.21996640619998864,
+            0.9647295086466188
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            103,
+            99
+          ],
+          [
+            107,
+            105
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            115,
+            108
+          ],
+          [
+            31,
+            113
+          ],
+          [
+            20,
+            114
+          ],
+          [
+            88,
+            115
+          ],
+          [
+            29,
+            116
+          ],
+          [
+            107,
+            117
+          ],
+          [
+            112,
+            117
+          ],
+          [
+            115,
+            117
+          ],
+          [
+            27,
+            119
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            110,
+            121
+          ],
+          [
+            105,
+            124
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 192,
+        "focus_bounds_map": null,
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 374,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 15,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 4,
+        "predicted_boundary_area_m2": 0.0375000011175871,
+        "path_length_m": 1.2293534448615364,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.08,
+          "continuous_envelope_pieces": 8,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 1.9212626343131287,
+            "occupied": 1.9750000294297934,
+            "uncertain": null,
+            "boundary": 2.1750000324100256
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 26
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.850153074964587,
+          "side_wall": 1.0612926860052876,
+          "rear_wall": 2.061540940956885,
+          "back_wall": 1.957020666236507,
+          "low_box": 0.7556582695023533,
+          "pickup_pallet": 0.40256184212686336
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "all_frontiers",
+      "profile": "loaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.5674786750000749,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          0.21996640619998864,
+          0.9647295086466188,
+          1.0040671092713902
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.08003359827035972,
+            0.0647294952355737
+          ],
+          [
+            -0.08003359827035972,
+            0.21472949747074788
+          ],
+          [
+            -0.08003359827035972,
+            0.36472949970592206
+          ],
+          [
+            -0.08003359827035972,
+            0.5147295019410962
+          ],
+          [
+            -0.08003359827035972,
+            0.6647295041762704
+          ],
+          [
+            0.06996640396481446,
+            0.8147295064114446
+          ],
+          [
+            0.21996640619998864,
+            0.9647295086466188
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            103,
+            99
+          ],
+          [
+            107,
+            105
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            115,
+            108
+          ],
+          [
+            31,
+            113
+          ],
+          [
+            20,
+            114
+          ],
+          [
+            88,
+            115
+          ],
+          [
+            29,
+            116
+          ],
+          [
+            107,
+            117
+          ],
+          [
+            112,
+            117
+          ],
+          [
+            115,
+            117
+          ],
+          [
+            27,
+            119
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            110,
+            121
+          ],
+          [
+            105,
+            124
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 192,
+        "focus_bounds_map": null,
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 314,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 15,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 4,
+        "predicted_boundary_area_m2": 0.0375000011175871,
+        "path_length_m": 1.2293534448615364,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.21,
+          "continuous_envelope_pieces": 8,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 1.9212626343131287,
+            "occupied": 1.9750000294297934,
+            "uncertain": null,
+            "boundary": 2.1750000324100256
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 0
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.666171399019682,
+          "side_wall": 0.9654349622516664,
+          "rear_wall": 2.06150335327237,
+          "back_wall": 1.830703101650068,
+          "low_box": 0.586813335954568,
+          "pickup_pallet": 0.27621560641881654
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "all_frontiers",
+      "profile": "loaded",
+      "algorithm": "mdp",
+      "solve_seconds": 0.6447092700000212,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          0.21996640619998864,
+          0.9647295086466188,
+          1.0040671092713902
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.08003359827035972,
+            0.0647294952355737
+          ],
+          [
+            -0.08003359827035972,
+            0.21472949747074788
+          ],
+          [
+            -0.08003359827035972,
+            0.36472949970592206
+          ],
+          [
+            0.06996640396481446,
+            0.5147295019410962
+          ],
+          [
+            0.06996640396481446,
+            0.6647295041762704
+          ],
+          [
+            0.21996640619998864,
+            0.8147295064114446
+          ],
+          [
+            0.21996640619998864,
+            0.9647295086466188
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            103,
+            99
+          ],
+          [
+            107,
+            105
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            115,
+            108
+          ],
+          [
+            31,
+            113
+          ],
+          [
+            20,
+            114
+          ],
+          [
+            88,
+            115
+          ],
+          [
+            29,
+            116
+          ],
+          [
+            107,
+            117
+          ],
+          [
+            112,
+            117
+          ],
+          [
+            115,
+            117
+          ],
+          [
+            27,
+            119
+          ],
+          [
+            90,
+            120
+          ],
+          [
+            110,
+            121
+          ],
+          [
+            105,
+            124
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 192,
+        "focus_bounds_map": null,
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 314,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 15,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 4,
+        "predicted_boundary_area_m2": 0.0375000011175871,
+        "path_length_m": 1.2293534448615364,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.21,
+          "continuous_envelope_pieces": 8,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 1.9212626343131287,
+            "occupied": 1.9750000294297934,
+            "uncertain": null,
+            "boundary": 2.1750000324100256
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 25
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.6757874654625675,
+          "side_wall": 0.9348279936693397,
+          "rear_wall": 2.06150335327237,
+          "back_wall": 1.830703101650068,
+          "low_box": 0.5758059770834552,
+          "pickup_pallet": 0.27621560641881654
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "B_exit_unknowns",
+      "profile": "unloaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.3533849340001325,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.3800336027407081,
+          -0.08527050699960048,
+          -2.37157789197294
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.2300336005055339,
+            -0.08527050699960048
+          ],
+          [
+            -0.3800336027407081,
+            -0.08527050699960048
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            25,
+            25
+          ],
+          [
+            22,
+            29
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 5,
+        "focus_bounds_map": [
+          -2.105033628445211,
+          -2.010270535684336,
+          -1.8550336247199208,
+          -1.6602705304689294
+        ],
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 374,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 2,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 1,
+        "predicted_boundary_area_m2": 0.005000000149011613,
+        "path_length_m": 0.3550893631220581,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.08,
+          "continuous_envelope_pieces": 3,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 2.2630179302482656,
+            "occupied": 2.4811791921323514,
+            "uncertain": null,
+            "boundary": 2.7750000413507223
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 0
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.103660683796794,
+          "side_wall": 2.153409958002505,
+          "rear_wall": 1.644732750134387,
+          "back_wall": 1.9569564647773543,
+          "low_box": 1.1874806189927631,
+          "pickup_pallet": 0.4036606837967939
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "B_exit_unknowns",
+      "profile": "unloaded",
+      "algorithm": "mdp",
+      "solve_seconds": 0.4579895619999661,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.3800336027407081,
+          -0.08527050699960048,
+          -2.37157789197294
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.2300336005055339,
+            -0.08527050699960048
+          ],
+          [
+            -0.3800336027407081,
+            -0.08527050699960048
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            25,
+            25
+          ],
+          [
+            22,
+            29
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 5,
+        "focus_bounds_map": [
+          -2.105033628445211,
+          -2.010270535684336,
+          -1.8550336247199208,
+          -1.6602705304689294
+        ],
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 374,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 2,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 1,
+        "predicted_boundary_area_m2": 0.005000000149011613,
+        "path_length_m": 0.3550893631220581,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.08,
+          "continuous_envelope_pieces": 3,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 2.2630179302482656,
+            "occupied": 2.4811791921323514,
+            "uncertain": null,
+            "boundary": 2.7750000413507223
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 22
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 2.103660683796794,
+          "side_wall": 2.153409958002505,
+          "rear_wall": 1.644732750134387,
+          "back_wall": 1.9569564647773543,
+          "low_box": 1.1874806189927631,
+          "pickup_pallet": 0.4036606837967939
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "B_exit_unknowns",
+      "profile": "loaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.3579362939999555,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.3800336027407081,
+          -0.08527050699960048,
+          -2.37157789197294
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.2300336005055339,
+            -0.08527050699960048
+          ],
+          [
+            -0.3800336027407081,
+            -0.08527050699960048
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            25,
+            25
+          ],
+          [
+            22,
+            29
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 5,
+        "focus_bounds_map": [
+          -2.105033628445211,
+          -2.010270535684336,
+          -1.8550336247199208,
+          -1.6602705304689294
+        ],
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 314,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 2,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 1,
+        "predicted_boundary_area_m2": 0.005000000149011613,
+        "path_length_m": 0.3550893631220581,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.21,
+          "continuous_envelope_pieces": 3,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 2.2630179302482656,
+            "occupied": 2.4811791921323514,
+            "uncertain": null,
+            "boundary": 2.7750000413507223
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 0
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.9773038378239167,
+          "side_wall": 2.15337237031799,
+          "rear_wall": 1.5184619746793706,
+          "back_wall": 1.8306574366721462,
+          "low_box": 1.0609599111085994,
+          "pickup_pallet": 0.27730383782391665
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    },
+    {
+      "focus": "B_exit_unknowns",
+      "profile": "loaded",
+      "algorithm": "mdp",
+      "solve_seconds": 0.4528531219998513,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.3800336027407081,
+          -0.08527050699960048,
+          -2.37157789197294
+        ],
+        "path_map": [
+          [
+            -0.08475785697464475,
+            -0.03038408958735095
+          ],
+          [
+            -0.08003359827035972,
+            -0.08527050699960048
+          ],
+          [
+            -0.2300336005055339,
+            -0.08527050699960048
+          ],
+          [
+            -0.3800336027407081,
+            -0.08527050699960048
+          ]
+        ],
+        "visible_unknown_cells": [
+          [
+            25,
+            25
+          ],
+          [
+            22,
+            29
+          ]
+        ],
+        "source_map_modified": false,
+        "unknown_traversal": false,
+        "map_key": "54f2a8a45ce6dc48f12b488e70e426721484da21b31bf4c8a94949da85e959b0",
+        "frontier_cells": 5,
+        "focus_bounds_map": [
+          -2.105033628445211,
+          -2.010270535684336,
+          -1.8550336247199208,
+          -1.6602705304689294
+        ],
+        "unknown_cells": 1864,
+        "source_cells": 15876,
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "pooling_factor": 3,
+        "reachable_cells": 314,
+        "visibility_candidates_evaluated": 64,
+        "route_candidates_evaluated": 1,
+        "search_limited": true,
+        "best_visible_boundary_cells": 2,
+        "route_rejections": {},
+        "sensing_assumption": "base-centered planar range/FOV; predicted first-boundary area only",
+        "provider_controls_motion": false,
+        "minimum_gain_cells_required": 1,
+        "predicted_boundary_area_m2": 0.005000000149011613,
+        "path_length_m": 0.3550893631220581,
+        "map_sweep": {
+          "clear": true,
+          "margin_m": 1.21,
+          "continuous_envelope_pieces": 3,
+          "maximum_interpolation_padding_m": 0.0,
+          "clearance_lower_bounds_m": {
+            "unknown": 2.2630179302482656,
+            "occupied": 2.4811791921323514,
+            "uncertain": null,
+            "boundary": 2.7750000413507223
+          },
+          "blocked_cells": [],
+          "outside_map": false
+        },
+        "planner_status": "success",
+        "planner_iterations": 21
+      },
+      "approved_for_motion": false,
+      "conditional_reference_scene": {
+        "clear": true,
+        "margin_m": 0.15000000000000002,
+        "clearance_lower_bounds_m": {
+          "front_wall": 1.9773038378239167,
+          "side_wall": 2.15337237031799,
+          "rear_wall": 1.5184619746793706,
+          "back_wall": 1.8306574366721462,
+          "low_box": 1.0609599111085994,
+          "pickup_pallet": 0.27730383782391665
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      }
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-> Publication note: see [GITHUB_MDP_UPDATE_20261113.md](GITHUB_MDP_UPDATE_20261113.md) for the subsequent authorized mdp upload. Offline evidence below retains its original scope.
+> Latest local update, 2026-11-14: [EXPLORATION_POLICY_20261114.md](EXPLORATION_POLICY_20261114.md) adds safe observation-goal proposals and a bounded map-coverage lifecycle. [NAVIGATION_CONTRACT_20261114.md](NAVIGATION_CONTRACT_20261114.md) defines checked approach selection and observed-stop release. Published baseline is mdp commit b437fbd; these later local updates are not uploaded. Vehicle execution remains unapproved. The Nov 13 notes below record the earlier pre-upload state.
+
+Latest verification: 178 source regressions / 42 installed exploration checks passed; 29 installed files match current source. Eight frozen-map exploration checks passed conditionally, including a B-focused goal that predicts visibility of two unknown cells; no real map coverage has been claimed.
 
 # Current local handoff — 2026-11-13
 

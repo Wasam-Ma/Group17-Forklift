@@ -1,0 +1,25 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'use_sim_time':
+        no description given
+        (default: 'true')
+
+    'algorithm':
+        One of: ['astar', 'mdp']
+        (default: 'astar')
+
+    'footprint_profile':
+        One of: ['unloaded', 'loaded']
+        (default: 'unloaded')
+
+    'robot_radius':
+        Optional larger radius; profile floor enforced
+        (default: '')
+
+    'focus_bounds_json':
+        Optional current-map [xmin,ymin,xmax,ymax]
+        (default: '[]')
+
+    'focus_frame':
+        no description given
+        (default: 'map')

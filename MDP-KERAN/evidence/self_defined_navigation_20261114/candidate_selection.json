@@ -1,0 +1,1199 @@
+{
+  "scope": "conditional frozen-map selection only; no motion",
+  "source_grid_sha256": "3c832528b77f772f0d79d6fe02ef01c0338e38b0e20af1f2afa11ac04eebcdd8",
+  "world_map_alignment_verified": false,
+  "target_pose_map_conditional": [
+    1.541521141035423,
+    0.0861570002495393,
+    0.06458799930507708
+  ],
+  "source_grid_unchanged": true,
+  "autonomous_motion_approved": false,
+  "configuration": {
+    "pallet_length": 0.6,
+    "pallet_width": 0.8,
+    "fork_tip_forward": 0.9,
+    "minimum_tip_gap": 0.2,
+    "preferred_tip_gap": 0.3,
+    "candidate_tip_gaps": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ],
+    "extra_clearance": 0.05
+  },
+  "pooling_factor": 3,
+  "results": [
+    {
+      "profile": "unloaded",
+      "algorithm": "mdp",
+      "solve_seconds": 1.7050825819999886,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.005246985226567968,
+          -0.013884808910274937,
+          0.06458799930507708
+        ],
+        "selected_tip_gap_m": 0.35,
+        "candidates": [
+          {
+            "tip_gap_m": 0.2,
+            "pose": [
+              0.1444402527987858,
+              -0.004203343507712273,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.08606601875848918
+          },
+          {
+            "tip_gap_m": 0.25,
+            "pose": [
+              0.09454450679033455,
+              -0.0074304986418998326,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.03606601875848914
+          },
+          {
+            "tip_gap_m": 0.3,
+            "pose": [
+              0.04464876078188307,
+              -0.010657653776087392,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_goal"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.013933981241510907,
+            "planner_status": "invalid_goal"
+          },
+          {
+            "tip_gap_m": 0.35,
+            "pose": [
+              -0.005246985226567968,
+              -0.013884808910274937,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": true,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.06393398124151073,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.005246985226567968,
+                -0.013884808910274937
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.487217357684008,
+                "occupied": 2.779797776462691,
+                "uncertain": null,
+                "boundary": 3.0702757871167856
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.1584767630212081,
+            "path_pallet_clearance_m": 0.1699999999999997,
+            "minimum_reserved_clearance_m": 0.1699999999999997
+          },
+          {
+            "tip_gap_m": 0.4,
+            "pose": [
+              -0.05514273123501967,
+              -0.01711196404446251,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.113933981241511,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.05514273123501967,
+                -0.01711196404446251
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.487217357684008,
+                "occupied": 2.779797776462691,
+                "uncertain": null,
+                "boundary": 3.0702757871167856
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.12765065852663177,
+            "path_pallet_clearance_m": 0.21999999999999997,
+            "minimum_reserved_clearance_m": 0.21999999999999997
+          },
+          {
+            "tip_gap_m": 0.5,
+            "pose": [
+              -0.1549342232519222,
+              -0.023566274312837615,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.21393398124151086,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.1549342232519222,
+                -0.023566274312837615
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.4701555873471417,
+                "occupied": 2.7104548978508047,
+                "uncertain": null,
+                "boundary": 3.000099420839508
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.15213324539420797,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.6,
+            "pose": [
+              -0.2547257152688247,
+              -0.03002058458121272,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.31393398124151073,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.2547257152688247,
+                -0.03002058458121272
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 3,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.3730255303776926,
+                "occupied": 2.6104820109366136,
+                "uncertain": null,
+                "boundary": 2.9003079288226057
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.26560592439408737,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.7,
+            "pose": [
+              -0.35451720728572744,
+              -0.03647489484958784,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.4139339812415108,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.35451720728572744,
+                -0.03647489484958784
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 4,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.2630179302482656,
+                "occupied": 2.4811791921323514,
+                "uncertain": null,
+                "boundary": 2.7750000413507223
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.41015385442189134,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.8,
+            "pose": [
+              -0.4543086993026302,
+              -0.04292920511796296,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.5139339812415109,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.4543086993026302,
+                -0.04292920511796296
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 4,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.2406563243680995,
+                "occupied": 2.4105429848281408,
+                "uncertain": null,
+                "boundary": 2.7007249447888
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.4405854204248063,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 1.0,
+            "pose": [
+              -0.6538916833364359,
+              -0.055837825654713194,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.7139339812415113,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.5300336049758823,
+                -0.08527050699960048
+              ],
+              [
+                -0.6800336072110564,
+                -0.08527050699960048
+              ],
+              [
+                -0.6538916833364359,
+                -0.055837825654713194
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 6,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.0582152769450746,
+                "occupied": 2.1820289049176935,
+                "uncertain": null,
+                "boundary": 2.475000036880374
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.6944553797731713,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          }
+        ],
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "local_target_overlay": {
+          "cells_added": 33,
+          "source_map_modified": false
+        },
+        "ranking": "preferred_tip_gap, path_length, descending_clearance, stable_index",
+        "all_candidates_evaluated": true,
+        "contract": "navigation arrival only; no docking or motion enable"
+      },
+      "iterations": 26
+    },
+    {
+      "profile": "unloaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.9128679840000018,
+      "report": {
+        "status": "success",
+        "selected_pose": [
+          -0.005246985226567968,
+          -0.013884808910274937,
+          0.06458799930507708
+        ],
+        "selected_tip_gap_m": 0.35,
+        "candidates": [
+          {
+            "tip_gap_m": 0.2,
+            "pose": [
+              0.1444402527987858,
+              -0.004203343507712273,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.08606601875848918
+          },
+          {
+            "tip_gap_m": 0.25,
+            "pose": [
+              0.09454450679033455,
+              -0.0074304986418998326,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.03606601875848914
+          },
+          {
+            "tip_gap_m": 0.3,
+            "pose": [
+              0.04464876078188307,
+              -0.010657653776087392,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_goal"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.013933981241510907,
+            "planner_status": "invalid_goal"
+          },
+          {
+            "tip_gap_m": 0.35,
+            "pose": [
+              -0.005246985226567968,
+              -0.013884808910274937,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": true,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.06393398124151073,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.005246985226567968,
+                -0.013884808910274937
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.487217357684008,
+                "occupied": 2.779797776462691,
+                "uncertain": null,
+                "boundary": 3.0702757871167856
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.1584767630212081,
+            "path_pallet_clearance_m": 0.1699999999999997,
+            "minimum_reserved_clearance_m": 0.1699999999999997
+          },
+          {
+            "tip_gap_m": 0.4,
+            "pose": [
+              -0.05514273123501967,
+              -0.01711196404446251,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.113933981241511,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.05514273123501967,
+                -0.01711196404446251
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.487217357684008,
+                "occupied": 2.779797776462691,
+                "uncertain": null,
+                "boundary": 3.0702757871167856
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.12765065852663177,
+            "path_pallet_clearance_m": 0.21999999999999997,
+            "minimum_reserved_clearance_m": 0.21999999999999997
+          },
+          {
+            "tip_gap_m": 0.5,
+            "pose": [
+              -0.1549342232519222,
+              -0.023566274312837615,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.21393398124151086,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.1549342232519222,
+                -0.023566274312837615
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 2,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.4701555873471417,
+                "occupied": 2.7104548978508047,
+                "uncertain": null,
+                "boundary": 3.000099420839508
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.15213324539420797,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.6,
+            "pose": [
+              -0.2547257152688247,
+              -0.03002058458121272,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.31393398124151073,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.2547257152688247,
+                -0.03002058458121272
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 3,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.3730255303776926,
+                "occupied": 2.6104820109366136,
+                "uncertain": null,
+                "boundary": 2.9003079288226057
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.26560592439408737,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.7,
+            "pose": [
+              -0.35451720728572744,
+              -0.03647489484958784,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.4139339812415108,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.35451720728572744,
+                -0.03647489484958784
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 4,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.2630179302482656,
+                "occupied": 2.4811791921323514,
+                "uncertain": null,
+                "boundary": 2.7750000413507223
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.41015385442189134,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 0.8,
+            "pose": [
+              -0.4543086993026302,
+              -0.04292920511796296,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.5139339812415109,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.4543086993026302,
+                -0.04292920511796296
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 4,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.2406563243680995,
+                "occupied": 2.4105429848281408,
+                "uncertain": null,
+                "boundary": 2.7007249447888
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.4405854204248063,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          },
+          {
+            "tip_gap_m": 1.0,
+            "pose": [
+              -0.6538916833364359,
+              -0.055837825654713194,
+              0.06458799930507708
+            ],
+            "blockers": [],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.7139339812415113,
+            "planner_status": "success",
+            "path_map": [
+              [
+                -0.08475785697464475,
+                -0.03038408958735095
+              ],
+              [
+                -0.08003359827035972,
+                -0.08527050699960048
+              ],
+              [
+                -0.2300336005055339,
+                -0.08527050699960048
+              ],
+              [
+                -0.3800336027407081,
+                -0.08527050699960048
+              ],
+              [
+                -0.5300336049758823,
+                -0.08527050699960048
+              ],
+              [
+                -0.6800336072110564,
+                -0.08527050699960048
+              ],
+              [
+                -0.6538916833364359,
+                -0.055837825654713194
+              ]
+            ],
+            "map_sweep": {
+              "clear": true,
+              "margin_m": 1.08,
+              "continuous_envelope_pieces": 6,
+              "maximum_interpolation_padding_m": 0.0,
+              "clearance_lower_bounds_m": {
+                "unknown": 2.0582152769450746,
+                "occupied": 2.1820289049176935,
+                "uncertain": null,
+                "boundary": 2.475000036880374
+              },
+              "blocked_cells": [],
+              "outside_map": false
+            },
+            "path_length_m": 0.6944553797731713,
+            "path_pallet_clearance_m": 0.2492381314272376,
+            "minimum_reserved_clearance_m": 0.2492381314272376
+          }
+        ],
+        "base_radius_m": 1.03,
+        "reserved_radius_m": 1.08,
+        "planning_radius_m": 1.186066018758489,
+        "local_target_overlay": {
+          "cells_added": 33,
+          "source_map_modified": false
+        },
+        "ranking": "preferred_tip_gap, path_length, descending_clearance, stable_index",
+        "all_candidates_evaluated": true,
+        "contract": "navigation arrival only; no docking or motion enable"
+      },
+      "iterations": 0
+    },
+    {
+      "profile": "loaded",
+      "algorithm": "mdp",
+      "solve_seconds": 0.7937134690000107,
+      "report": {
+        "status": "no_safe_candidate",
+        "selected_pose": null,
+        "selected_tip_gap_m": null,
+        "candidates": [
+          {
+            "tip_gap_m": 0.2,
+            "pose": [
+              0.1444402527987858,
+              -0.004203343507712273,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.21606601875848908
+          },
+          {
+            "tip_gap_m": 0.25,
+            "pose": [
+              0.09454450679033455,
+              -0.0074304986418998326,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.16606601875848903
+          },
+          {
+            "tip_gap_m": 0.3,
+            "pose": [
+              0.04464876078188307,
+              -0.010657653776087392,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.11606601875848899
+          },
+          {
+            "tip_gap_m": 0.35,
+            "pose": [
+              -0.005246985226567968,
+              -0.013884808910274937,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.06606601875848916
+          },
+          {
+            "tip_gap_m": 0.4,
+            "pose": [
+              -0.05514273123501967,
+              -0.01711196404446251,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.016066018758488898
+          },
+          {
+            "tip_gap_m": 0.5,
+            "pose": [
+              -0.1549342232519222,
+              -0.023566274312837615,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.08393398124151097,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.6,
+            "pose": [
+              -0.2547257152688247,
+              -0.03002058458121272,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.18393398124151084,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.7,
+            "pose": [
+              -0.35451720728572744,
+              -0.03647489484958784,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.2839339812415109,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.8,
+            "pose": [
+              -0.4543086993026302,
+              -0.04292920511796296,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.383933981241511,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 1.0,
+            "pose": [
+              -0.6538916833364359,
+              -0.055837825654713194,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.5839339812415114,
+            "planner_status": "invalid_start"
+          }
+        ],
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "local_target_overlay": {
+          "cells_added": 33,
+          "source_map_modified": false
+        },
+        "ranking": "preferred_tip_gap, path_length, descending_clearance, stable_index",
+        "all_candidates_evaluated": true,
+        "contract": "navigation arrival only; no docking or motion enable"
+      },
+      "iterations": null
+    },
+    {
+      "profile": "loaded",
+      "algorithm": "astar",
+      "solve_seconds": 0.8264372790000039,
+      "report": {
+        "status": "no_safe_candidate",
+        "selected_pose": null,
+        "selected_tip_gap_m": null,
+        "candidates": [
+          {
+            "tip_gap_m": 0.2,
+            "pose": [
+              0.1444402527987858,
+              -0.004203343507712273,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.21606601875848908
+          },
+          {
+            "tip_gap_m": 0.25,
+            "pose": [
+              0.09454450679033455,
+              -0.0074304986418998326,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.16606601875848903
+          },
+          {
+            "tip_gap_m": 0.3,
+            "pose": [
+              0.04464876078188307,
+              -0.010657653776087392,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.11606601875848899
+          },
+          {
+            "tip_gap_m": 0.35,
+            "pose": [
+              -0.005246985226567968,
+              -0.013884808910274937,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.06606601875848916
+          },
+          {
+            "tip_gap_m": 0.4,
+            "pose": [
+              -0.05514273123501967,
+              -0.01711196404446251,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "pallet_goal_clearance"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": -0.016066018758488898
+          },
+          {
+            "tip_gap_m": 0.5,
+            "pose": [
+              -0.1549342232519222,
+              -0.023566274312837615,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.08393398124151097,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.6,
+            "pose": [
+              -0.2547257152688247,
+              -0.03002058458121272,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.18393398124151084,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.7,
+            "pose": [
+              -0.35451720728572744,
+              -0.03647489484958784,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.2839339812415109,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 0.8,
+            "pose": [
+              -0.4543086993026302,
+              -0.04292920511796296,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.383933981241511,
+            "planner_status": "invalid_start"
+          },
+          {
+            "tip_gap_m": 1.0,
+            "pose": [
+              -0.6538916833364359,
+              -0.055837825654713194,
+              0.06458799930507708
+            ],
+            "blockers": [
+              "route_invalid_start"
+            ],
+            "selected": false,
+            "final_yaw_rad": 0.06458799930507708,
+            "goal_pallet_planning_gap_m": 0.5839339812415114,
+            "planner_status": "invalid_start"
+          }
+        ],
+        "base_radius_m": 1.16,
+        "reserved_radius_m": 1.21,
+        "planning_radius_m": 1.316066018758489,
+        "local_target_overlay": {
+          "cells_added": 33,
+          "source_map_modified": false
+        },
+        "ranking": "preferred_tip_gap, path_length, descending_clearance, stable_index",
+        "all_candidates_evaluated": true,
+        "contract": "navigation arrival only; no docking or motion enable"
+      },
+      "iterations": null
+    }
+  ]
+}

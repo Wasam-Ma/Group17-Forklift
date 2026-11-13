@@ -1,0 +1,38 @@
+[
+  {
+    "profile": "unloaded",
+    "algorithm": "mdp",
+    "status": "success",
+    "selected_pose": [
+      -0.005246985226567968,
+      -0.013884808910274937,
+      0.06458799930507708
+    ],
+    "selected_tip_gap_m": 0.35
+  },
+  {
+    "profile": "unloaded",
+    "algorithm": "astar",
+    "status": "success",
+    "selected_pose": [
+      -0.005246985226567968,
+      -0.013884808910274937,
+      0.06458799930507708
+    ],
+    "selected_tip_gap_m": 0.35
+  },
+  {
+    "profile": "loaded",
+    "algorithm": "mdp",
+    "status": "no_safe_candidate",
+    "selected_pose": null,
+    "selected_tip_gap_m": null
+  },
+  {
+    "profile": "loaded",
+    "algorithm": "astar",
+    "status": "no_safe_candidate",
+    "selected_pose": null,
+    "selected_tip_gap_m": null
+  }
+]

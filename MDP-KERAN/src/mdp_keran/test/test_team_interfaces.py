@@ -88,6 +88,19 @@ def test_cleared_path_requires_new_tracking_before_completion(context):
     finally:node.destroy_node()
 
 
+def test_current_route_stop_confirmation_can_complete_a_zero_distance_leg(context):
+    node=TaskBridgeNode();node.done_pub=Recorder()
+    try:
+        node.state_cb(String(data='NAVIGATE'));node.goal_cb(goal());node.path_cb(path())
+        node.follower_cb(String(data='docking_ready'))
+        assert not node.complete
+        node.follower_cb(String(data='arrival_stopping'))
+        assert not node.complete
+        node.follower_cb(String(data='docking_ready'))
+        assert node.complete and node.done_pub.messages[-1].data
+    finally:node.destroy_node()
+
+
 def marker_transform(node,age=0.):
     t=TransformStamped();t.header.frame_id='fork_carriage_link';t.child_frame_id='aruco_marker_17'
     stamp=node.get_clock().now().nanoseconds-int(age*1e9)

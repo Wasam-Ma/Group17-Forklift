@@ -1,0 +1,63 @@
+{
+  "scope": "Local known-space observation goal provider and coverage protocol; conditional offline validation only",
+  "tests_passed": {
+    "source": 178,
+    "installed": 42
+  },
+  "installed_files_match": 29,
+  "frozen_map_cases_passed": 8,
+  "source_map_unchanged": true,
+  "pinned_input_sha256": {
+    "snapshot.json": "caa51df9ba19e537f3227a5fbbec2cd8872eb57194881a307028db08a278efa5",
+    "session.json": "1472fd605619b766ae1b201c3131b299142d303ca550e5ab50e9f4a3ec62e183",
+    "map.pgm": "1e8f43f14053f113e93e06f59ff826fc8daf0d04f913972733988a1df5a3ff40",
+    "map.yaml": "ebbf517b672bd68a15b53f8f2592bf07d9772bba6f14e6b3d56a5571535f234a"
+  },
+  "original_team_clone_clean": true,
+  "teammate_files_modified": false,
+  "github_updated_this_phase": false,
+  "gazebo_or_vehicle_started": false,
+  "live_motion_commands_sent": false,
+  "real_new_map_coverage_claimed": false,
+  "world_map_alignment_verified": false,
+  "sensor_model_calibrated": false,
+  "autonomous_motion_approved": false,
+  "task_manager_execution_adapter_connected": false,
+  "B_focus_visible_cells": [
+    [
+      25,
+      25
+    ],
+    [
+      22,
+      29
+    ]
+  ],
+  "remaining_integration": [
+    "Task manager dispatch and ID-matched stop/release receipts without triggering ordinary docking transitions",
+    "Measured sensor range/FOV/height/extrinsics and fresh same-map localization",
+    "Actual post-arrival SLAM observations and renewed B route/inflation-neighborhood checks"
+  ],
+  "changed_source_and_docs_sha256": {
+    "src/mdp_keran/mdp_keran/exploration.py": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+    "src/mdp_keran/mdp_keran/exploration_node.py": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+    "src/mdp_keran/config/exploration.yaml": "9af2e502fbcbf85750c3e209e3d256c1e3fb2d1eab5b4e04fefdbf400f466c63",
+    "src/mdp_keran/launch/exploration.launch.py": "e6e210881ea1397b344e5a85a2f7906565a102ba192a286bfe2963c60e6928b3",
+    "src/mdp_keran/setup.py": "b3626b48df836bfe54bfdbfed1a70498874ab8a488198293ec80c7ffcf48ea43",
+    "src/mdp_keran/test/test_exploration.py": "d983549ef357d41e2fa56224b26b322da27f0ff7b8d7cd4759ea23595ca4bc4c",
+    "src/mdp_keran/test/test_exploration_node.py": "56201ab5f888a4d5efb0c32be34b100aac169ef4f2cc9606c8180a1f3d37eaee",
+    "scripts/review_exploration.py": "f8877e54ea26de1b7c8ca836655c99ada98927a2510fed3457e5c6fbbecb5db1",
+    "EXPLORATION_POLICY_20261114.md": "035ba1e5eec6216f6ac414ffa6057a15392778689e167008aca9f42bf377a908",
+    "README.md": "a9c228297c7f228ff4c1b3d1fa7ab863021e060326ffb673e8383ca6a3b28c52",
+    "HANDOFF_STATUS.md": "020699dd0a1cd61097820720fe7ec9e467bc403345a5be47070882d9f5cd0c57"
+  },
+  "evidence_sha256": {
+    "tests.log": "ab3320866cc372866682033f32941f969804c1d19570f65db3c5c87e8f42bb71",
+    "installed_tests.log": "535c10b9a16ca43453ded3d09101bbdedbcaf6ff3355dab870f69370c8cc58da",
+    "build.log": "6c90fd55c489d4b2f602f6f7006ebcab80bfa13c1e1f3ff82c4a7f58bae578a7",
+    "installed_source_audit.json": "d093d6230b7936409c2f9f603885d12590361caa0dc8467be247ba1ff06e6740",
+    "frozen_map_review.json": "c79a98f8c8634d1651a02d2d8abaa61efef78a1fa9debf54df39226878e3d058",
+    "launch_show_args.log": "e7346e36a73d9be6d852171b7bf9c04eac7c0d32433db65b4fa074b55e537dc3"
+  }
+}

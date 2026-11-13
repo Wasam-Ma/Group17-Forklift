@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-14",
+  "source_regressions_passed": 136,
+  "installed_subset_passed": 27,
+  "installed_source_config_launch_matches": 25,
+  "selected_unloaded_tip_gap_m": 0.35,
+  "conditional_goal_map": [
+    -0.005246985226567968,
+    -0.013884808910274937,
+    0.06458799930507708
+  ],
+  "position_tolerance_m": 0.05,
+  "yaw_tolerance_rad": 0.1,
+  "hold_seconds": 0.5,
+  "linear_stop_tolerance_m_s": 0.02,
+  "angular_stop_tolerance_rad_s": 0.03,
+  "final_position_error_m": 0.04975930636616675,
+  "final_yaw_error_rad": 0.09823991961263431,
+  "post_release_velocity_publications": 0,
+  "source_map_unchanged": true,
+  "world_map_alignment_verified": false,
+  "vehicle_or_gazebo_started": false,
+  "live_motion_commands_published": false,
+  "autonomous_motion_approved": false,
+  "original_team_clone_status": "## mdp...origin/mdp",
+  "github_updated_this_phase": false
+}

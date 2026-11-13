@@ -6,6 +6,16 @@ mdp_planner:
     pose_source: odom
     pose_topic: /mdp/pose
     goal_topic: /goal_pose
+    # explicit consumes /goal_pose; approach generates and validates candidates.
+    goal_mode: explicit
+    approach_target_topic: /mdp/approach_target
+    approach_pallet_length: 0.60
+    approach_pallet_width: 0.80
+    approach_fork_tip_forward: 0.90
+    approach_minimum_tip_gap: 0.20
+    approach_preferred_tip_gap: 0.30
+    approach_candidate_tip_gaps: [0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70, 0.80, 1.00]
+    approach_extra_clearance: 0.05
     path_topic: /mdp/path
     # Default unloaded profile; navigation.launch.py selects the profile floor.
     # Loaded uses 1.16 m. The 0.10 m engineering allowance is not calibrated.
@@ -29,7 +39,11 @@ mdp_follower:
     max_speed: 0.12
     max_angular: 0.5
     waypoint_tolerance: 0.08
+    goal_position_tolerance: 0.05
     goal_yaw_tolerance: 0.10
+    arrival_hold_seconds: 0.50
+    stop_linear_tolerance: 0.02
+    stop_angular_tolerance: 0.03
     turn_threshold: 0.35
     pose_timeout: 0.7
     path_timeout: 2.0

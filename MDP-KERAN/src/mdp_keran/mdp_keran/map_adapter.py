@@ -7,7 +7,8 @@ def prepare_grid(grid, max_cells=2500, occupied_threshold=65, allow_unknown=Fals
     """Keep the origin; aggregate occupied before unknown before free.
 
     Partial edge blocks are occupied to prevent plans outside the source map.
-    Unknown cells become obstacles before inflation when exploration is disabled.
+    Unknown cells become obstacles unless allow_unknown is explicitly enabled.
+    Known-space observation-goal exploration also keeps unknown cells blocked.
     """
     if isinstance(max_cells, bool) or not isinstance(max_cells, int) or max_cells < 1:
         raise ValueError('max_cells must be a positive integer')

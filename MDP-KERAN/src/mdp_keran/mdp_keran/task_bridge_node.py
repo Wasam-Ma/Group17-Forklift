@@ -62,7 +62,7 @@ class TaskBridgeNode(Node):
 
     def follower_cb(self,msg):
         if self.state!='NAVIGATE' or self.goal is None or not self.route_matches:return
-        if msg.data in ('tracking','aligning_goal'):
+        if msg.data in ('tracking','aligning_goal','arrival_stopping'):
             self.seen_tracking=True
             self.status('following_current_route')
         if msg.data=='docking_ready':

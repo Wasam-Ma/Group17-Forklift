@@ -9,3 +9,5 @@ The source, pinned map/capture data, regression evidence, reference snapshots an
 Validation remains conditional: 115 source regressions passed, 20 installed spatial checks passed, and 24 installed source/config/launch files matched. No vehicle or Gazebo was launched for the paired-map review. World/map alignment lacks a second independent pair; B pre-placement and withdrawal endpoints remain blocked, and the current follower is forward-only. No navigation goal or autonomous mission is approved by this upload.
 
 Only `mdp` is the publication target. This does not merge into `main` or approve a mission.
+
+Verified remote mdp commit: [b437fbd00fb8e4a78751b60bc01aab61805e50ac](https://github.com/Wasam-Ma/Group17-Forklift/commit/b437fbd00fb8e4a78751b60bc01aab61805e50ac).

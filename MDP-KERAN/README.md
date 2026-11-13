@@ -1,10 +1,12 @@
-> Publication note: see [GITHUB_MDP_UPDATE_20261113.md](GITHUB_MDP_UPDATE_20261113.md) for the subsequent authorized mdp upload. Offline evidence below retains its original scope.
-
 # Keran / Kieran — MDP navigation module
 
-Latest paired-map checks: [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md). Earlier algorithm/interface evidence: [CONTINUATION_20261113.md](CONTINUATION_20261113.md).
+Latest local navigation contract: [NAVIGATION_CONTRACT_20261114.md](NAVIGATION_CONTRACT_20261114.md).
 
-The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. Changes after remote mdp commit `826815ce` are local only. No upload or merge is performed by this package.
+Latest known-space exploration provider and coverage lifecycle: [EXPLORATION_POLICY_20261114.md](EXPLORATION_POLICY_20261114.md). It publishes proposals only; task-manager execution integration and actual SLAM observations remain pending.
+
+Earlier paired-map checks: [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md). Earlier algorithm/interface evidence: [CONTINUATION_20261113.md](CONTINUATION_20261113.md).
+
+The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. The published baseline is mdp commit `b437fbd`; the 2026-11-14 navigation contract is a later local update. No upload or merge is performed by this package.
 
 ## Build on ROS 2 Jazzy
 
@@ -36,7 +38,11 @@ Production radius floors: unloaded 1.03 m, loaded 1.16 m. A robot_radius overrid
 |---|---|---|
 | Input | /map | nav_msgs/OccupancyGrid; conservative pooling to at most 2500 planning cells |
 | Input | /drive_controller/odom | nav_msgs/Odometry; converted by TF into map |
-| Input | /goal_pose | geometry_msgs/PoseStamped; exact final XY and yaw retained |
+| Input/output | /goal_pose | Explicit mode consumes a base goal; approach mode publishes the selected base goal |
+| Input | /mdp/approach_target | Approach mode only: current map-frame pallet center and entry yaw |
+| Output | /mdp/candidate_status | Candidate rejection reasons, selected pose, map revision and solve time |
+| Optional output | /mdp/exploration/proposal | ID-bearing observation proposal, map identity, validity and bounded coverage lifecycle; no motion ownership |
+| Optional input | /mdp/exploration/event | ID-matched started / arrived / failed; completed steps attest stopped_and_released |
 | Output | /mdp/path | nav_msgs/Path; empty when invalidated |
 | Output | /mdp/status | std_msgs/String; includes blocked_route and stale/input errors |
 | Output | /drive_controller/cmd_vel | geometry_msgs/TwistStamped |
@@ -46,7 +52,7 @@ Production radius floors: unloaded 1.03 m, loaded 1.16 m. A robot_radius overrid
 | Optional abort bridge | /mdp/docking_abort_status | Requests docking disable on TIMEOUT/IDLE/DONE; reports unconfirmed if no acknowledgement |
 | Optional guard | /mdp/aruco_valid | std_msgs/Bool; marker visibility + fresh TF; not pickup verification |
 
-On arrival the follower aligns yaw, emits one final zero, then no velocity publications. Map/goal/path changes cannot acquire released control. Every received task state except NAVIGATE releases it; reacquisition is denied in non-navigation states. Docking must be disabled before explicit reacquisition. The optional team_interfaces launch also runs a docking abort bridge; start it before the task manager. It only requests docking disable and reports unconfirmed service outcomes. There is no global speed mux. The optional task bridge requires both goal and path in the same map frame and a current tracking/alignment event. Publish a new current goal after NAVIGATE; retained goals and zero-distance immediate arrivals are not a mission-ID protocol.
+On arrival the follower requires final position within 0.05 m and yaw within 0.10 rad, sends zero, and confirms stationary odometry for 0.50 s before releasing. It then makes no velocity publications. Map/goal/path changes cannot acquire released control. Every received task state except NAVIGATE releases it; reacquisition is denied in non-navigation states. Docking must be disabled before explicit reacquisition. The optional team_interfaces launch also runs a docking abort bridge; start it before the task manager. It only requests docking disable and reports unconfirmed service outcomes. There is no global speed mux. The optional task bridge requires both goal and path in the same map frame and a current tracking/alignment event. Publish a new current goal after NAVIGATE; retained goals and zero-distance immediate arrivals are not a mission-ID protocol.
 
 ## Independent verification
 

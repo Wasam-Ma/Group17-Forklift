@@ -57,6 +57,8 @@ class FixtureNode(Node):
             msg.header.stamp=self.get_clock().now().to_msg()
             msg.pose.pose.position.x=self.x;msg.pose.pose.position.y=self.y
             msg.pose.pose.orientation.z=math.sin(self.heading/2);msg.pose.pose.orientation.w=math.cos(self.heading/2)
+            msg.twist.twist.linear.x=self.v if now-self.command_time<.5 else 0.
+            msg.twist.twist.angular.z=self.w if now-self.command_time<.5 else 0.
             self.odom_pub.publish(msg)
         if not self.goal_sent and self.goal_pub.get_subscription_count()>0:
             goal=PoseStamped();goal.header.frame_id='odom';goal.header.stamp=self.get_clock().now().to_msg()

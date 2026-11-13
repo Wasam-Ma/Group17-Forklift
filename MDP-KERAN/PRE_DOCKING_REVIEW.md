@@ -1,3 +1,5 @@
+> Later local update: the new selector chooses the 35 cm gap candidate conditionally; see [NAVIGATION_CONTRACT_20261114.md](NAVIGATION_CONTRACT_20261114.md). Historical candidates below remain diagnostic.
+
 # Pre-docking review — paired map, 2026-11-13
 
 See [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md), with numerical results at `evidence/paired_map_20261113/reverified/review.json`.

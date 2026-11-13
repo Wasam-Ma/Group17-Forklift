@@ -85,6 +85,9 @@ class Plant(Node):
             self.x+=self.v*math.cos(self.heading)*dt
             self.y+=self.v*math.sin(self.heading)*dt
         odom=Odometry();odom.header.frame_id='odom';odom.child_frame_id='base_footprint'
+        odom.header.stamp=self.get_clock().now().to_msg()
+        odom.twist.twist.linear.x=self.v if now-self.command_time<.5 else 0.
+        odom.twist.twist.angular.z=self.w if now-self.command_time<.5 else 0.
         odom.pose.pose.position.x=self.x;odom.pose.pose.position.y=self.y
         odom.pose.pose.orientation.z=math.sin(self.heading/2)
         odom.pose.pose.orientation.w=math.cos(self.heading/2)

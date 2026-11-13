@@ -1,0 +1,66 @@
+[WARN] [1794599051.333433806] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794599051.333477565] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-11-14 03:44:11.338 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-11-14 03:44:11.340 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-11-14 03:44:11.345 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-11-14 03:44:11.345 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[INFO] [1794599051.623666242] [mdp_follower]: waiting_for_path
+[INFO] [1794599051.626021205] [mdp_follower]: tracking
+[INFO] [1794599051.629172112] [mdp_follower]: aligning_goal
+[INFO] [1794599051.630511836] [mdp_follower]: arrival_stopping
+[INFO] [1794599051.632659225] [mdp_follower]: stopped
+[INFO] [1794599051.632936174] [mdp_follower]: docking_ready
+{
+  "scope": "recorded follower with virtual kinematics; no ROS motion messages",
+  "selected_goal_map": [
+    -0.005246985226567968,
+    -0.013884808910274937,
+    0.06458799930507708
+  ],
+  "selected_tip_gap_m": 0.35,
+  "final_position_error_m": 0.04975930636616675,
+  "final_yaw_error_rad": 0.09823991961263431,
+  "final_stop_before_release": true,
+  "post_release_velocity_publications": 0,
+  "arrival_hold_seconds": 0.5,
+  "passed": true,
+  "world_map_alignment_verified": false,
+  "autonomous_motion_approved": false
+}
