@@ -110,3 +110,28 @@ default-world serialization, closed corners and matching wall collisions,
 unchanged pallet/low-box geometry, boundary-ray intersections and launch argument
 forwarding using explicit launch stubs. They do not execute ROS, native SDF
 validation, OGRE, LiDAR rendering, physics, live mapping or autonomous transfer.
+
+## Rotation-aware scan acceptance correction (13 November)
+
+The earlier configuration set `check_min_dist_and_heading_precisely: false`.
+SLAM Toolbox's scan-entry check in that mode gates on translation before the
+mapper gets a chance to check heading. A stationary rotation therefore need not
+add scans, even when the map topic continues publishing. In the reference test,
+the grid hash remained unchanged after a pure rotation while the displayed map
+pose followed the odometry heading. The revised configuration sets this option
+to `true`, retaining the 0.05 m / 0.05 rad thresholds and all map occupancy rules.
+A new scan can then pass this movement check when either threshold is reached;
+subsequent mapper checks and scan matching still apply.
+
+Source: [SLAM Toolbox shouldProcessScan](https://github.com/SteveMacenski/slam_toolbox/blob/ros2/src/slam_toolbox_common.cpp).
+The source inspection explains the observed behaviour; installed-version live
+acceptance remains required. Do not treat a fresh map header as changed grid data.
+
+This option is loaded during configuration. Stop the localisation launch, update
+and rebuild group17_localisation, then start localisation once while the existing
+simulator remains running and the vehicle is stopped. Existing Desktop captures
+are retained, but the running SLAM starts a new map/pose-graph session. After
+READY, test a small rotation with BOTH velocities explicit (`--linear 0.0`).
+Read the new Gazebo world pose, capture a stationary world/map pair and compare
+map hashes/coverage. Re-establish world/map correspondence after restarting;
+do not reuse a prior session's navigation goals.
