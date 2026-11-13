@@ -55,13 +55,15 @@ class CovarianceAdapter(Node):
             'wheel_topic': '/drive_controller/odom',
             'imu_topic': '/imu',
             'input_timeout': 0.35,
+            'wall_timeout': 0.35,
             'warmup': 0.5,
             'assumed_wheel_velocity_variance': 0.0025,
             'assumed_imu_yaw_rate_variance': 0.0004,
         }
         for key, value in defaults.items():
             self.declare_parameter(key, value)
-        self.gate = FusionGate(timeout=self.p('input_timeout'), warmup=self.p('warmup'))
+        self.gate = FusionGate(timeout=self.p('input_timeout'), warmup=self.p('warmup'),
+                               wall_timeout=self.p('wall_timeout'))
         self.input_guard = SensorInputGuard(timeout=self.p('input_timeout'))
         self.previous_status = None
         self.odom_pub = self.create_publisher(Odometry, '/localisation/odom', 10)

@@ -124,12 +124,16 @@ class FusionGate:
     SOURCES = ('wheel', 'imu', 'filter')
     FUTURE_TOLERANCE_NS = 50_000_000
 
-    def __init__(self, timeout=0.35, warmup=0.5):
+    def __init__(self, timeout=0.35, warmup=0.5, wall_timeout=None):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('timeout must be finite and positive')
         if not math.isfinite(warmup) or warmup < 0:
             raise ValueError('warmup must be finite and nonnegative')
         self.timeout = float(timeout)
+        wall_timeout = timeout if wall_timeout is None else wall_timeout
+        if not math.isfinite(wall_timeout) or wall_timeout <= 0:
+            raise ValueError('wall_timeout must be finite and positive')
+        self.wall_timeout = float(wall_timeout)
         self.warmup = float(warmup)
         self.state = 'WAITING'
         self.reason = 'waiting_for_sources'
@@ -157,12 +161,13 @@ class FusionGate:
             sources[source] = {
                 'seen': True, 'stamp_ns': stamp,
                 'wall_age_s': wall_age, 'ros_age_s': ros_age,
-                'wall_timeout': wall_age > self.timeout,
+                'wall_timeout': wall_age > self.wall_timeout,
                 'ros_timeout': ros_age > self.timeout,
                 'future_stamp': -ros_age > self.FUTURE_TOLERANCE_NS / 1e9,
             }
         return {
             'source': name, 'reason': str(reason), 'timeout_s': self.timeout,
+            'ros_timeout_s': self.timeout, 'wall_timeout_s': self.wall_timeout,
             'last_observed_ros_ns': self._last_ros_ns,
             'last_observed_wall_monotonic_s': self._last_wall,
             'sources': sources,
@@ -212,7 +217,7 @@ class FusionGate:
 
     def _expired(self, wall, ros_ns):
         return [name for name, (stamp, received) in self._samples.items()
-                if (wall - received > self.timeout or
+                if (wall - received > self.wall_timeout or
                     ros_ns - stamp > self.timeout * 1e9 or
                     stamp - ros_ns > self.FUTURE_TOLERANCE_NS)]
 
