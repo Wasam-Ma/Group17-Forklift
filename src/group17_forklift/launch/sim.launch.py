@@ -58,7 +58,7 @@ def setup(context):
                 parameters=[{'config_file':str(bridge),'use_sim_time':True}],output='screen'),spawn]
     if flag('rviz'):
         nodes.append(Node(package='rviz2',executable='rviz2',arguments=['-d',str(share/'rviz/forklift.rviz')],parameters=[{'use_sim_time':True}]))
-    if sensors:
+    if sensors and flag('aruco'):
         nodes.append(
             Node(
                 package='group17_forklift',
@@ -74,4 +74,4 @@ def setup(context):
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('sensors',default_value='false'),DeclareLaunchArgument('gui',default_value='true'),
         DeclareLaunchArgument('rviz',default_value='false'),DeclareLaunchArgument('pallet',default_value='true'),
-        DeclareLaunchArgument('pallet_marker',default_value='true'),OpaqueFunction(function=setup)])
+        DeclareLaunchArgument('pallet_marker',default_value='true'),DeclareLaunchArgument('aruco',default_value='true'),OpaqueFunction(function=setup)])

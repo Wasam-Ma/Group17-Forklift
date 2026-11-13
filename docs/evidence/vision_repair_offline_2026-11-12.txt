@@ -1,0 +1,51 @@
+Group 17 vision repair — offline evidence
+UTC: 2026-11-12T12:35:29.715356+00:00
+Host: macOS-14.1.2-arm64-arm-64bit-Mach-O
+Python: 3.14.7
+Parent branch head: 2fc1b82789d19c02932c5d85728d329b2b0cd448
+Command in complete checkout: python3 -m unittest discover -s src/group17_forklift/test -v
+Unavailable on this test host: rclpy, cv2, numpy, scipy
+
+Scope: 32 regression tests, including 15 kinematic parameter combinations
+(lateral offsets 0, +/-0.02, +/-0.04 m; yaw 0, +/-0.03 rad; +0.028 m range bias).
+Wrapper method tests use explicitly labelled lightweight ROS message/service stubs.
+No ROS graph, DDS, OpenCV image processing, colcon build or Gazebo physics was exercised.
+This does not establish collision-free docking, pickup verification, or mission success.
+Live acceptance steps and known marker occlusion are documented in docs/VISION_REPAIR.md.
+test_cancellation_ignores_late_navigation_acknowledgement (test_vision.AlignmentWrapperTests.test_cancellation_ignores_late_navigation_acknowledgement) ... ok
+test_completed_run_requires_explicit_reset_before_restart (test_vision.AlignmentWrapperTests.test_completed_run_requires_explicit_reset_before_restart) ... ok
+test_no_commands_or_ownership_before_navigation_acknowledgement (test_vision.AlignmentWrapperTests.test_no_commands_or_ownership_before_navigation_acknowledgement) ... ok
+test_capture_range_actually_used (test_vision.DockingTests.test_capture_range_actually_used) ... ok
+test_config_rejects_unsafe_depth_and_nonfinite (test_vision.DockingTests.test_config_rejects_unsafe_depth_and_nonfinite) ... ok
+test_disabled_sends_no_commands (test_vision.DockingTests.test_disabled_sends_no_commands) ... ok
+test_distinct_stable_frames_enable_bounded_insertion (test_vision.DockingTests.test_distinct_stable_frames_enable_bounded_insertion) ... ok
+test_expected_marker_loss_during_insertion_uses_fresh_odom (test_vision.DockingTests.test_expected_marker_loss_during_insertion_uses_fresh_odom) ... ok
+test_insertion_lateral_departure_fails (test_vision.DockingTests.test_insertion_lateral_departure_fails) ... ok
+test_insertion_no_progress_fails (test_vision.DockingTests.test_insertion_no_progress_fails) ... ok
+test_insertion_overshoot_fails (test_vision.DockingTests.test_insertion_overshoot_fails) ... ok
+test_insertion_stops_at_distance_then_releases (test_vision.DockingTests.test_insertion_stops_at_distance_then_releases) ... ok
+test_marker_lost_during_alignment_stops_immediately (test_vision.DockingTests.test_marker_lost_during_alignment_stops_immediately) ... ok
+test_repeated_same_image_is_not_five_frames (test_vision.DockingTests.test_repeated_same_image_is_not_five_frames) ... ok
+test_small_offset_kinematic_cases_with_range_error (test_vision.DockingTests.test_small_offset_kinematic_cases_with_range_error) ... ok
+test_stale_odometry_stops (test_vision.DockingTests.test_stale_odometry_stops) ... ok
+test_stale_true_with_old_pose_fails (test_vision.DockingTests.test_stale_true_with_old_pose_fails) ... ok
+test_visibility_without_pose_stops (test_vision.DockingTests.test_visibility_without_pose_stops) ... ok
+test_horizontal_marker_rejected (test_vision.GeometryTests.test_horizontal_marker_rejected) ... ok
+test_pi_rotation_quaternion_roundtrip (test_vision.GeometryTests.test_pi_rotation_quaternion_roundtrip) ... ok
+test_real_optical_convention_and_entry_offset (test_vision.GeometryTests.test_real_optical_convention_and_entry_offset) ... ok
+test_zero_quaternion_rejected (test_vision.GeometryTests.test_zero_quaternion_rejected) ... ok
+test_detector_cannot_publish_pickup_ok (test_vision.PackagingTests.test_detector_cannot_publish_pickup_ok) ... ok
+test_executables_and_dependencies_declared (test_vision.PackagingTests.test_executables_and_dependencies_declared) ... ok
+test_python_syntax_and_linux_entry_points (test_vision.PackagingTests.test_python_syntax_and_linux_entry_points) ... ok
+test_empty_fork_lifts_but_pallet_stays_on_ground (test_vision.PickupTests.test_empty_fork_lifts_but_pallet_stays_on_ground) ... ok
+test_moving_vehicle_or_nonfinite_evidence_rejected (test_vision.PickupTests.test_moving_vehicle_or_nonfinite_evidence_rejected) ... ok
+test_rise_and_relative_fork_stability_required (test_vision.PickupTests.test_rise_and_relative_fork_stability_required) ... ok
+test_visibility_without_lift_is_not_pickup (test_vision.PickupTests.test_visibility_without_lift_is_not_pickup) ... ok
+test_lift_stage_never_publishes_pickup_success (test_vision.PickupWrapperTests.test_lift_stage_never_publishes_pickup_success) ... ok
+test_missing_marker_fails_closed_after_prior_success (test_vision.PickupWrapperTests.test_missing_marker_fails_closed_after_prior_success) ... ok
+test_needs_three_distinct_postlift_frames (test_vision.PickupWrapperTests.test_needs_three_distinct_postlift_frames) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.036s
+
+OK
