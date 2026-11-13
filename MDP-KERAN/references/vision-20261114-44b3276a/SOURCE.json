@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/Wasam-Ma/Group17-Forklift",
+  "branch": "feature/Imi-Detection",
+  "commit": "44b3276afedcce7c708a5c325a46bdf9a83e3762",
+  "source_file": "src/group17_forklift/tools/aruco_node.py",
+  "sha256": "1d02bfde549116056b1c6bab06a5de111a1162adf5a483a73571316be52900ec",
+  "scope": "Read-only source reference; not built or run in the final Gazebo validation; teammate source unchanged"
+}

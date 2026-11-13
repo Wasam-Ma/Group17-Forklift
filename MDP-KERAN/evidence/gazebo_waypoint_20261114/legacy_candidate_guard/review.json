@@ -1,0 +1,110 @@
+{
+  "frame_id": "world",
+  "map_alignment_verified": false,
+  "source_shape": [
+    118,
+    109
+  ],
+  "source_resolution_m": 0.05,
+  "source_unknown_cells": 9817,
+  "pooling_factor": 3,
+  "planning_shape": [
+    40,
+    37
+  ],
+  "planning_resolution_m": 0.15000000000000002,
+  "effective_radius_m": 1.1360660171779822,
+  "usable_center_cells": 0,
+  "start_pose_supplied": false,
+  "start_pose_frame": "map",
+  "map_frame": "map",
+  "frame_transform_supplied": false,
+  "selected_goal": null,
+  "candidates": [
+    {
+      "name": "A",
+      "pose": [
+        0.55,
+        0.0,
+        0.0
+      ],
+      "conditional_geometry": {
+        "conditional_on_map_alignment": true,
+        "fork_tip_gap_to_entry_m": -0.20000000000000018,
+        "base_distance_to_pallet_rectangle_m": 0.7,
+        "nominal_circle_gap_m": -0.33000000000000007,
+        "inflated_circle_gap_m": -0.4360660171779822,
+        "would_start_insertion": true,
+        "approach_yaw_matches": true,
+        "circle_clear": false
+      },
+      "conditional_camera_geometry": {
+        "camera1": {
+          "forward_range_m": 0.4179999999999999,
+          "marker_center_in_geometric_fov": false,
+          "runtime_visibility_verified": false
+        },
+        "camera2": {
+          "forward_range_m": 0.35799999999999993,
+          "marker_center_in_geometric_fov": true,
+          "runtime_visibility_verified": false
+        }
+      },
+      "raw_clearances_m": null,
+      "route_status": "not_tested",
+      "pose_map": null,
+      "blockers": [
+        "map_frame_alignment_unverified",
+        "docking_standoff_unverified",
+        "aruco_visibility_unverified",
+        "conditional_pallet_circle_clearance_failed",
+        "conditional_fork_tip_past_entry",
+        "current_session_world_map_transform_required"
+      ],
+      "ready_for_acceptance_test": false
+    },
+    {
+      "name": "B",
+      "pose": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "conditional_geometry": {
+        "conditional_on_map_alignment": true,
+        "fork_tip_gap_to_entry_m": 0.10000000000000009,
+        "base_distance_to_pallet_rectangle_m": 1.0,
+        "nominal_circle_gap_m": -0.030000000000000027,
+        "inflated_circle_gap_m": -0.13606601717798217,
+        "would_start_insertion": false,
+        "approach_yaw_matches": true,
+        "circle_clear": false
+      },
+      "conditional_camera_geometry": {
+        "camera1": {
+          "forward_range_m": 0.718,
+          "marker_center_in_geometric_fov": false,
+          "runtime_visibility_verified": false
+        },
+        "camera2": {
+          "forward_range_m": 0.6579999999999999,
+          "marker_center_in_geometric_fov": true,
+          "runtime_visibility_verified": false
+        }
+      },
+      "raw_clearances_m": null,
+      "route_status": "not_tested",
+      "pose_map": null,
+      "blockers": [
+        "map_frame_alignment_unverified",
+        "docking_standoff_unverified",
+        "aruco_visibility_unverified",
+        "conditional_pallet_circle_clearance_failed",
+        "current_session_world_map_transform_required"
+      ],
+      "ready_for_acceptance_test": false
+    }
+  ],
+  "map_file": "/home/ir/\u684c\u9762/MDP-KERAN/maps/sushma-2026-11-11-3ba6fa29/improved_test_map.yaml",
+  "source_commit": "3ba6fa298aa2ef6d7e1377940ce4ba2c6af71b25"
+}

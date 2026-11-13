@@ -1,0 +1,132 @@
+{
+  "files_checked": 31,
+  "all_match": true,
+  "checks": {
+    "src/mdp_keran/mdp_keran/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/__init__.py"
+    },
+    "src/mdp_keran/mdp_keran/astar.py": {
+      "sha256": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/astar.py"
+    },
+    "src/mdp_keran/mdp_keran/candidate_selection.py": {
+      "sha256": "3723eef23ece35c0c8e311ec20fadba82bd32d9f1cbb2144e6696de3f5f9e69c",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/candidate_selection.py"
+    },
+    "src/mdp_keran/mdp_keran/core.py": {
+      "sha256": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/core.py"
+    },
+    "src/mdp_keran/mdp_keran/docking_abort_node.py": {
+      "sha256": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/docking_abort_node.py"
+    },
+    "src/mdp_keran/mdp_keran/exploration.py": {
+      "sha256": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/exploration.py"
+    },
+    "src/mdp_keran/mdp_keran/exploration_node.py": {
+      "sha256": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/exploration_node.py"
+    },
+    "src/mdp_keran/mdp_keran/fixture_node.py": {
+      "sha256": "78f40ee4fa18e5c9adc862c10b427bbee53e5922b86447d5901e472043a887f0",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/fixture_node.py"
+    },
+    "src/mdp_keran/mdp_keran/follower_node.py": {
+      "sha256": "ca9496b1996fc206a251d4334876deee053f43126bcdb7a5ed3ad7d05e68bea3",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/follower_node.py"
+    },
+    "src/mdp_keran/mdp_keran/geometry.py": {
+      "sha256": "931d08268282f17da7a3a3f1c335d2e1949329523ab6d9357fbd719f6d4a1bbf",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/geometry.py"
+    },
+    "src/mdp_keran/mdp_keran/map_adapter.py": {
+      "sha256": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/map_adapter.py"
+    },
+    "src/mdp_keran/mdp_keran/planner_node.py": {
+      "sha256": "5635dae8b8cbb26733becd278b9e489f335271c8f8529319b88dad56c4d739a9",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/planner_node.py"
+    },
+    "src/mdp_keran/mdp_keran/predocking.py": {
+      "sha256": "6d820f49fa4b2f6df170ef50716dc26280128801dbaef5b7d8eba395b88eb2d7",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/predocking.py"
+    },
+    "src/mdp_keran/mdp_keran/ros_utils.py": {
+      "sha256": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/ros_utils.py"
+    },
+    "src/mdp_keran/mdp_keran/scene_waypoints.py": {
+      "sha256": "2ae4eb37434cbcadbf3e84fb68a2d894a728750be46623ffe93eb2b9f36a7508",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/scene_waypoints.py"
+    },
+    "src/mdp_keran/mdp_keran/spatial_review.py": {
+      "sha256": "2c7c1c2ed156495a3e6bba1a009224e9fac460cd75fc58072d4030dc4eeeaf3a",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/spatial_review.py"
+    },
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": {
+      "sha256": "d9727cd19bb0d91e8fdf2fdafe34a79109a121a6e68e2d8e01e9c08fbc1ce7b7",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/task_bridge_node.py"
+    },
+    "src/mdp_keran/mdp_keran/tracking.py": {
+      "sha256": "0029e765720c933b910f861e5a9d66fb29b63c9b9611f77aacc20fb2478219e4",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/tracking.py"
+    },
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": {
+      "sha256": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57",
+      "installed": "local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/vision_guard_node.py"
+    },
+    "src/mdp_keran/launch/demo.launch.py": {
+      "sha256": "c9bace80e9f909ee55d9d81b8cb2f4495a612aaa97c0535a45ab9adbb5b0fbad",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/launch/demo.launch.py"
+    },
+    "src/mdp_keran/launch/exploration.launch.py": {
+      "sha256": "e6e210881ea1397b344e5a85a2f7906565a102ba192a286bfe2963c60e6928b3",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/launch/exploration.launch.py"
+    },
+    "src/mdp_keran/launch/local_integration.launch.py": {
+      "sha256": "fd54ba13e942da444a26d7aa7490a5bedf4ad136a44d14f2f8183a79af30e222",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/launch/local_integration.launch.py"
+    },
+    "src/mdp_keran/launch/navigation.launch.py": {
+      "sha256": "bccb961f5c66d9ea8bf2d30efef682829fc4a0db096131bbe352d47e3ed645ed",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/launch/navigation.launch.py"
+    },
+    "src/mdp_keran/launch/team_interfaces.launch.py": {
+      "sha256": "d01b63abeb4fc601031b00950b7370c3ebd22b7fb0c80a5ab41871689fe285ea",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/launch/team_interfaces.launch.py"
+    },
+    "src/mdp_keran/config/dds_udp.xml": {
+      "sha256": "c894af01be09235525ff66126edeed6dae750b4e6ea5febf7f4b44aab7668905",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/dds_udp.xml"
+    },
+    "src/mdp_keran/config/exploration.yaml": {
+      "sha256": "9af2e502fbcbf85750c3e209e3d256c1e3fb2d1eab5b4e04fefdbf400f466c63",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/exploration.yaml"
+    },
+    "src/mdp_keran/config/footprint_profiles.json": {
+      "sha256": "789e90b75bd96072eac791208464d280a52a7018f9580c5390b0c1c186dfe0a9",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/footprint_profiles.json"
+    },
+    "src/mdp_keran/config/paired_map_review.json": {
+      "sha256": "59155e67786bbdaa9a1f8571d9a275257fc8b6f88c0a427a51865ca73477f9a1",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/paired_map_review.json"
+    },
+    "src/mdp_keran/config/planner.yaml": {
+      "sha256": "3cd378aeb065d4d1240474541a918fa7ef954dcd94fa9a14db93c9965a6f0d6a",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/planner.yaml"
+    },
+    "src/mdp_keran/config/predocking_candidates.json": {
+      "sha256": "a3563b83cfc410353c5d086bca5a2b7f802e3196180101f3ce4b1c04dd632b64",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/predocking_candidates.json"
+    },
+    "src/mdp_keran/config/scene_waypoints.json": {
+      "sha256": "c81b0294ee3d4bcb6b3d66c0b1b9cf75890d06bcdca3f002d71b471db2521e2e",
+      "installed": "local_integration/install/mdp_keran/share/mdp_keran/config/scene_waypoints.json"
+    }
+  },
+  "final_bundle_module_hashes_match": true,
+  "old_paired_map_sources_unchanged": true
+}

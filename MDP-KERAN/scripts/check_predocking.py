@@ -41,7 +41,11 @@ def main():
     axes[0].set_ylim(min(p[1] for p in corners),max(p[1] for p in corners))
     axes[0].set_title('Downloaded SLAM map: gray unknown / white free')
     model=profile['model_assumptions'];px,py,heading=model['pallet_pose'];length,width=model['pallet_size_xy_m']
-    for ax in axes:
+    for index,ax in enumerate(axes):
+        if index==0 and profile['frame_id']=='world':
+            ax.set_xlabel('map x (m)');ax.set_ylabel('map y (m)');ax.set_aspect('equal')
+            ax.set_title('World candidates withheld: current map registration required')
+            continue
         rect=Rectangle((-length/2,-width/2),length,width,facecolor='#b28c5c',alpha=.6,
                        transform=Affine2D().rotate(heading).translate(px,py)+ax.transData,label='Assumed pallet')
         ax.add_patch(rect)
@@ -51,7 +55,7 @@ def main():
             ax.annotate(result['name'],(x,y),xytext=(0,10),textcoords='offset points',color=color)
             ax.add_patch(Circle((x,y),profile['robot_radius_m'],fill=False,edgecolor=color,linestyle='--'))
             ax.plot([x,x+tip*np.cos(theta)],[y,y+tip*np.sin(theta)],color=color,label='Candidate '+result['name']+' fork projection')
-        ax.set_xlabel('Assumed map x (m)');ax.set_ylabel('Assumed map y (m)');ax.set_aspect('equal')
+        ax.set_xlabel(profile['frame_id']+' x (m)');ax.set_ylabel(profile['frame_id']+' y (m)');ax.set_aspect('equal')
     axes[1].set(xlim=(-1,2.2),ylim=(-1.25,1.25),title='Conditional geometry: 1.03 m circle, fork front 0.90 m')
     axes[1].legend(fontsize=8,loc='lower left')
     fig.suptitle('PROVISIONAL: Gazebo-to-map alignment and camera visibility NOT verified')

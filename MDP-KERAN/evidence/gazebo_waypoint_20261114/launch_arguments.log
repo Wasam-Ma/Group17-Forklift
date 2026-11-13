@@ -1,0 +1,29 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'use_sim_time':
+        no description given
+        (default: 'true')
+
+    'algorithm':
+        no description given
+        (default: 'mdp')
+
+    'goal_mode':
+        One of: ['explicit', 'approach']
+        (default: 'explicit')
+
+    'footprint_profile':
+        One of: ['unloaded', 'loaded']
+        (default: 'unloaded')
+
+    'robot_radius':
+        Optional larger radius; profile minimum is enforced
+        (default: '')
+
+    'allow_unknown':
+        no description given
+        (default: 'false')
+
+    'enabled':
+        no description given
+        (default: 'false')

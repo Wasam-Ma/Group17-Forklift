@@ -1,0 +1,17 @@
+[WARN] [1794604301.817318871] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604301.817344729] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Validation stopped: [Errno 2] No such file or directory: '/home/ir/桌面/MDP-KERAN/local_integration/tmp/group17_forklift_13e8ntss; scene: closed_room (5.9 m clear interior)/world.sdf'
+Traceback (most recent call last):
+  File "/home/ir/桌面/MDP-KERAN/scripts/validate_gazebo_waypoints.py", line 361, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/ir/桌面/MDP-KERAN/scripts/validate_gazebo_waypoints.py", line 354, in main
+    scene_sha256=hashlib.sha256(run.scene_file.read_bytes()).hexdigest() if hasattr(run,'scene_file') else None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ir/桌面/MDP-KERAN/local_integration/tmp/group17_forklift_13e8ntss; scene: closed_room (5.9 m clear interior)/world.sdf'

@@ -1,0 +1,6 @@
+Compatibility copy: work/gazebo-waypoint-20261114/forklift
+Starting >>> group17_forklift
+Finished <<< group17_forklift [1.49s]
+
+Summary: 1 package finished [1.70s]
+Source this before launching: work/gazebo-waypoint-20261114/forklift/install/setup.bash

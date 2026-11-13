@@ -1,0 +1,616 @@
+[WARN] [1794605468.433007321] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794605468.433043910] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010023867678900594, 0.0026931449516671767, 0.3320444496365694)
+Diagnostic complete: rotate (-0.0032862255655769224, -0.000563478173630459, 0.0182165434280703)
+Diagnostic complete: translate (-0.28839978694438145, -0.005757452202325731, 0.01821565924985323)
+Two-position local registration passed
+[INFO] [1794605522.548072191] [mdp_follower]: disabled
+[INFO] [1794605522.554390024] [mdp_planner]: planning: map changed
+[INFO] [1794605522.766483200] [mdp_planner]: Map 120x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605522.896335908] [mdp_planner]: waiting_for_approach_target
+[INFO] [1794605525.559831819] [mdp_planner]: planning: approach target changed
+[INFO] [1794605526.468115271] [mdp_planner]: success
+[INFO] [1794605526.471899771] [mdp_follower]: waiting_for_path
+[INFO] [1794605526.476037649] [mdp_follower]: no_path
+[INFO] [1794605526.500606901] [mdp_follower]: tracking
+[INFO] [1794605529.737344459] [mdp_planner]: planning: map changed
+[INFO] [1794605529.960363343] [mdp_planner]: Map 120x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605530.541268725] [mdp_planner]: success
+[INFO] [1794605530.554318392] [mdp_follower]: no_path
+[INFO] [1794605530.603448223] [mdp_follower]: tracking
+[INFO] [1794605534.738084903] [mdp_planner]: planning: map changed
+[INFO] [1794605534.897650425] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605535.283746204] [mdp_planner]: success
+[INFO] [1794605535.287756650] [mdp_follower]: no_path
+[INFO] [1794605535.300763574] [mdp_follower]: tracking
+[INFO] [1794605539.736127506] [mdp_planner]: planning: map changed
+[INFO] [1794605539.922421753] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605540.348602791] [mdp_planner]: success
+[INFO] [1794605540.355993831] [mdp_follower]: no_path
+[INFO] [1794605540.405481527] [mdp_follower]: tracking
+[INFO] [1794605540.654285626] [mdp_follower]: aligning_goal
+[INFO] [1794605544.701231139] [mdp_follower]: arrival_stopping
+[INFO] [1794605544.757621354] [mdp_planner]: planning: map changed
+[INFO] [1794605544.949032395] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605545.431083665] [mdp_planner]: success
+[INFO] [1794605545.436135259] [mdp_follower]: no_path
+[INFO] [1794605545.457317282] [mdp_follower]: arrival_stopping
+[INFO] [1794605546.454720441] [mdp_follower]: stopped
+[INFO] [1794605546.455913747] [mdp_follower]: docking_ready
+Navigation leg complete: safe_preapproach; passed=True
+[INFO] [1794605548.025772293] [mdp_follower]: disabled
+[INFO] [1794605548.038379327] [mdp_planner]: planning: map changed
+[INFO] [1794605548.402248553] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605548.411005985] [mdp_planner]: waiting_for_goal
+[INFO] [1794605549.750708759] [mdp_planner]: planning: map changed
+[INFO] [1794605550.199007387] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605550.214838307] [mdp_planner]: waiting_for_goal
+[INFO] [1794605551.048975934] [mdp_planner]: planning: goal changed
+[INFO] [1794605551.896067268] [mdp_planner]: success
+[INFO] [1794605551.899054036] [mdp_follower]: waiting_for_path
+[INFO] [1794605551.903465660] [mdp_follower]: no_path
+[INFO] [1794605551.928792157] [mdp_follower]: tracking
+[INFO] [1794605554.410744460] [mdp_planner]: planning: off path
+[INFO] [1794605554.795951320] [mdp_planner]: success
+[INFO] [1794605554.798425559] [mdp_planner]: planning: map changed
+[INFO] [1794605554.996519218] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605555.339059452] [mdp_planner]: success
+[INFO] [1794605555.347137499] [mdp_follower]: no_path
+[INFO] [1794605555.380041499] [mdp_follower]: tracking
+[INFO] [1794605555.909287574] [mdp_planner]: planning: off path
+[INFO] [1794605556.299120966] [mdp_planner]: success
+[INFO] [1794605558.410045091] [mdp_planner]: planning: off path
+[INFO] [1794605558.853495281] [mdp_planner]: success
+[INFO] [1794605559.746550309] [mdp_planner]: planning: map changed
+[INFO] [1794605559.939450440] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605560.289691103] [mdp_planner]: success
+[INFO] [1794605564.762898859] [mdp_planner]: planning: map changed
+[INFO] [1794605564.968896732] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605565.303297468] [mdp_planner]: success
+[INFO] [1794605565.411867696] [mdp_planner]: planning: off path
+[INFO] [1794605565.725586502] [mdp_planner]: success
+[INFO] [1794605569.755643588] [mdp_planner]: planning: map changed
+[INFO] [1794605570.013248159] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605570.551861658] [mdp_planner]: success
+[INFO] [1794605570.560618075] [mdp_follower]: stale_input
+[INFO] [1794605570.586492134] [mdp_follower]: tracking
+[INFO] [1794605579.765828929] [mdp_planner]: planning: map changed
+[INFO] [1794605580.053287332] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605580.560464708] [mdp_planner]: success
+[INFO] [1794605580.563251677] [mdp_follower]: stale_input
+[INFO] [1794605580.582710522] [mdp_follower]: tracking
+[INFO] [1794605584.769820563] [mdp_planner]: planning: map changed
+[INFO] [1794605584.957793218] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605585.345791745] [mdp_planner]: success
+[INFO] [1794605589.755951040] [mdp_planner]: planning: map changed
+[INFO] [1794605589.986714287] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605590.489083761] [mdp_planner]: success
+[INFO] [1794605590.491346748] [mdp_follower]: stale_input
+[INFO] [1794605590.532051333] [mdp_follower]: tracking
+[INFO] [1794605594.762255795] [mdp_planner]: planning: map changed
+[INFO] [1794605594.988310871] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605595.278858526] [mdp_planner]: success
+[INFO] [1794605599.757835776] [mdp_planner]: planning: map changed
+[INFO] [1794605599.975927718] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605600.297331763] [mdp_planner]: success
+[INFO] [1794605600.980984145] [mdp_follower]: aligning_goal
+[INFO] [1794605604.758996179] [mdp_planner]: planning: map changed
+[INFO] [1794605604.947976227] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605605.292848175] [mdp_planner]: success
+[INFO] [1794605605.679288450] [mdp_follower]: tracking
+[INFO] [1794605609.760927438] [mdp_planner]: planning: map changed
+[INFO] [1794605610.001433275] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605610.531759110] [mdp_planner]: success
+[INFO] [1794605610.534576133] [mdp_follower]: stale_input
+[INFO] [1794605610.581349512] [mdp_follower]: tracking
+[INFO] [1794605610.684022246] [mdp_follower]: aligning_goal
+[INFO] [1794605614.757133612] [mdp_planner]: planning: map changed
+[INFO] [1794605614.948677071] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605615.372073305] [mdp_planner]: success
+[INFO] [1794605616.179757068] [mdp_follower]: tracking
+[INFO] [1794605619.753973568] [mdp_planner]: planning: map changed
+[INFO] [1794605619.942416605] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605620.306267574] [mdp_planner]: success
+[INFO] [1794605624.728922348] [mdp_follower]: aligning_goal
+[INFO] [1794605624.756657301] [mdp_planner]: planning: map changed
+[INFO] [1794605624.901449142] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605625.234809922] [mdp_planner]: success
+[INFO] [1794605625.240993185] [mdp_follower]: no_path
+[INFO] [1794605625.280924020] [mdp_follower]: aligning_goal
+[INFO] [1794605629.780351371] [mdp_planner]: planning: map changed
+[INFO] [1794605629.987570259] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605630.358338924] [mdp_planner]: success
+[INFO] [1794605631.478775507] [mdp_follower]: tracking
+[INFO] [1794605634.762179142] [mdp_planner]: planning: map changed
+[INFO] [1794605634.961635952] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605635.447580522] [mdp_planner]: success
+[INFO] [1794605635.484354434] [mdp_follower]: aligning_goal
+[INFO] [1794605639.785734274] [mdp_planner]: planning: map changed
+[INFO] [1794605639.956546911] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605640.315941909] [mdp_planner]: success
+[INFO] [1794605640.929319742] [mdp_follower]: tracking
+[INFO] [1794605644.773206821] [mdp_planner]: planning: map changed
+[INFO] [1794605644.951867585] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605645.352837066] [mdp_planner]: success
+[INFO] [1794605645.828118255] [mdp_follower]: aligning_goal
+[INFO] [1794605649.786423253] [mdp_planner]: planning: map changed
+[INFO] [1794605649.994346169] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605650.488975041] [mdp_planner]: success
+[INFO] [1794605650.494214087] [mdp_follower]: stale_input
+[INFO] [1794605650.530649197] [mdp_follower]: aligning_goal
+[INFO] [1794605651.883330350] [mdp_follower]: tracking
+[INFO] [1794605654.782499636] [mdp_planner]: planning: map changed
+[INFO] [1794605655.046234234] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605655.483093502] [mdp_planner]: success
+[INFO] [1794605655.484915253] [mdp_follower]: stale_input
+[INFO] [1794605655.528986993] [mdp_follower]: tracking
+[INFO] [1794605659.760291874] [mdp_planner]: planning: map changed
+[INFO] [1794605659.912897582] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605660.299252702] [mdp_planner]: success
+[INFO] [1794605660.329446878] [mdp_follower]: aligning_goal
+[INFO] [1794605664.776114889] [mdp_planner]: planning: map changed
+[INFO] [1794605664.991644695] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605665.419707398] [mdp_planner]: success
+[INFO] [1794605665.433837163] [mdp_follower]: arrival_stopping
+[INFO] [1794605665.581885955] [mdp_follower]: tracking
+[INFO] [1794605669.628272414] [mdp_follower]: aligning_goal
+[INFO] [1794605669.783823682] [mdp_planner]: planning: map changed
+[INFO] [1794605670.000540737] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605670.476920559] [mdp_planner]: success
+[INFO] [1794605670.480057192] [mdp_follower]: stale_input
+[INFO] [1794605670.527692147] [mdp_follower]: aligning_goal
+[INFO] [1794605674.127741258] [mdp_follower]: arrival_stopping
+[INFO] [1794605674.760814598] [mdp_planner]: planning: map changed
+[INFO] [1794605674.967665311] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605675.449976574] [mdp_planner]: success
+[INFO] [1794605675.452425969] [mdp_follower]: stale_input
+[INFO] [1794605675.485206359] [mdp_follower]: arrival_stopping
+[INFO] [1794605676.133684723] [mdp_follower]: stopped
+[INFO] [1794605676.135374474] [mdp_follower]: docking_ready
+Navigation leg complete: B_vehicle_preplacement; passed=True
+{
+  "stage": "bundle",
+  "error": null,
+  "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+  "counts": {
+    "map": 39,
+    "scan": 1234,
+    "odom": 3422,
+    "world": 22623,
+    "commands": 246
+  },
+  "frame_pairs": [
+    {
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.9687825922118765e-18,
+        -2.8330448911864884e-36,
+        6.322720930709571e-19
+      ],
+      "world_stamp_ns": 13249000000,
+      "map_stamp_ns": 13229000000
+    },
+    {
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "world": [
+        -0.28839978694438145,
+        -0.005757452202325731,
+        0.01821565924985323
+      ],
+      "map": [
+        -0.2856198562796045,
+        -0.014750719907256828,
+        0.023360208644060736
+      ],
+      "world_stamp_ns": 31431000000,
+      "map_stamp_ns": 31430000000
+    },
+    {
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "world": [
+        0.0036899511257005085,
+        -0.0057036167652173755,
+        0.029572679353875645
+      ],
+      "map": [
+        0.004004175001280204,
+        -0.01479446332805693,
+        0.03376790256101539
+      ],
+      "world_stamp_ns": 46310000000,
+      "map_stamp_ns": 46300000000
+    },
+    {
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "world": [
+        -1.0091404919060316,
+        -0.9775672813355686,
+        -0.001453992623507172
+      ],
+      "map": [
+        -1.0131294936169888,
+        -0.986449390238215,
+        -0.0028595614587815107
+      ],
+      "world_stamp_ns": 123423000000,
+      "map_stamp_ns": 123399000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+    "map_from_world": [
+      0.00010521560718441661,
+      -0.006729382720250676,
+      0.001983551121906697
+    ],
+    "samples": 4,
+    "baseline_m": 1.4049919294936046,
+    "errors": [
+      {
+        "xy_m": 0.0067302052063517035,
+        "yaw_rad": 0.001983551121906696
+      },
+      {
+        "xy_m": 0.003154749381963914,
+        "yaw_rad": 0.0031609982723008086
+      },
+      {
+        "xy_m": 0.002377030163291116,
+        "yaw_rad": 0.0022116720852330476
+      },
+      {
+        "xy_m": 0.006037194196081086,
+        "yaw_rad": 0.003389119957181036
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": {
+    "initial_selected_goal_map": [
+      -0.9697827521489283,
+      -1.008565872133694,
+      0.003113258674164596
+    ],
+    "selected_goal_map": [
+      -0.9697827521489283,
+      -1.008565872133694,
+      0.003113258674164595
+    ],
+    "selected_goal_world": [
+      -0.9739130000000001,
+      -1.0,
+      -8.673617379884035e-19
+    ],
+    "final_map": [
+      -1.0131294936169888,
+      -0.986449390238215,
+      -0.0028595614587815107
+    ],
+    "final_world": [
+      -1.0091404919060316,
+      -0.9775672813355686,
+      -0.001453992623507172
+    ],
+    "position_error_map_m": 0.048662909565005776,
+    "yaw_error_map_rad": 0.005972820132946106,
+    "position_error_world_m": 0.041763657079655306,
+    "yaw_error_world_rad": 0.0014539926235071711,
+    "stopped_and_released": true,
+    "controller": "docking_ready",
+    "scene_envelope": {
+      "clear": true,
+      "margin_m": 1.08,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 2.94703692954146,
+        "side_wall/side_wall_collision": 2.959265052895747,
+        "rear_wall/rear_wall_collision": 1.9760870000000001,
+        "back_wall/back_wall_collision": 1.9500000000000002,
+        "low_box/low_box_collision": 2.0371258798164322,
+        "pickup_pallet": 1.2470369295414598
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "selected_tip_gap_m": null,
+    "final_command_zero": true,
+    "post_release_velocity_silent": true,
+    "target_source": "canonical Point B vehicle preplacement from historical carried offset; actual test is unloaded",
+    "actual_load": "unloaded",
+    "purpose": "B_vehicle_preplacement",
+    "frame_transform_used": [
+      0.0010122744426311787,
+      -0.005538680122384017,
+      0.003113258674164596
+    ],
+    "wall_seconds": 125.46581122299995,
+    "passed": true
+  },
+  "selected_goal_history": [
+    {
+      "stamp_ns": 33797000000,
+      "frame_id": "map",
+      "pose": [
+        0.0013732474281051843,
+        -0.003754831744831294,
+        0.0025722746971037535
+      ]
+    },
+    {
+      "stamp_ns": 47720000000,
+      "frame_id": "map",
+      "pose": [
+        -0.9697827521489283,
+        -1.008565872133694,
+        0.0031132586741645955
+      ]
+    }
+  ],
+  "post_navigation_registration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+    "map_from_world": [
+      0.00010521560718441661,
+      -0.006729382720250676,
+      0.001983551121906697
+    ],
+    "samples": 4,
+    "baseline_m": 1.4049919294936046,
+    "errors": [
+      {
+        "xy_m": 0.0067302052063517035,
+        "yaw_rad": 0.001983551121906696
+      },
+      {
+        "xy_m": 0.003154749381963914,
+        "yaw_rad": 0.0031609982723008086
+      },
+      {
+        "xy_m": 0.002377030163291116,
+        "yaw_rad": 0.0022116720852330476
+      },
+      {
+        "xy_m": 0.006037194196081086,
+        "yaw_rad": 0.003389119957181036
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation_legs": [
+    {
+      "initial_selected_goal_map": [
+        0.0013732474281051843,
+        -0.003754831744831294,
+        0.0025722746971037535
+      ],
+      "selected_goal_map": [
+        0.0013732474281051843,
+        -0.003754831744831294,
+        0.0025722746971037535
+      ],
+      "selected_goal_world": [
+        1.373650271221244e-16,
+        8.673617379884035e-19,
+        0.0
+      ],
+      "final_map": [
+        0.004004175001280204,
+        -0.01479446332805693,
+        0.03376790256101539
+      ],
+      "final_world": [
+        0.0036899511257005085,
+        -0.0057036167652173755,
+        0.029572679353875645
+      ],
+      "position_error_map_m": 0.011348799292817085,
+      "yaw_error_map_rad": 0.031195627863911637,
+      "position_error_world_m": 0.006793157109512937,
+      "yaw_error_world_rad": 0.029572679353875645,
+      "stopped_and_released": true,
+      "controller": "docking_ready",
+      "scene_envelope": {
+        "clear": true,
+        "margin_m": 1.08,
+        "clearance_lower_bounds_m": {
+          "front_wall/front_wall_collision": 2.95,
+          "side_wall/side_wall_collision": 2.95,
+          "rear_wall/rear_wall_collision": 2.6629795613369374,
+          "back_wall/back_wall_collision": 2.8851069633370403,
+          "low_box/low_box_collision": 2.0359273071502333,
+          "pickup_pallet": 1.2499999999999998
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      },
+      "selected_tip_gap_m": 0.35,
+      "final_command_zero": true,
+      "post_release_velocity_silent": true,
+      "target_source": "same-session Gazebo pallet ground truth; not autonomous pallet discovery",
+      "actual_load": "unloaded",
+      "purpose": "safe_preapproach",
+      "frame_transform_used": [
+        0.001373247428105047,
+        -0.003754831744831295,
+        0.0025722746971037535
+      ],
+      "wall_seconds": 21.19954658699953,
+      "passed": true
+    },
+    {
+      "initial_selected_goal_map": [
+        -0.9697827521489283,
+        -1.008565872133694,
+        0.003113258674164596
+      ],
+      "selected_goal_map": [
+        -0.9697827521489283,
+        -1.008565872133694,
+        0.003113258674164595
+      ],
+      "selected_goal_world": [
+        -0.9739130000000001,
+        -1.0,
+        -8.673617379884035e-19
+      ],
+      "final_map": [
+        -1.0131294936169888,
+        -0.986449390238215,
+        -0.0028595614587815107
+      ],
+      "final_world": [
+        -1.0091404919060316,
+        -0.9775672813355686,
+        -0.001453992623507172
+      ],
+      "position_error_map_m": 0.048662909565005776,
+      "yaw_error_map_rad": 0.005972820132946106,
+      "position_error_world_m": 0.041763657079655306,
+      "yaw_error_world_rad": 0.0014539926235071711,
+      "stopped_and_released": true,
+      "controller": "docking_ready",
+      "scene_envelope": {
+        "clear": true,
+        "margin_m": 1.08,
+        "clearance_lower_bounds_m": {
+          "front_wall/front_wall_collision": 2.94703692954146,
+          "side_wall/side_wall_collision": 2.959265052895747,
+          "rear_wall/rear_wall_collision": 1.9760870000000001,
+          "back_wall/back_wall_collision": 1.9500000000000002,
+          "low_box/low_box_collision": 2.0371258798164322,
+          "pickup_pallet": 1.2470369295414598
+        },
+        "blockers": [],
+        "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+      },
+      "selected_tip_gap_m": null,
+      "final_command_zero": true,
+      "post_release_velocity_silent": true,
+      "target_source": "canonical Point B vehicle preplacement from historical carried offset; actual test is unloaded",
+      "actual_load": "unloaded",
+      "purpose": "B_vehicle_preplacement",
+      "frame_transform_used": [
+        0.0010122744426311787,
+        -0.005538680122384017,
+        0.003113258674164596
+      ],
+      "wall_seconds": 125.46581122299995,
+      "passed": true
+    }
+  ],
+  "calibration_history": [
+    {
+      "status": "verified_local_two_position_samples",
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "map_from_world": [
+        0.001373247428105047,
+        -0.003754831744831295,
+        0.0025722746971037535
+      ],
+      "samples": 2,
+      "baseline_m": 0.288457250498972,
+      "errors": [
+        {
+          "xy_m": 0.003998070776110641,
+          "yaw_rad": 0.0025722746971037526
+        },
+        {
+          "xy_m": 0.00470682264276705,
+          "yaw_rad": 0.0025722746971037526
+        }
+      ],
+      "global_localization_accuracy_verified": false,
+      "authorizes_motion": false
+    },
+    {
+      "status": "verified_local_two_position_samples",
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "map_from_world": [
+        0.0010122744426311787,
+        -0.005538680122384017,
+        0.003113258674164596
+      ],
+      "samples": 3,
+      "baseline_m": 0.29208974303132146,
+      "errors": [
+        {
+          "xy_m": 0.005630424233154735,
+          "yaw_rad": 0.003113258674164595
+        },
+        {
+          "xy_m": 0.0030973637757452767,
+          "yaw_rad": 0.002031290720042909
+        },
+        {
+          "xy_m": 0.003634856643133561,
+          "yaw_rad": 0.0010819645329751477
+        }
+      ],
+      "global_localization_accuracy_verified": false,
+      "authorizes_motion": false
+    },
+    {
+      "status": "verified_local_two_position_samples",
+      "session_id": "c9c95deb53434a6c9e2dfd01c24e5fa5",
+      "map_from_world": [
+        0.00010521560718441661,
+        -0.006729382720250676,
+        0.001983551121906697
+      ],
+      "samples": 4,
+      "baseline_m": 1.4049919294936046,
+      "errors": [
+        {
+          "xy_m": 0.0067302052063517035,
+          "yaw_rad": 0.001983551121906696
+        },
+        {
+          "xy_m": 0.003154749381963914,
+          "yaw_rad": 0.0031609982723008086
+        },
+        {
+          "xy_m": 0.002377030163291116,
+          "yaw_rad": 0.0022116720852330476
+        },
+        {
+          "xy_m": 0.006037194196081086,
+          "yaw_rad": 0.003389119957181036
+        }
+      ],
+      "global_localization_accuracy_verified": false,
+      "authorizes_motion": false
+    }
+  ],
+  "source_sha256": {
+    "src/mdp_keran/mdp_keran/planner_node.py": "5635dae8b8cbb26733becd278b9e489f335271c8f8529319b88dad56c4d739a9",
+    "src/mdp_keran/mdp_keran/geometry.py": "931d08268282f17da7a3a3f1c335d2e1949329523ab6d9357fbd719f6d4a1bbf",
+    "src/mdp_keran/mdp_keran/ros_utils.py": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+    "src/mdp_keran/mdp_keran/tracking.py": "0029e765720c933b910f861e5a9d66fb29b63c9b9611f77aacc20fb2478219e4",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+    "src/mdp_keran/mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "src/mdp_keran/mdp_keran/exploration_node.py": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+    "src/mdp_keran/mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57",
+    "src/mdp_keran/mdp_keran/candidate_selection.py": "3723eef23ece35c0c8e311ec20fadba82bd32d9f1cbb2144e6696de3f5f9e69c",
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": "d9727cd19bb0d91e8fdf2fdafe34a79109a121a6e68e2d8e01e9c08fbc1ce7b7",
+    "src/mdp_keran/mdp_keran/predocking.py": "6d820f49fa4b2f6df170ef50716dc26280128801dbaef5b7d8eba395b88eb2d7",
+    "src/mdp_keran/mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/mdp_keran/spatial_review.py": "2c7c1c2ed156495a3e6bba1a009224e9fac460cd75fc58072d4030dc4eeeaf3a",
+    "src/mdp_keran/mdp_keran/exploration.py": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+    "src/mdp_keran/mdp_keran/follower_node.py": "ca9496b1996fc206a251d4334876deee053f43126bcdb7a5ed3ad7d05e68bea3",
+    "src/mdp_keran/mdp_keran/fixture_node.py": "78f40ee4fa18e5c9adc862c10b427bbee53e5922b86447d5901e472043a887f0",
+    "src/mdp_keran/mdp_keran/scene_waypoints.py": "2ae4eb37434cbcadbf3e84fb68a2d894a728750be46623ffe93eb2b9f36a7508",
+    "src/mdp_keran/mdp_keran/docking_abort_node.py": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a"
+  },
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

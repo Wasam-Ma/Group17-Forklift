@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "frame_id": "map",
+  "frame_id": "world",
   "robot_reference_frame": "base_footprint",
-  "status": "provisional",
+  "status": "historical_world_candidates_not_accepted_navigation_goals",
+  "canonical_registry": "scene_waypoints.json",
+  "frame_resolution": "Keran adopts world for scene definitions; historical map-labelled visualization did not establish registration. Map checks require a checked current-session transform.",
   "selected_goal": null,
   "source_commit": "3ba6fa298aa2ef6d7e1377940ce4ba2c6af71b25",
   "map_alignment_verified": false,

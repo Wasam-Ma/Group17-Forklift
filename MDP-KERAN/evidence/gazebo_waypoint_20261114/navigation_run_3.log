@@ -1,0 +1,3803 @@
+[WARN] [1794604908.682744716] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604908.682781956] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010042757339394576, 0.002699623525466741, 0.3323095279902803)
+Diagnostic complete: rotate (-0.0032888861490184607, -0.0005640531787292629, 0.01833995206858744)
+Diagnostic complete: translate (-0.28860970659636176, -0.005797027140280025, 0.01833909744491603)
+Two-position local registration passed
+[INFO] [1794604957.861294186] [mdp_follower]: disabled
+[INFO] [1794604957.885572643] [mdp_planner]: planning: map changed
+[INFO] [1794604958.089193957] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604958.213318543] [mdp_planner]: waiting_for_approach_target
+[INFO] [1794604960.876537186] [mdp_planner]: planning: approach target changed
+[INFO] [1794604961.660687099] [mdp_planner]: success
+[INFO] [1794604961.665719348] [mdp_follower]: waiting_for_path
+[INFO] [1794604961.667703443] [mdp_follower]: no_path
+[INFO] [1794604961.712807463] [mdp_follower]: tracking
+[INFO] [1794604964.961307968] [mdp_planner]: planning: map changed
+[INFO] [1794604965.160400581] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604965.213772344] [mdp_follower]: no_path
+[INFO] [1794604965.646835607] [mdp_planner]: success
+[INFO] [1794604965.664920533] [mdp_follower]: tracking
+[INFO] [1794604967.220731805] [mdp_planner]: planning: off path
+[INFO] [1794604967.662994966] [mdp_planner]: success
+[INFO] [1794604969.972441732] [mdp_planner]: planning: map changed
+[INFO] [1794604970.197484212] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604970.213044097] [mdp_follower]: no_path
+[INFO] [1794604970.838158864] [mdp_planner]: success
+[INFO] [1794604970.863432548] [mdp_follower]: tracking
+[INFO] [1794604973.216500683] [mdp_planner]: planning: off path
+[INFO] [1794604973.749919913] [mdp_planner]: success
+[INFO] [1794604974.978308953] [mdp_planner]: planning: map changed
+[INFO] [1794604975.192336455] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604975.212584552] [mdp_follower]: no_path
+[INFO] [1794604975.821677529] [mdp_planner]: success
+[INFO] [1794604975.865687782] [mdp_follower]: tracking
+[INFO] [1794604979.967076105] [mdp_planner]: planning: map changed
+[INFO] [1794604980.159689907] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604980.165124170] [mdp_follower]: no_path
+[INFO] [1794604980.671400707] [mdp_planner]: success
+[INFO] [1794604980.714440055] [mdp_follower]: tracking
+[INFO] [1794604983.418688528] [mdp_follower]: aligning_goal
+[INFO] [1794604984.970482174] [mdp_planner]: planning: map changed
+[INFO] [1794604985.234281572] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604985.926787735] [mdp_planner]: success
+[INFO] [1794604985.931207864] [mdp_follower]: no_path
+[INFO] [1794604985.963564403] [mdp_follower]: arrival_stopping
+[INFO] [1794604986.768926932] [mdp_follower]: aligning_goal
+[INFO] [1794604988.465724800] [mdp_follower]: arrival_stopping
+[INFO] [1794604989.571729271] [mdp_follower]: stopped
+[INFO] [1794604989.572319810] [mdp_follower]: docking_ready
+[INFO] [1794604989.966154052] [mdp_planner]: planning: map changed
+[INFO] [1794604990.128903192] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604990.763715833] [mdp_planner]: success
+{
+  "stage": "navigate",
+  "error": null,
+  "session_id": "48ab720b631b433a828e7828374b846d",
+  "counts": {
+    "map": 15,
+    "scan": 493,
+    "odom": 1356,
+    "world": 8550,
+    "commands": 246
+  },
+  "frame_pairs": [
+    {
+      "session_id": "48ab720b631b433a828e7828374b846d",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.641291899233836e-18,
+        -2.5284143061410707e-36,
+        2.966084938077474e-19
+      ],
+      "world_stamp_ns": 10126000000,
+      "map_stamp_ns": 10118000000
+    },
+    {
+      "session_id": "48ab720b631b433a828e7828374b846d",
+      "world": [
+        -0.28860970659636176,
+        -0.005797027140280025,
+        0.01833909744491603
+      ],
+      "map": [
+        -0.2956419230291462,
+        -0.014174980833483012,
+        0.02003412442471017
+      ],
+      "world_stamp_ns": 28301000000,
+      "map_stamp_ns": 28280000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "48ab720b631b433a828e7828374b846d",
+    "map_from_world": [
+      -0.003521228575017417,
+      -0.003944380507956032,
+      0.0008475134898970705
+    ],
+    "samples": 2,
+    "baseline_m": 0.2886679203952236,
+    "errors": [
+      {
+        "xy_m": 0.005287455746298279,
+        "yaw_rad": 0.0008475134898970699
+      },
+      {
+        "xy_m": 0.00546898500257832,
+        "yaw_rad": 0.0008475134898970685
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": {
+    "initial_selected_goal_map": [
+      -0.0035212285750172434,
+      -0.003944380507956032,
+      0.0008475134898970707
+    ],
+    "selected_goal_map": [
+      -0.0035212285750172434,
+      -0.003944380507956032,
+      0.0008475134898970707
+    ],
+    "selected_goal_world": [
+      1.7358966166087543e-16,
+      -8.673617379884035e-19,
+      1.0842021724855044e-19
+    ],
+    "final_map": [
+      -0.02048353509250804,
+      -0.03427868050260481,
+      -0.060145136891757725
+    ],
+    "final_world": [
+      -0.02056684729486344,
+      -0.024795742818683707,
+      -0.06358659898359723
+    ],
+    "position_error_map_m": 0.03475470613540934,
+    "yaw_error_map_rad": 0.060992650381654794,
+    "position_error_world_m": 0.03221527695955047,
+    "yaw_error_world_rad": 0.06358659898359723,
+    "stopped_and_released": true,
+    "controller": "docking_ready",
+    "scene_envelope": {
+      "clear": true,
+      "margin_m": 1.08,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 2.95,
+        "side_wall/side_wall_collision": 2.95,
+        "rear_wall/rear_wall_collision": 2.5879355002170987,
+        "back_wall/back_wall_collision": 2.879149075937168,
+        "low_box/low_box_collision": 2.0359273071502333,
+        "pickup_pallet": 1.2499999999999998
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "selected_tip_gap_m": 0.35,
+    "final_command_zero": true,
+    "post_release_velocity_silent": true,
+    "target_source": "same-session Gazebo pallet ground truth; not autonomous pallet discovery",
+    "passed": true
+  },
+  "selected_goal_history": [
+    {
+      "stamp_ns": 30570000000,
+      "frame_id": "map",
+      "pose": [
+        -0.0035212285750172434,
+        -0.003944380507956032,
+        0.0008475134898970707
+      ]
+    }
+  ],
+  "command_receipts": [
+    {
+      "stamp_ns": 10121000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10191000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10251000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10313000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10354000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10391000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10418000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10445000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10506000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10545000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10609000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10677000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10753000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10829000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10905000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 10973000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11043000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11110000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11177000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11249000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11321000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11390000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11450000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11522000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11591000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11653000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11720000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11800000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11880000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 11962000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 12034000000,
+      "linear": 0.0,
+      "angular": 0.15
+    },
+    {
+      "stamp_ns": 12123000000,
+      "linear": 0.0,
+      "angular": 0.14899253934566414
+    },
+    {
+      "stamp_ns": 12209000000,
+      "linear": 0.0,
+      "angular": 0.13270211628570142
+    },
+    {
+      "stamp_ns": 12290000000,
+      "linear": 0.0,
+      "angular": 0.11926057922041161
+    },
+    {
+      "stamp_ns": 12370000000,
+      "linear": 0.0,
+      "angular": 0.10688079023730601
+    },
+    {
+      "stamp_ns": 12436000000,
+      "linear": 0.0,
+      "angular": 0.09903604689138643
+    },
+    {
+      "stamp_ns": 12511000000,
+      "linear": 0.0,
+      "angular": 0.08962345609085888
+    },
+    {
+      "stamp_ns": 12574000000,
+      "linear": 0.0,
+      "angular": 0.08251684618237203
+    },
+    {
+      "stamp_ns": 12635000000,
+      "linear": 0.0,
+      "angular": 0.0759686010895369
+    },
+    {
+      "stamp_ns": 12709000000,
+      "linear": 0.0,
+      "angular": 0.06953355521348788
+    },
+    {
+      "stamp_ns": 12771000000,
+      "linear": 0.0,
+      "angular": 0.06405268495392406
+    },
+    {
+      "stamp_ns": 12833000000,
+      "linear": 0.0,
+      "angular": 0.05967534969094639
+    },
+    {
+      "stamp_ns": 12899000000,
+      "linear": 0.0,
+      "angular": 0.05501780759460937
+    },
+    {
+      "stamp_ns": 12939000000,
+      "linear": 0.0,
+      "angular": 0.05179168550154136
+    },
+    {
+      "stamp_ns": 13004000000,
+      "linear": 0.0,
+      "angular": 0.048078383512023426
+    },
+    {
+      "stamp_ns": 13066000000,
+      "linear": 0.0,
+      "angular": 0.04450069867163251
+    },
+    {
+      "stamp_ns": 13146000000,
+      "linear": 0.0,
+      "angular": 0.04028361297585872
+    },
+    {
+      "stamp_ns": 13217000000,
+      "linear": 0.0,
+      "angular": 0.03658637824206941
+    },
+    {
+      "stamp_ns": 13296000000,
+      "linear": 0.0,
+      "angular": 0.032858114886570755
+    },
+    {
+      "stamp_ns": 13364000000,
+      "linear": 0.0,
+      "angular": 0.03015404266792989
+    },
+    {
+      "stamp_ns": 13425000000,
+      "linear": 0.0,
+      "angular": 0.028141211082530093
+    },
+    {
+      "stamp_ns": 13496000000,
+      "linear": 0.0,
+      "angular": 0.025680890628041953
+    },
+    {
+      "stamp_ns": 13552000000,
+      "linear": 0.0,
+      "angular": 0.024172190070878122
+    },
+    {
+      "stamp_ns": 13616000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 13683000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 13763000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 13829000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 13906000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 13963000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 14029000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 14106000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 14159000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 14232000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14287000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14341000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14416000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14485000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14547000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14618000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14690000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14754000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14825000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14892000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 14944000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15011000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15088000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15155000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15225000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15303000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15373000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15442000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15522000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15577000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15641000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15697000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15739000000,
+      "linear": 0.0,
+      "angular": -0.15
+    },
+    {
+      "stamp_ns": 15816000000,
+      "linear": 0.0,
+      "angular": -0.1493575233560618
+    },
+    {
+      "stamp_ns": 15891000000,
+      "linear": 0.0,
+      "angular": -0.13831140729166874
+    },
+    {
+      "stamp_ns": 15944000000,
+      "linear": 0.0,
+      "angular": -0.13226600958032717
+    },
+    {
+      "stamp_ns": 16020000000,
+      "linear": 0.0,
+      "angular": -0.12198995847667375
+    },
+    {
+      "stamp_ns": 16100000000,
+      "linear": 0.0,
+      "angular": -0.11261397361995786
+    },
+    {
+      "stamp_ns": 16165000000,
+      "linear": 0.0,
+      "angular": -0.10468351383590814
+    },
+    {
+      "stamp_ns": 16239000000,
+      "linear": 0.0,
+      "angular": -0.09695100054921828
+    },
+    {
+      "stamp_ns": 16313000000,
+      "linear": 0.0,
+      "angular": -0.09000832300043109
+    },
+    {
+      "stamp_ns": 16386000000,
+      "linear": 0.0,
+      "angular": -0.08344302183408593
+    },
+    {
+      "stamp_ns": 16449000000,
+      "linear": 0.0,
+      "angular": -0.07923587085691973
+    },
+    {
+      "stamp_ns": 16518000000,
+      "linear": 0.0,
+      "angular": -0.0734054342638805
+    },
+    {
+      "stamp_ns": 16582000000,
+      "linear": 0.0,
+      "angular": -0.06955727672359326
+    },
+    {
+      "stamp_ns": 16648000000,
+      "linear": 0.0,
+      "angular": -0.06466760242666163
+    },
+    {
+      "stamp_ns": 16724000000,
+      "linear": 0.0,
+      "angular": -0.06014973040711499
+    },
+    {
+      "stamp_ns": 16805000000,
+      "linear": 0.0,
+      "angular": -0.05516258786068131
+    },
+    {
+      "stamp_ns": 16869000000,
+      "linear": 0.0,
+      "angular": -0.05149387741679791
+    },
+    {
+      "stamp_ns": 16943000000,
+      "linear": 0.0,
+      "angular": -0.04771896927572069
+    },
+    {
+      "stamp_ns": 17011000000,
+      "linear": 0.0,
+      "angular": -0.0445709501686776
+    },
+    {
+      "stamp_ns": 17071000000,
+      "linear": 0.0,
+      "angular": -0.042355484941056516
+    },
+    {
+      "stamp_ns": 17131000000,
+      "linear": 0.0,
+      "angular": -0.039547944788716725
+    },
+    {
+      "stamp_ns": 17205000000,
+      "linear": 0.0,
+      "angular": -0.0366681091734294
+    },
+    {
+      "stamp_ns": 17262000000,
+      "linear": 0.0,
+      "angular": -0.03464224683765787
+    },
+    {
+      "stamp_ns": 17334000000,
+      "linear": 0.0,
+      "angular": -0.032527601777677315
+    },
+    {
+      "stamp_ns": 17407000000,
+      "linear": 0.0,
+      "angular": -0.030182290673100746
+    },
+    {
+      "stamp_ns": 17467000000,
+      "linear": 0.0,
+      "angular": -0.02844346496086229
+    },
+    {
+      "stamp_ns": 17543000000,
+      "linear": 0.0,
+      "angular": -0.026126370195947324
+    },
+    {
+      "stamp_ns": 17622000000,
+      "linear": 0.0,
+      "angular": -0.02422298824320634
+    },
+    {
+      "stamp_ns": 17682000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 17743000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 17819000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 17895000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 17960000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18025000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18111000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18179000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18237000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18333000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18658000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18717000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18784000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18840000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18913000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 18985000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19052000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19135000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19208000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19275000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19334000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19411000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19479000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19542000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19616000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19692000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19755000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19831000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19915000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 19980000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20057000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20131000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20207000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20280000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20340000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20410000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20480000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20541000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20617000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20682000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20750000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20829000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20887000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20946000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 20999000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21045000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21118000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21193000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21256000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21327000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21407000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21469000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21540000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21614000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21692000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21751000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21822000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21900000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 21952000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22025000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22102000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22172000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22245000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22312000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22376000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22432000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22510000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22578000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22643000000,
+      "linear": -0.05,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22720000000,
+      "linear": -0.04939956024202963,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22792000000,
+      "linear": -0.0476413727191054,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22853000000,
+      "linear": -0.04608010842564286,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22921000000,
+      "linear": -0.04462102801883991,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 22971000000,
+      "linear": -0.04349329284483196,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23046000000,
+      "linear": -0.041766017254287566,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23126000000,
+      "linear": -0.040100998708101826,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23205000000,
+      "linear": -0.03848974191159428,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23275000000,
+      "linear": -0.037097099113896956,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23347000000,
+      "linear": -0.03583114057377483,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23413000000,
+      "linear": -0.034589482514271463,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23483000000,
+      "linear": -0.03335555955970648,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23556000000,
+      "linear": -0.03209938941290105,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23610000000,
+      "linear": -0.031294530841831814,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23672000000,
+      "linear": -0.030444090955830297,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23731000000,
+      "linear": -0.029507203233386695,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23801000000,
+      "linear": -0.028554236645821143,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23859000000,
+      "linear": -0.02758592476141647,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 23927000000,
+      "linear": -0.02656154930295737,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24007000000,
+      "linear": -0.025611607962414573,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24072000000,
+      "linear": -0.02470443438750436,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24134000000,
+      "linear": -0.02387108362335158,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24208000000,
+      "linear": -0.023057107945246208,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24273000000,
+      "linear": -0.022350732915195154,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24335000000,
+      "linear": -0.021596110333788887,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24411000000,
+      "linear": -0.02073943993448557,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24478000000,
+      "linear": -0.02004007884289924,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24544000000,
+      "linear": -0.01946763772455118,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24628000000,
+      "linear": -0.018635542654338838,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24705000000,
+      "linear": -0.017875943412117262,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24770000000,
+      "linear": -0.017299836293335036,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24833000000,
+      "linear": -0.016715497301555082,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24908000000,
+      "linear": -0.016135992681831995,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 24970000000,
+      "linear": -0.015640744681409108,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25040000000,
+      "linear": -0.01511439614079324,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25112000000,
+      "linear": -0.014518986606708334,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25178000000,
+      "linear": -0.014028221611895791,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25253000000,
+      "linear": -0.013465229249901317,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25322000000,
+      "linear": -0.013038898079696215,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25398000000,
+      "linear": -0.012559865803037251,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25454000000,
+      "linear": -0.012161426646143558,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25524000000,
+      "linear": -0.011715820936464838,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25607000000,
+      "linear": -0.011286933165986363,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25672000000,
+      "linear": -0.010892672196249259,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25736000000,
+      "linear": -0.010530519030679364,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25812000000,
+      "linear": -0.01012898274922705,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25885000000,
+      "linear": -0.009822759105617834,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 25950000000,
+      "linear": -0.009446193631597516,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26018000000,
+      "linear": -0.009107902316103644,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26092000000,
+      "linear": -0.008765572238649655,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26140000000,
+      "linear": -0.008584199261056052,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26203000000,
+      "linear": -0.00828299087488124,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26258000000,
+      "linear": -0.008099443075424262,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26323000000,
+      "linear": -0.007798442021594326,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26378000000,
+      "linear": -0.007597962927339691,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26426000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26507000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26568000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26648000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26726000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26789000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26847000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26926000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 26976000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 30570000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 30906000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 30935000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 30965000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31006000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31037000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31081000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31109000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31137000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31175000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31208000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31234000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31259000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31284000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31311000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31330000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31351000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31378000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31405000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31419000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31442000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31472000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31512000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31533000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31571000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31604000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31629000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31662000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31701000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31728000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31759000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31794000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31819000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31857000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31892000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31920000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31942000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 31972000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32007000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32028000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32073000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32101000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32125000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32159000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32200000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32221000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32254000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32290000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32321000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32343000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32382000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32414000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32445000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32475000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32510000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32535000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32571000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32605000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32633000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32670000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32706000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32734000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32775000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32810000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32840000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32873000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 32912000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33047000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 33052000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 33375000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33409000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33432000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33465000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33502000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33523000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33554000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33599000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33620000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33647000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33690000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33717000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33733000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33761000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33798000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33820000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33838000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33864000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33889000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33908000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33925000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33956000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 33997000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34022000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34056000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34096000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34132000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34167000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34208000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34235000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34273000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34307000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34307000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 34581000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34615000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34648000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34687000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34722000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34752000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34792000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34830000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34867000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34908000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34929000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 34966000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35007000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35043000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35086000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35119000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35150000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35191000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35221000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35255000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35297000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35325000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35362000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35405000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35425000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35462000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35504000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35523000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35555000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35596000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35618000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35647000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35684000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35719000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35752000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35789000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35816000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35853000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35888000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35920000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35942000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 35980000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36010000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36039000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36082000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36119000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36123000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36282000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 36283000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 36665000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36701000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36719000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36754000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36799000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36831000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36868000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36907000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36926000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 36953000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37003000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37020000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37049000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37089000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37121000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37145000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37181000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37219000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37245000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37267000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37299000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37330000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37359000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37390000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37418000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37438000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37483000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37509000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37535000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37576000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37613000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37645000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37680000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37714000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37743000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37782000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37827000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37862000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37903000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37919000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37948000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 37988000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38017000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38041000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38082000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38111000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38139000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38173000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38179000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 38497000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38519000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38551000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38584000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38618000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38655000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38695000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38718000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38742000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38776000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38801000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38822000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38843000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38879000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38903000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38930000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38959000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 38990000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39017000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39052000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39100000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39120000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39153000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39192000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39226000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39231000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39379000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 39384000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 39855000000,
+      "linear": 0.07269335910980274,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39891000000,
+      "linear": 0.07262468840465192,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39923000000,
+      "linear": 0.07220805115526342,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39955000000,
+      "linear": 0.07165854803833642,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 39996000000,
+      "linear": 0.07089823212351563,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40031000000,
+      "linear": 0.0695763761114421,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40068000000,
+      "linear": 0.06833875902853252,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40107000000,
+      "linear": 0.06690112363964831,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40128000000,
+      "linear": 0.06482955558342178,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40164000000,
+      "linear": 0.06332801178644525,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40207000000,
+      "linear": 0.06187991758066391,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 40240000000,
+      "linear": 0.11835731818721648,
+      "angular": 0.29817434529469533
+    },
+    {
+      "stamp_ns": 40274000000,
+      "linear": 0.11821294363986383,
+      "angular": 0.3110329837637382
+    },
+    {
+      "stamp_ns": 40308000000,
+      "linear": 0.11806017201583398,
+      "angular": 0.32408973143571435
+    },
+    {
+      "stamp_ns": 40334000000,
+      "linear": 0.11785127577983695,
+      "angular": 0.3411437337813196
+    },
+    {
+      "stamp_ns": 40372000000,
+      "linear": 0.11769034704757979,
+      "angular": 0.3537278798058861
+    },
+    {
+      "stamp_ns": 40410000000,
+      "linear": 0.11752525365572998,
+      "angular": 0.3661941741925396
+    },
+    {
+      "stamp_ns": 40439000000,
+      "linear": 0.1172974572905606,
+      "angular": 0.3827380310025902
+    },
+    {
+      "stamp_ns": 40479000000,
+      "linear": 0.11712158185156342,
+      "angular": 0.3950442791739125
+    },
+    {
+      "stamp_ns": 40513000000,
+      "linear": 0.1169467569234853,
+      "angular": 0.40691409554191543
+    },
+    {
+      "stamp_ns": 40544000000,
+      "linear": 0.11671719432822862,
+      "angular": 0.42200203314448775
+    },
+    {
+      "stamp_ns": 40584000000,
+      "linear": 0.11638369195168026,
+      "angular": 0.4430230470706256
+    },
+    {
+      "stamp_ns": 40615000000,
+      "linear": 0.11638369195168026,
+      "angular": 0.4430230470706256
+    },
+    {
+      "stamp_ns": 40646000000,
+      "linear": 0.11616999707381263,
+      "angular": 0.45599318857770477
+    },
+    {
+      "stamp_ns": 40689000000,
+      "linear": 0.11591630248711239,
+      "angular": 0.47093724171241574
+    },
+    {
+      "stamp_ns": 40722000000,
+      "linear": 0.11572736744609163,
+      "angular": 0.4817722102080821
+    },
+    {
+      "stamp_ns": 40749000000,
+      "linear": 0.11572736744609163,
+      "angular": 0.4817722102080821
+    },
+    {
+      "stamp_ns": 40789000000,
+      "linear": 0.11546390104377072,
+      "angular": 0.496496027874177
+    },
+    {
+      "stamp_ns": 40821000000,
+      "linear": 0.11546390104377072,
+      "angular": 0.496496027874177
+    },
+    {
+      "stamp_ns": 40848000000,
+      "linear": 0.11530287331033204,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 40886000000,
+      "linear": 0.11271763037141867,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 40907000000,
+      "linear": 0.11271763037141867,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 40926000000,
+      "linear": 0.10926391620225616,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 40963000000,
+      "linear": 0.10673130743742934,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41003000000,
+      "linear": 0.1042863719989218,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41027000000,
+      "linear": 0.10111819998406675,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41064000000,
+      "linear": 0.09884790894350386,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41100000000,
+      "linear": 0.09663233511568592,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41132000000,
+      "linear": 0.09375794657613738,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41157000000,
+      "linear": 0.09167490594386486,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41196000000,
+      "linear": 0.08988029203449627,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41222000000,
+      "linear": 0.08727774216990647,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41251000000,
+      "linear": 0.08539531342051704,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41292000000,
+      "linear": 0.08356796799218993,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41330000000,
+      "linear": 0.08118573880767056,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41365000000,
+      "linear": 0.079442776761744,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 41405000000,
+      "linear": 0.07775261495395219,
+      "angular": 0.4959134007520138
+    },
+    {
+      "stamp_ns": 41427000000,
+      "linear": 0.07555063021941928,
+      "angular": 0.48380586636104905
+    },
+    {
+      "stamp_ns": 41453000000,
+      "linear": 0.073945508916283,
+      "angular": 0.4735858664264425
+    },
+    {
+      "stamp_ns": 41478000000,
+      "linear": 0.073945508916283,
+      "angular": 0.4735858664264425
+    },
+    {
+      "stamp_ns": 41503000000,
+      "linear": 0.07239949211669026,
+      "angular": 0.462172144410165
+    },
+    {
+      "stamp_ns": 41519000000,
+      "linear": 0.07239949211669026,
+      "angular": 0.462172144410165
+    },
+    {
+      "stamp_ns": 41534000000,
+      "linear": 0.07036310739009205,
+      "angular": 0.4454385506998626
+    },
+    {
+      "stamp_ns": 41555000000,
+      "linear": 0.0688736535224324,
+      "angular": 0.43175028764901296
+    },
+    {
+      "stamp_ns": 41582000000,
+      "linear": 0.06742560695885452,
+      "angular": 0.41793710697394043
+    },
+    {
+      "stamp_ns": 41611000000,
+      "linear": 0.06742560695885452,
+      "angular": 0.41793710697394043
+    },
+    {
+      "stamp_ns": 41631000000,
+      "linear": 0.06551736441064411,
+      "angular": 0.40028153868210414
+    },
+    {
+      "stamp_ns": 41660000000,
+      "linear": 0.08134973443640015,
+      "angular": 0.20464408973377982
+    },
+    {
+      "stamp_ns": 41697000000,
+      "linear": 0.07985948582365768,
+      "angular": 0.18677266956757688
+    },
+    {
+      "stamp_ns": 41720000000,
+      "linear": 0.07755319212672665,
+      "angular": 0.1644380588570507
+    },
+    {
+      "stamp_ns": 41758000000,
+      "linear": 0.07574707364381295,
+      "angular": 0.14842235505386642
+    },
+    {
+      "stamp_ns": 41802000000,
+      "linear": 0.07396217887225079,
+      "angular": 0.13286430452977704
+    },
+    {
+      "stamp_ns": 41820000000,
+      "linear": 0.0716192587406921,
+      "angular": 0.11280055928329315
+    },
+    {
+      "stamp_ns": 41854000000,
+      "linear": 0.06992124768491019,
+      "angular": 0.09823478084864408
+    },
+    {
+      "stamp_ns": 41896000000,
+      "linear": 0.06826138715166155,
+      "angular": 0.08411332427118359
+    },
+    {
+      "stamp_ns": 41920000000,
+      "linear": 0.06826138715166155,
+      "angular": 0.08411332427118359
+    },
+    {
+      "stamp_ns": 41948000000,
+      "linear": 0.06608244848815019,
+      "angular": 0.06607388219972433
+    },
+    {
+      "stamp_ns": 41980000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42011000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42038000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42079000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42111000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42148000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42175000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42211000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42237000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42276000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42310000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42340000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42374000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42408000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42429000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42465000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42468000000,
+      "linear": 0.0,
+      "angular": 0.5
+    },
+    {
+      "stamp_ns": 42571000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 42595000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 42595000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 42910000000,
+      "linear": 0.06357223007207113,
+      "angular": -0.3870472843825551
+    },
+    {
+      "stamp_ns": 42936000000,
+      "linear": 0.06337929893609874,
+      "angular": -0.41131128437261
+    },
+    {
+      "stamp_ns": 42969000000,
+      "linear": 0.06309110812761515,
+      "angular": -0.42949143774275184
+    },
+    {
+      "stamp_ns": 43007000000,
+      "linear": 0.06259757506942286,
+      "angular": -0.44832603067904403
+    },
+    {
+      "stamp_ns": 43038000000,
+      "linear": 0.11762075469772253,
+      "angular": 0.3590349092885096
+    },
+    {
+      "stamp_ns": 43079000000,
+      "linear": 0.11777887871456769,
+      "angular": 0.3468607647247698
+    },
+    {
+      "stamp_ns": 43110000000,
+      "linear": 0.11792823231788474,
+      "angular": 0.33496098547476477
+    },
+    {
+      "stamp_ns": 43148000000,
+      "linear": 0.11812526762526315,
+      "angular": 0.3185910365254377
+    },
+    {
+      "stamp_ns": 43182000000,
+      "linear": 0.10981144568563123,
+      "angular": 0.3730458608604961
+    },
+    {
+      "stamp_ns": 43218000000,
+      "linear": 0.10981144568563123,
+      "angular": 0.3730458608604961
+    },
+    {
+      "stamp_ns": 43246000000,
+      "linear": 0.10736963729733671,
+      "angular": 0.3585292676010991
+    },
+    {
+      "stamp_ns": 43288000000,
+      "linear": 0.10299426498009172,
+      "angular": 0.33621696338998447
+    },
+    {
+      "stamp_ns": 43313000000,
+      "linear": 0.10299426498009172,
+      "angular": 0.33621696338998447
+    },
+    {
+      "stamp_ns": 43346000000,
+      "linear": 0.09988118357339446,
+      "angular": 0.3213671573275924
+    },
+    {
+      "stamp_ns": 43378000000,
+      "linear": 0.09758772066763192,
+      "angular": 0.31078850975708994
+    },
+    {
+      "stamp_ns": 43421000000,
+      "linear": 0.09240301402102992,
+      "angular": 0.2876272219294
+    },
+    {
+      "stamp_ns": 43449000000,
+      "linear": 0.09240301402102992,
+      "angular": 0.2876272219294
+    },
+    {
+      "stamp_ns": 43485000000,
+      "linear": 0.08815844967123498,
+      "angular": 0.26902594422033366
+    },
+    {
+      "stamp_ns": 43518000000,
+      "linear": 0.08815844967123498,
+      "angular": 0.26902594422033366
+    },
+    {
+      "stamp_ns": 43545000000,
+      "linear": 0.0854367369638222,
+      "angular": 0.25742124519590875
+    },
+    {
+      "stamp_ns": 43580000000,
+      "linear": 0.08145509646111747,
+      "angular": 0.24111313096781975
+    },
+    {
+      "stamp_ns": 43611000000,
+      "linear": 0.08145509646111747,
+      "angular": 0.24111313096781975
+    },
+    {
+      "stamp_ns": 43639000000,
+      "linear": 0.07891458324195776,
+      "angular": 0.23080730216864265
+    },
+    {
+      "stamp_ns": 43676000000,
+      "linear": 0.07688395492871271,
+      "angular": 0.22390095334398744
+    },
+    {
+      "stamp_ns": 43707000000,
+      "linear": 0.07505529518715207,
+      "angular": 0.21676472935446772
+    },
+    {
+      "stamp_ns": 43735000000,
+      "linear": 0.07268765766230965,
+      "angular": 0.20767819352380462
+    },
+    {
+      "stamp_ns": 43769000000,
+      "linear": 0.07095808933822592,
+      "angular": 0.20110079549126306
+    },
+    {
+      "stamp_ns": 43808000000,
+      "linear": 0.06926181771686939,
+      "angular": 0.19477166770279727
+    },
+    {
+      "stamp_ns": 43835000000,
+      "linear": 0.06704953995872401,
+      "angular": 0.18657778225542074
+    },
+    {
+      "stamp_ns": 43873000000,
+      "linear": 0.06544433305758168,
+      "angular": 0.18065286348008416
+    },
+    {
+      "stamp_ns": 43912000000,
+      "linear": 0.06387101529740323,
+      "angular": 0.1749743041103233
+    },
+    {
+      "stamp_ns": 43923000000,
+      "linear": 0.0618202362401973,
+      "angular": 0.16761498104959122
+    },
+    {
+      "stamp_ns": 43944000000,
+      "linear": 0.0618202362401973,
+      "angular": 0.16761498104959122
+    },
+    {
+      "stamp_ns": 43984000000,
+      "linear": 0.05889198908629579,
+      "angular": 0.15730857954427654
+    },
+    {
+      "stamp_ns": 44012000000,
+      "linear": 0.05889198908629579,
+      "angular": 0.15730857954427654
+    },
+    {
+      "stamp_ns": 44029000000,
+      "linear": 0.05701438988591734,
+      "angular": 0.15070041299587297
+    },
+    {
+      "stamp_ns": 44053000000,
+      "linear": 0.055637196438133536,
+      "angular": 0.1459271437337479
+    },
+    {
+      "stamp_ns": 44090000000,
+      "linear": 0.05431035112094072,
+      "angular": 0.14146517475251827
+    },
+    {
+      "stamp_ns": 44114000000,
+      "linear": 0.05431035112094072,
+      "angular": 0.14146517475251827
+    },
+    {
+      "stamp_ns": 44144000000,
+      "linear": 0.05257490551596441,
+      "angular": 0.13565339168986745
+    },
+    {
+      "stamp_ns": 44182000000,
+      "linear": 0.05707804718364136,
+      "angular": 0.005643290803520462
+    },
+    {
+      "stamp_ns": 44220000000,
+      "linear": 0.05529977352691381,
+      "angular": -0.003574852778793214
+    },
+    {
+      "stamp_ns": 44243000000,
+      "linear": 0.05529977352691381,
+      "angular": -0.003574852778793214
+    },
+    {
+      "stamp_ns": 44290000000,
+      "linear": 0.05262943307840077,
+      "angular": -0.015200465652301176
+    },
+    {
+      "stamp_ns": 44317000000,
+      "linear": 0.05262943307840077,
+      "angular": -0.015200465652301176
+    },
+    {
+      "stamp_ns": 44340000000,
+      "linear": 0.05090091582586731,
+      "angular": -0.021459385841316594
+    },
+    {
+      "stamp_ns": 44374000000,
+      "linear": 0.04963662157416235,
+      "angular": -0.025324025412670405
+    },
+    {
+      "stamp_ns": 44410000000,
+      "linear": 0.048413985397370636,
+      "angular": -0.028488381440750367
+    },
+    {
+      "stamp_ns": 44436000000,
+      "linear": 0.04682472832922675,
+      "angular": -0.031501414318238656
+    },
+    {
+      "stamp_ns": 44479000000,
+      "linear": 0.04567524242889524,
+      "angular": -0.032877892770408555
+    },
+    {
+      "stamp_ns": 44511000000,
+      "linear": 0.04455156151009239,
+      "angular": -0.03346168142109993
+    },
+    {
+      "stamp_ns": 44534000000,
+      "linear": 0.04308146885961374,
+      "angular": -0.03299885142941053
+    },
+    {
+      "stamp_ns": 44564000000,
+      "linear": 0.042024760068159944,
+      "angular": -0.03200790583712796
+    },
+    {
+      "stamp_ns": 44605000000,
+      "linear": 0.04066399695247584,
+      "angular": -0.03070005954254278
+    },
+    {
+      "stamp_ns": 44625000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44649000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44679000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44713000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44737000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44775000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44806000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44835000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44867000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44907000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44927000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 44962000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45005000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45030000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45074000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45111000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45144000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45188000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45220000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45251000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45295000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45329000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45357000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45398000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45430000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45469000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45505000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45540000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45578000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45619000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45640000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45678000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45681000000,
+      "linear": 0.0,
+      "angular": -0.5
+    },
+    {
+      "stamp_ns": 45846000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46293000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46313000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46339000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46364000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46400000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46420000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46443000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46476000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46501000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46525000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46552000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46597000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46620000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46645000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46669000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46708000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 46755000000,
+      "linear": 0.0,
+      "angular": 0.20062843742080264
+    },
+    {
+      "stamp_ns": 46784000000,
+      "linear": 0.0,
+      "angular": 0.20062843742080264
+    },
+    {
+      "stamp_ns": 46811000000,
+      "linear": 0.0,
+      "angular": 0.22811443741496823
+    },
+    {
+      "stamp_ns": 46835000000,
+      "linear": 0.0,
+      "angular": 0.238374437410682
+    },
+    {
+      "stamp_ns": 46873000000,
+      "linear": 0.0,
+      "angular": 0.24781543740642722
+    },
+    {
+      "stamp_ns": 46902000000,
+      "linear": 0.0,
+      "angular": 0.2564464374021354
+    },
+    {
+      "stamp_ns": 46929000000,
+      "linear": 0.0,
+      "angular": 0.2667064373964741
+    },
+    {
+      "stamp_ns": 46964000000,
+      "linear": 0.0,
+      "angular": 0.2734564373924245
+    },
+    {
+      "stamp_ns": 47004000000,
+      "linear": 0.0,
+      "angular": 0.2793964373882751
+    },
+    {
+      "stamp_ns": 47031000000,
+      "linear": 0.0,
+      "angular": 0.2860204373829508
+    },
+    {
+      "stamp_ns": 47056000000,
+      "linear": 0.0,
+      "angular": 0.2900704373789104
+    },
+    {
+      "stamp_ns": 47101000000,
+      "linear": 0.0,
+      "angular": 0.29333743737506646
+    },
+    {
+      "stamp_ns": 47120000000,
+      "linear": 0.0,
+      "angular": 0.29333743737506646
+    },
+    {
+      "stamp_ns": 47154000000,
+      "linear": 0.0,
+      "angular": 0.29773843736570516
+    },
+    {
+      "stamp_ns": 47192000000,
+      "linear": 0.0,
+      "angular": 0.29826943736167144
+    },
+    {
+      "stamp_ns": 47221000000,
+      "linear": 0.0,
+      "angular": 0.2977654373682426
+    },
+    {
+      "stamp_ns": 47252000000,
+      "linear": 0.0,
+      "angular": 0.2964244373746993
+    },
+    {
+      "stamp_ns": 47282000000,
+      "linear": 0.0,
+      "angular": 0.3131104373810166
+    },
+    {
+      "stamp_ns": 47309000000,
+      "linear": 0.0,
+      "angular": 0.3131104373810166
+    },
+    {
+      "stamp_ns": 47339000000,
+      "linear": 0.0,
+      "angular": 0.3089704373894356
+    },
+    {
+      "stamp_ns": 47372000000,
+      "linear": 0.0,
+      "angular": 0.30499243739579845
+    },
+    {
+      "stamp_ns": 47403000000,
+      "linear": 0.0,
+      "angular": 0.30012343740208186
+    },
+    {
+      "stamp_ns": 47427000000,
+      "linear": 0.0,
+      "angular": 0.2923834374104737
+    },
+    {
+      "stamp_ns": 47458000000,
+      "linear": 0.0,
+      "angular": 0.2856154374167889
+    },
+    {
+      "stamp_ns": 47502000000,
+      "linear": 0.0,
+      "angular": 0.27805543742312866
+    },
+    {
+      "stamp_ns": 47529000000,
+      "linear": 0.0,
+      "angular": 0.26669743743153335
+    },
+    {
+      "stamp_ns": 47571000000,
+      "linear": 0.0,
+      "angular": 0.25723843743788033
+    },
+    {
+      "stamp_ns": 47604000000,
+      "linear": 0.0,
+      "angular": 0.24338743744627198
+    },
+    {
+      "stamp_ns": 47630000000,
+      "linear": 0.0,
+      "angular": 0.23204743745263054
+    },
+    {
+      "stamp_ns": 47673000000,
+      "linear": 0.0,
+      "angular": 0.21989743745894755
+    },
+    {
+      "stamp_ns": 47709000000,
+      "linear": 0.0,
+      "angular": 0.20736687584223878
+    },
+    {
+      "stamp_ns": 47731000000,
+      "linear": 0.0,
+      "angular": 0.19139386035245054
+    },
+    {
+      "stamp_ns": 47763000000,
+      "linear": 0.0,
+      "angular": 0.20519639873490586
+    },
+    {
+      "stamp_ns": 47798000000,
+      "linear": 0.0,
+      "angular": 0.19449193711736454
+    },
+    {
+      "stamp_ns": 47827000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 47858000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 47897000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 47926000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 47957000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 47995000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48033000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48060000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48104000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48130000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48173000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48208000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48245000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48277000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48311000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48341000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48385000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48419000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48458000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48499000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48535000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48568000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48609000000,
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "stamp_ns": 48609000000,
+      "linear": 0.0,
+      "angular": 0.0
+    }
+  ],
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

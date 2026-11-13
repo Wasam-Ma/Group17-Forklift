@@ -1,0 +1,78 @@
+[WARN] [1794604391.904402226] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604391.904468191] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010060926557541533, 0.002705879774163774, 0.33255333083572763)
+Diagnostic complete: rotate (-0.003289141725731154, -0.0005642748255319722, 0.01908839472093356)
+Diagnostic complete: translate (-0.289012062073299, -0.00601855332531245, 0.019087650199996673)
+Two-position local registration passed
+{
+  "stage": "calibrate",
+  "error": null,
+  "session_id": "95f88e24f39f4009a5466e25fbc4f4c5",
+  "counts": {
+    "map": 8,
+    "scan": 283,
+    "odom": 795,
+    "world": 4805,
+    "commands": 246
+  },
+  "frame_pairs": [
+    {
+      "session_id": "95f88e24f39f4009a5466e25fbc4f4c5",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.688618930079892e-18,
+        -2.547505068658011e-36,
+        2.705137535870891e-19
+      ],
+      "world_stamp_ns": 9804000000,
+      "map_stamp_ns": 9799000000
+    },
+    {
+      "session_id": "95f88e24f39f4009a5466e25fbc4f4c5",
+      "world": [
+        -0.289012062073299,
+        -0.00601855332531245,
+        0.019087650199996673
+      ],
+      "map": [
+        -0.28625261462494395,
+        -0.01311976088050722,
+        0.01748752455637687
+      ],
+      "world_stamp_ns": 28176000000,
+      "map_stamp_ns": 28169000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "95f88e24f39f4009a5466e25fbc4f4c5",
+    "map_from_world": [
+      0.0013843539461479539,
+      -0.0037818353373224515,
+      -0.0008000628218099017
+    ],
+    "samples": 2,
+    "baseline_m": 0.2890747221878628,
+    "errors": [
+      {
+        "xy_m": 0.0040272464993884125,
+        "yaw_rad": 0.0008000628218099023
+      },
+      {
+        "xy_m": 0.003809286920750061,
+        "yaw_rad": 0.0008000628218099021
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": null,
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

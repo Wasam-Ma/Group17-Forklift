@@ -35,5 +35,5 @@ def generate_launch_description():
         DeclareLaunchArgument('footprint_profile',default_value='unloaded',choices=['unloaded','loaded']),
         DeclareLaunchArgument('robot_radius',default_value='',description='Optional larger radius; profile minimum is enforced'),
         DeclareLaunchArgument('allow_unknown',default_value='false'),
-        DeclareLaunchArgument('enabled',default_value='true'),
+        DeclareLaunchArgument('enabled',default_value='false'),
         OpaqueFunction(function=launch_nodes)])

@@ -1,0 +1,205 @@
+[WARN] [1794604655.929613036] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604655.929653352] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010010528729430942, 0.0026884826803124, 0.3318456369107745)
+Diagnostic complete: rotate (-0.003289050369680621, -0.0005642255882735186, 0.017789847413187666)
+Diagnostic complete: translate (-0.28885830860948136, -0.0056446068293683795, 0.017788945358688902)
+Two-position local registration passed
+[INFO] [1794604705.712299165] [mdp_follower]: disabled
+[INFO] [1794604705.731620551] [mdp_planner]: planning: map changed
+[INFO] [1794604705.926200600] [mdp_planner]: Map 119x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604706.094255914] [mdp_planner]: waiting_for_approach_target
+[INFO] [1794604708.725918676] [mdp_planner]: planning: approach target changed
+[INFO] [1794604709.521503206] [mdp_planner]: success
+[INFO] [1794604709.525646854] [mdp_follower]: waiting_for_path
+[INFO] [1794604709.529519072] [mdp_follower]: no_path
+[INFO] [1794604709.565230774] [mdp_follower]: tracking
+[INFO] [1794604712.407663366] [mdp_planner]: planning: map changed
+[INFO] [1794604712.672291920] [mdp_planner]: Map 119x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604713.174394789] [mdp_planner]: success
+[INFO] [1794604713.177885920] [mdp_follower]: stale_input
+[INFO] [1794604713.217459591] [mdp_follower]: tracking
+[INFO] [1794604717.417798427] [mdp_planner]: planning: map changed
+[INFO] [1794604717.610899475] [mdp_planner]: Map 119x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604718.105792089] [mdp_planner]: success
+[INFO] [1794604718.114749104] [mdp_follower]: stale_input
+[INFO] [1794604718.170946971] [mdp_follower]: tracking
+[INFO] [1794604718.594947257] [mdp_planner]: planning: off path
+[INFO] [1794604719.106412745] [mdp_planner]: success
+[INFO] [1794604722.424840509] [mdp_planner]: planning: map changed
+[INFO] [1794604722.610378764] [mdp_planner]: Map 119x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604723.096623263] [mdp_planner]: success
+[INFO] [1794604723.098808009] [mdp_follower]: stale_input
+[INFO] [1794604723.116780046] [mdp_follower]: tracking
+[INFO] [1794604727.424885470] [mdp_planner]: planning: map changed
+[INFO] [1794604727.685009190] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604728.224171504] [mdp_planner]: success
+[INFO] [1794604728.230085268] [mdp_follower]: stale_input
+[INFO] [1794604728.269866555] [mdp_follower]: tracking
+[INFO] [1794604732.425285959] [mdp_planner]: planning: map changed
+[INFO] [1794604732.622457339] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604733.189272401] [mdp_planner]: success
+[INFO] [1794604733.192480922] [mdp_follower]: stale_input
+[INFO] [1794604733.218169660] [mdp_follower]: aligning_goal
+[INFO] [1794604733.318343117] [mdp_follower]: tracking
+[INFO] [1794604733.464194639] [mdp_follower]: aligning_goal
+[INFO] [1794604733.915485550] [mdp_follower]: tracking
+[INFO] [1794604734.266130913] [mdp_follower]: aligning_goal
+[INFO] [1794604735.871926469] [mdp_follower]: tracking
+[INFO] [1794604737.419290630] [mdp_planner]: planning: map changed
+[INFO] [1794604737.657003742] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604738.251893377] [mdp_planner]: success
+[INFO] [1794604738.255792595] [mdp_follower]: stale_input
+[INFO] [1794604738.266463919] [mdp_follower]: tracking
+[INFO] [1794604739.323670611] [mdp_follower]: aligning_goal
+[INFO] [1794604742.416964083] [mdp_planner]: planning: map changed
+[INFO] [1794604742.674869319] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604743.249198269] [mdp_planner]: success
+[INFO] [1794604743.252784339] [mdp_follower]: stale_input
+[INFO] [1794604743.282731867] [mdp_follower]: tracking
+[INFO] [1794604747.427664833] [mdp_planner]: planning: map changed
+[INFO] [1794604747.656539554] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604748.171376052] [mdp_planner]: success
+[INFO] [1794604748.176838086] [mdp_follower]: stale_input
+[INFO] [1794604748.220239515] [mdp_follower]: tracking
+[INFO] [1794604752.427301781] [mdp_planner]: planning: map changed
+[INFO] [1794604752.617395857] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604753.104700025] [mdp_planner]: success
+[INFO] [1794604755.095215342] [mdp_planner]: planning: off path
+[INFO] [1794604755.819613739] [mdp_planner]: success
+[INFO] [1794604755.823571896] [mdp_follower]: stale_input
+[INFO] [1794604755.866404374] [mdp_follower]: tracking
+[INFO] [1794604756.094520673] [mdp_planner]: planning: off path
+[INFO] [1794604756.569045411] [mdp_planner]: success
+[INFO] [1794604757.433344478] [mdp_planner]: planning: map changed
+[INFO] [1794604757.633533074] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604758.177773076] [mdp_planner]: success
+[INFO] [1794604758.183422913] [mdp_follower]: stale_input
+[INFO] [1794604758.214627864] [mdp_follower]: tracking
+[INFO] [1794604762.431371135] [mdp_planner]: planning: map changed
+[INFO] [1794604762.620741374] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604763.118464708] [mdp_planner]: success
+[INFO] [1794604763.120473383] [mdp_follower]: stale_input
+[INFO] [1794604763.168512391] [mdp_follower]: tracking
+[INFO] [1794604767.449046428] [mdp_planner]: planning: map changed
+[INFO] [1794604767.737374615] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604768.355749552] [mdp_planner]: success
+[INFO] [1794604768.359686169] [mdp_follower]: stale_input
+[INFO] [1794604768.372652233] [mdp_follower]: aligning_goal
+[INFO] [1794604769.765041117] [mdp_follower]: arrival_stopping
+[INFO] [1794604770.970124930] [mdp_follower]: stopped
+[INFO] [1794604770.970724096] [mdp_follower]: docking_ready
+{
+  "stage": "navigate",
+  "error": null,
+  "session_id": "aee62d8d6ac64ef0abde8f7f568831df",
+  "counts": {
+    "map": 21,
+    "scan": 687,
+    "odom": 1877,
+    "world": 12261,
+    "commands": 251
+  },
+  "frame_pairs": [
+    {
+      "session_id": "aee62d8d6ac64ef0abde8f7f568831df",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.497025413740628e-18,
+        -1.9595492905506404e-36,
+        3.2466800819142573e-19
+      ],
+      "world_stamp_ns": 9481000000,
+      "map_stamp_ns": 9460000000
+    },
+    {
+      "session_id": "aee62d8d6ac64ef0abde8f7f568831df",
+      "world": [
+        -0.28885830860948136,
+        -0.0056446068293683795,
+        0.017788945358688902
+      ],
+      "map": [
+        -0.2859417487989948,
+        -0.023633097073692936,
+        0.019353360289295313
+      ],
+      "world_stamp_ns": 27684000000,
+      "map_stamp_ns": 27659000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "aee62d8d6ac64ef0abde8f7f568831df",
+    "map_from_world": [
+      0.001453687915951446,
+      -0.008768301542560307,
+      0.0007822074653032061
+    ],
+    "samples": 2,
+    "baseline_m": 0.2889134542367117,
+    "errors": [
+      {
+        "xy_m": 0.008887987426760273,
+        "yaw_rad": 0.0007822074653032054
+      },
+      {
+        "xy_m": 0.009111709555830733,
+        "yaw_rad": 0.0007822074653032057
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": {
+    "selected_goal_map": [
+      0.0014536879159516847,
+      -0.008768301542560307,
+      0.0007822074653032062
+    ],
+    "selected_goal_world": [
+      2.3878282299572354e-16,
+      0.0,
+      1.0842021724855044e-19
+    ],
+    "final_map": [
+      -0.08176658882334688,
+      0.0029251655724560205,
+      -0.07720158298314887
+    ],
+    "final_world": [
+      -0.08215293339290558,
+      0.009760218309745387,
+      -0.08702912522858655
+    ],
+    "position_error_map_m": 0.08403779883918548,
+    "yaw_error_map_rad": 0.07798379044845209,
+    "position_error_world_m": 0.08273068551941963,
+    "yaw_error_world_rad": 0.08702912522858655,
+    "stopped_and_released": true,
+    "controller": "docking_ready",
+    "scene_envelope": {
+      "clear": true,
+      "margin_m": 1.08,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 2.9499999999999997,
+        "side_wall/side_wall_collision": 2.95,
+        "rear_wall/rear_wall_collision": 2.591951368729753,
+        "back_wall/back_wall_collision": 2.890381121138705,
+        "low_box/low_box_collision": 2.0359273071502333,
+        "pickup_pallet": 1.2499999999999998
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "target_source": "same-session Gazebo pallet ground truth; not autonomous pallet discovery",
+    "passed": false
+  },
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

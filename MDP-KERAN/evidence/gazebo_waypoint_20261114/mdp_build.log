@@ -1,0 +1,11 @@
+Starting >>> mdp_keran
+--- stderr: mdp_keran
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< mdp_keran [3.98s]
+
+Summary: 1 package finished [4.57s]
+  1 package had stderr output: mdp_keran

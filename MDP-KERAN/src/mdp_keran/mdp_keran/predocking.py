@@ -3,6 +3,7 @@ import math
 from .core import Config, MDPPlanner
 from .astar import AStarPlanner
 from .map_adapter import prepare_grid
+from .geometry import compose, pose3
 
 
 def rectangle_distance(point, pose, size):
@@ -79,18 +80,28 @@ def camera_review(profile, candidate):
     return results
 
 
-def review_candidates(profile, source, start=None):
+def review_candidates(profile, source, start=None, calibration=None, session_id=None):
     """Evaluate both candidates against the same grid and inflation as ROS."""
     grid,factor=prepare_grid(source,profile['max_cells'],allow_unknown=profile['allow_unknown'])
     radius=profile['robot_radius_m']+grid.resolution/math.sqrt(2)
     cfg=Config(robot_radius=radius,tolerance=1e-4)
     engine=MDPPlanner(grid,cfg)
+    frame=profile['frame_id']
+    if frame not in ('world','map'):
+        raise ValueError('Candidate frame must be world or map')
+    transform=None
+    if frame=='world' and calibration is not None:
+        if (calibration.get('status')!='verified_local_two_position_samples' or
+                not session_id or calibration.get('session_id')!=session_id):
+            raise ValueError('A checked transform from the current map session is required')
+        transform=pose3(calibration['map_from_world'])
     report=dict(frame_id=profile['frame_id'],map_alignment_verified=profile['map_alignment_verified'],
                 source_shape=[source.width,source.height],source_resolution_m=source.resolution,
                 source_unknown_cells=sum(v==-1 for row in source.rows for v in row),
                 pooling_factor=factor,planning_shape=[grid.width,grid.height],
                 planning_resolution_m=grid.resolution,effective_radius_m=radius,
                 usable_center_cells=len(engine.states),start_pose_supplied=start is not None,
+                start_pose_frame='map',map_frame='map',frame_transform_supplied=transform is not None,
                 selected_goal=None,candidates=[])
     for candidate in profile['candidates']:
         pose=candidate['pose']
@@ -99,7 +110,9 @@ def review_candidates(profile, source, start=None):
         result=dict(name=candidate['name'],pose=pose,
                     conditional_geometry=geometric_review(profile,candidate,grid.resolution),
                     conditional_camera_geometry=camera_review(profile,candidate),
-                    raw_clearances_m=source_clearances(source,pose),route_status='not_tested')
+                    raw_clearances_m=None,route_status='not_tested')
+        mapped=tuple(pose) if frame=='map' else compose(transform,pose) if transform is not None else None
+        result['pose_map']=mapped
         blockers=[]
         if not profile['map_alignment_verified']:blockers.append('map_frame_alignment_unverified')
         if not profile['docking_standoff_verified']:blockers.append('docking_standoff_unverified')
@@ -108,8 +121,14 @@ def review_candidates(profile, source, start=None):
         if not geometry['circle_clear']:blockers.append('conditional_pallet_circle_clearance_failed')
         if geometry['would_start_insertion']:blockers.append('conditional_fork_tip_past_entry')
         if not geometry['approach_yaw_matches']:blockers.append('entry_heading_mismatch')
+        if mapped is None:
+            blockers.append('current_session_world_map_transform_required')
+            result.update(blockers=blockers,ready_for_acceptance_test=False)
+            report['candidates'].append(result)
+            continue
+        result['raw_clearances_m']=source_clearances(source,mapped)
         try:
-            raw_cell=source.world_to_cell(*pose[:2]);cell=grid.world_to_cell(*pose[:2])
+            raw_cell=source.world_to_cell(*mapped[:2]);cell=grid.world_to_cell(*mapped[:2])
             result.update(raw_cell=raw_cell,raw_cell_value=source.rows[raw_cell[1]][raw_cell[0]],
                           planning_cell=cell,planning_cell_value=grid.rows[cell[1]][cell[0]],
                           planning_cell_blocked=cell in engine.blocked)

@@ -6,7 +6,9 @@ def pose3(value):
     if len(value) != 3 or any(isinstance(v, bool) or not isinstance(v, (int, float))
                               or not math.isfinite(v) for v in value):
         raise ValueError('Pose must contain finite numeric x, y, yaw')
-    return tuple(value)
+    # TF adapters can return NumPy float64 values. Normalize at the geometry
+    # boundary so clearance predicates and JSON reports use built-in scalars.
+    return tuple(float(v) for v in value)
 
 
 def compose(a, b):

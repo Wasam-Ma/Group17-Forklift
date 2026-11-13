@@ -40,6 +40,8 @@ mdp_follower:
     max_angular: 0.5
     waypoint_tolerance: 0.08
     goal_position_tolerance: 0.05
+    # Enter final yaw alignment inside 2.5 cm, retain the 5 cm acceptance limit.
+    goal_capture_ratio: 0.5
     goal_yaw_tolerance: 0.10
     arrival_hold_seconds: 0.50
     stop_linear_tolerance: 0.02
@@ -47,6 +49,6 @@ mdp_follower:
     turn_threshold: 0.35
     pose_timeout: 0.7
     path_timeout: 2.0
-    enabled: true
+    enabled: false
     cmd_topic: /drive_controller/cmd_vel
     base_frame: base_footprint

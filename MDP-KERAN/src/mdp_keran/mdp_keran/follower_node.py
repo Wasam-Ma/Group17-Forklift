@@ -16,12 +16,12 @@ from .ros_utils import in_frame, odom_pose, yaw
 
 
 class FollowerNode(Node):
-    def __init__(self):
-        super().__init__('mdp_follower')
+    def __init__(self, parameter_overrides=None):
+        super().__init__('mdp_follower', parameter_overrides=parameter_overrides)
         for name,value in dict(path_topic='/mdp/path', odom_topic='/drive_controller/odom',
                 cmd_topic='/drive_controller/cmd_vel', base_frame='base_footprint',
                 max_speed=0.12,max_angular=0.5,waypoint_tolerance=0.08,
-                goal_position_tolerance=0.05,goal_yaw_tolerance=0.10,turn_threshold=0.35,
+                goal_position_tolerance=0.05,goal_capture_ratio=.5,goal_yaw_tolerance=0.10,turn_threshold=0.35,
                 pose_timeout=0.7,path_timeout=2.0,enabled=True,
                 arrival_hold_seconds=.5, stop_linear_tolerance=.02,
                 stop_angular_tolerance=.03).items():
@@ -33,6 +33,8 @@ class FollowerNode(Node):
             raise ValueError('goal_yaw_tolerance must be in (0, pi]')
         if not 0<self.p('goal_position_tolerance')<=.10:
             raise ValueError('goal_position_tolerance must be in (0, 0.10] m')
+        if not 0<self.p('goal_capture_ratio')<=1:
+            raise ValueError('goal_capture_ratio must be in (0, 1]')
         durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(Path,self.p('path_topic'),self.path_cb,durable)
         self.create_subscription(Odometry,self.p('odom_topic'),self.odom_cb,qos_profile_sensor_data)
@@ -43,6 +45,8 @@ class FollowerNode(Node):
         self.task_state=None
         self.buffer=Buffer();self.listener=TransformListener(self.buffer,self)
         self.path=self.pose=None
+        self.goal_captured=False
+        self.goal_signature=None
         self.arrival_gate=ArrivalGate(self.p('arrival_hold_seconds'),
                                      self.p('stop_linear_tolerance'), self.p('stop_angular_tolerance'))
         self.motion_sequence=0
@@ -92,6 +96,7 @@ class FollowerNode(Node):
             if not self.owns_control:
                 self.set_parameters([Parameter('enabled',value=True)])
                 self.path=None;self.path_time=0.0;self.signature=None;self.index=0
+                self.goal_captured=False;self.goal_signature=None
                 self.arrival_gate.reset()
                 self.owns_control=True
                 self.publish_status('waiting_for_path')
@@ -109,6 +114,11 @@ class FollowerNode(Node):
                 self.path=None;self.arrival_gate.reset();return
             final_yaw=yaw(q)
         signature=(msg.header.frame_id,tuple(points),final_yaw)
+        if points:
+            goal_signature=(msg.header.frame_id,points[-1],final_yaw)
+            if goal_signature!=self.goal_signature:
+                self.goal_captured=False
+                self.goal_signature=goal_signature
         if any(not math.isfinite(v) for point in points for v in point):
             self.path=None;self.arrival_gate.reset();return
         if signature!=self.signature:
@@ -161,18 +171,26 @@ class FollowerNode(Node):
         heading=yaw(pose.orientation)
         if not all(math.isfinite(v) for v in (x,y,heading)):
             self.arrival_gate.reset();self.send(status='invalid_pose');return
-        # Re-check final position during orientation alignment in case of drift.
-        if self.index>=len(self.path.poses):
-            self.index=len(self.path.poses)-1
-        while self.index<len(self.path.poses):
-            target=self.path.poses[self.index].pose.position
-            tolerance=self.p('goal_position_tolerance') if self.index==len(self.path.poses)-1 else self.p('waypoint_tolerance')
-            v,w,reached=command(x,y,heading,(target.x,target.y),
-                self.p('max_speed'),self.p('max_angular'),tolerance,self.p('turn_threshold'))
-            if not reached:
-                self.arrival_gate.reset()
-                self.send(v,w,'tracking');return
-            self.index+=1
+        # First capture the position inside an inner radius. Keep the outer
+        # acceptance limit during final yaw alignment so caster drift cannot
+        # repeatedly alternate between approaching and turning at its boundary.
+        final=self.path.poses[-1].pose.position
+        if math.hypot(final.x-x,final.y-y)>self.p('goal_position_tolerance'):
+            self.goal_captured=False
+        if not self.goal_captured:
+            if self.index>=len(self.path.poses):
+                self.index=len(self.path.poses)-1
+            while self.index<len(self.path.poses):
+                target=self.path.poses[self.index].pose.position
+                tolerance=(self.p('goal_position_tolerance')*self.p('goal_capture_ratio')
+                           if self.index==len(self.path.poses)-1 else self.p('waypoint_tolerance'))
+                v,w,reached=command(x,y,heading,(target.x,target.y),
+                    self.p('max_speed'),self.p('max_angular'),tolerance,self.p('turn_threshold'))
+                if not reached:
+                    self.arrival_gate.reset()
+                    self.send(v,w,'tracking');return
+                self.index+=1
+            self.goal_captured=True
         target_yaw=yaw(self.path.poses[-1].pose.orientation)
         error=math.atan2(math.sin(target_yaw-heading),math.cos(target_yaw-heading))
         if abs(error)>self.p('goal_yaw_tolerance'):

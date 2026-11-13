@@ -172,3 +172,25 @@ def test_stop_phase_heartbeat_is_available_after_path_correlation(follower):
     feed(follower);follower.tick();follower.tick()
     assert [m.data for m in follower.status_pub.messages].count('arrival_stopping')==2
     assert follower.owns_control
+
+
+def test_inner_capture_preserves_outer_margin_for_caster_drift(follower):
+    feed(follower,x=-.04,goal=(0,0,1.0));follower.tick()
+    assert follower.last_status=='tracking' and not follower.goal_captured
+    feed(follower,x=-.02,goal=(0,0,1.0));follower.tick()
+    assert follower.last_status=='aligning_goal' and follower.goal_captured
+    feed(follower,x=-.04,goal=(0,0,1.0));follower.tick()
+    assert follower.last_status=='aligning_goal' and follower.goal_captured
+    feed(follower,x=-.06,goal=(0,0,1.0));follower.tick()
+    assert follower.last_status=='tracking' and not follower.goal_captured
+
+
+def test_capture_survives_path_refresh_but_not_a_new_endpoint(follower):
+    feed(follower,x=-.02,goal=(0,0,1.0));follower.tick()
+    assert follower.goal_captured
+    empty=Path();empty.header.frame_id='map';follower.path_cb(empty);follower.tick()
+    assert follower.last_status=='no_path' and follower.owns_control
+    feed(follower,x=-.04,goal=(0,0,1.0));follower.tick()
+    assert follower.last_status=='aligning_goal'
+    feed(follower,x=-.04,goal=(.1,0,1.0));follower.tick()
+    assert not follower.goal_captured and follower.last_status=='tracking'

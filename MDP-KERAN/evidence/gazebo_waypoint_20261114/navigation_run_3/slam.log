@@ -1,0 +1,36 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-14-05-21-49-111845-ir-PC-103
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1794604909.186156982] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604909.186179394] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [covariance_adapter.py-1]: process started with pid [120]
+[INFO] [ekf_node-2]: process started with pid [121]
+[INFO] [async_slam_toolbox_node-3]: process started with pid [122]
+[ekf_node-2] [WARN] [1794604909.426623051] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[ekf_node-2] [WARN] [1794604909.427099366] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[async_slam_toolbox_node-3] [WARN] [1794604909.447069018] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-3] [WARN] [1794604909.447110215] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[ekf_node-2] [INFO] [1794604909.461905611] [ekf_filter_node]: Waiting for clock to start...
+[async_slam_toolbox_node-3] [INFO] [1794604909.496260107] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-3] [INFO] [1794604909.865330621] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-3] [INFO] [1794604909.881612128] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-3] [INFO] [1794604909.882964678] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-3] [INFO] [1794604909.932796561] [slam_toolbox]: Activating
+[covariance_adapter.py-1] [WARN] [1794604909.973007406] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[covariance_adapter.py-1] [WARN] [1794604909.973051408] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[covariance_adapter.py-1] [INFO] [1794604910.183841705] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794604914.069352630] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794604914.818242030] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794604914.875495488] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[covariance_adapter.py-1] [INFO] [1794604918.320026835] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[async_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[covariance_adapter.py-1] [INFO] [1794604918.869319550] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-3]: sending signal 'SIGINT' to process[async_slam_toolbox_node-3]
+[INFO] [ekf_node-2]: process has finished cleanly [pid 121]
+[INFO] [async_slam_toolbox_node-3]: process has finished cleanly [pid 122]
+[INFO] [covariance_adapter.py-1]: sending signal 'SIGINT' to process[covariance_adapter.py-1]
+[async_slam_toolbox_node-3] [INFO] [1794604990.806658551] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-2] [INFO] [1794604990.807185070] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar
+[ERROR] [covariance_adapter.py-1]: process has died [pid 120, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/work/gazebo-waypoint-20261114/slam-install/group17_localisation/lib/group17_localisation/covariance_adapter.py --ros-args -r __node:=covariance_adapter --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_ut3u1lk2'].

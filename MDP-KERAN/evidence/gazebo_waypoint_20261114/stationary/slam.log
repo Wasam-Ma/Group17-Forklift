@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-14-05-04-19-104733-ir-PC-101
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1794603859.190715136] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794603859.190740014] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [covariance_adapter.py-1]: process started with pid [118]
+[INFO] [ekf_node-2]: process started with pid [119]
+[INFO] [async_slam_toolbox_node-3]: process started with pid [120]
+[ekf_node-2] [WARN] [1794603859.522024454] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[ekf_node-2] [WARN] [1794603859.522066995] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[async_slam_toolbox_node-3] [WARN] [1794603859.569983110] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-3] [WARN] [1794603859.570301174] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[async_slam_toolbox_node-3] [INFO] [1794603859.631202556] [slam_toolbox]: Node using stack size 40000000
+[ekf_node-2] [INFO] [1794603859.631757831] [ekf_filter_node]: Waiting for clock to start...
+[async_slam_toolbox_node-3] [INFO] [1794603859.788782585] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-3] [INFO] [1794603859.890444875] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-3] [INFO] [1794603859.890810149] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-3] [INFO] [1794603859.986038050] [slam_toolbox]: Activating
+[covariance_adapter.py-1] [WARN] [1794603860.047355680] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[covariance_adapter.py-1] [WARN] [1794603860.047435863] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[covariance_adapter.py-1] [INFO] [1794603860.329270960] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794603865.605970912] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794603869.858665611] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794603869.956893875] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[covariance_adapter.py-1] [INFO] [1794603873.107645288] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[async_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[covariance_adapter.py-1] [INFO] [1794603873.655410788] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[covariance_adapter.py-1] [INFO] [1794603876.010725482] [covariance_adapter]: Fusion FAULT: wheel: source_timeout
+[covariance_adapter.py-1] [INFO] [1794603876.011442163] [covariance_adapter]: Fusion first fault timing: {"source": "wheel", "reason": "source_timeout", "timeout_s": 0.35, "ros_timeout_s": 0.35, "wall_timeout_s": 0.35, "last_observed_ros_ns": 3956000000, "last_observed_wall_monotonic_s": 5819.370378256, "sources": {"wheel": {"seen": true, "stamp_ns": 3929000000, "wall_age_s": 0.3670930079997561, "ros_age_s": 0.027, "wall_timeout": true, "ros_timeout": false, "future_stamp": false}, "imu": {"seen": true, "stamp_ns": 3950000000, "wall_age_s": 0.33307145399976434, "ros_age_s": 0.006, "wall_timeout": false, "ros_timeout": false, "future_stamp": false}, "filter": {"seen": true, "stamp_ns": 3930000000, "wall_age_s": 0.3489847009996083, "ros_age_s": 0.026, "wall_timeout": false, "ros_timeout": false, "future_stamp": false}}}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-3]: sending signal 'SIGINT' to process[async_slam_toolbox_node-3]
+[INFO] [ekf_node-2]: process has finished cleanly [pid 119]
+[INFO] [async_slam_toolbox_node-3]: process has finished cleanly [pid 120]
+[INFO] [covariance_adapter.py-1]: process has finished cleanly [pid 118]
+[ekf_node-2] [INFO] [1794603885.035649557] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] [INFO] [1794603885.036242443] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar

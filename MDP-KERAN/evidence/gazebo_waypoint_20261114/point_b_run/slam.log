@@ -1,0 +1,34 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-14-05-24-36-402647-ir-PC-103
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1794605076.484477091] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794605076.484501096] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [covariance_adapter.py-1]: process started with pid [120]
+[INFO] [ekf_node-2]: process started with pid [121]
+[INFO] [async_slam_toolbox_node-3]: process started with pid [122]
+[ekf_node-2] [WARN] [1794605076.726417376] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[ekf_node-2] [WARN] [1794605076.726461869] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[async_slam_toolbox_node-3] [WARN] [1794605076.751507512] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-3] [WARN] [1794605076.751532999] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[ekf_node-2] [INFO] [1794605076.772658734] [ekf_filter_node]: Waiting for clock to start...
+[async_slam_toolbox_node-3] [INFO] [1794605076.784733739] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-3] [INFO] [1794605077.165804480] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-3] [INFO] [1794605077.172263764] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-3] [INFO] [1794605077.173742450] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[covariance_adapter.py-1] [WARN] [1794605077.188969291] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[covariance_adapter.py-1] [WARN] [1794605077.189000330] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-3] [INFO] [1794605077.223933601] [slam_toolbox]: Activating
+[covariance_adapter.py-1] [INFO] [1794605077.435489913] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794605081.368617380] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794605081.418951028] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794605082.269158173] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[covariance_adapter.py-1] [INFO] [1794605085.768858535] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[async_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[covariance_adapter.py-1] [INFO] [1794605086.273231829] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[async_slam_toolbox_node-3] [INFO] [1794605335.106282511] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ekf_node-2]: process has finished cleanly [pid 121]
+[INFO] [async_slam_toolbox_node-3]: process has finished cleanly [pid 122]
+[INFO] [covariance_adapter.py-1]: process has finished cleanly [pid 120]
+[ekf_node-2] [INFO] [1794605335.109252449] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar

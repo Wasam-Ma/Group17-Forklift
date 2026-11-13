@@ -75,3 +75,19 @@ def test_pose_expiring_during_solve_prevents_goal_and_path_publication(node,monk
     assert node.last_status=='stale_pose_after_planning'
     assert not node.selected_goal_pub.messages
     assert not node.path_pub.messages[-1].poses
+
+
+def test_real_tf_numeric_types_can_be_serialized_in_candidate_status(node):
+    import json
+    from geometry_msgs.msg import TransformStamped
+    transform=TransformStamped()
+    transform.header.frame_id='map';transform.child_frame_id='odom'
+    transform.transform.translation.x=.1;transform.transform.translation.y=.05
+    transform.transform.rotation.z=math.sin(.1/2);transform.transform.rotation.w=math.cos(.1/2)
+    node.buffer.set_transform_static(transform,'candidate-regression')
+    node.map_cb(map_message());node.pose_cb(pose(-.1,0,frame='odom'))
+    node.approach_cb(pose(2,0));node.tick()
+    assert node.last_status=='success'
+    report=json.loads(node.candidate_status_pub.messages[-1].data)
+    assert report['selected_pose'] is not None
+    assert report['candidates']

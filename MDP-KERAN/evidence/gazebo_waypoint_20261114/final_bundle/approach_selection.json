@@ -1,0 +1,186 @@
+{
+  "status": "success",
+  "selected_pose": [
+    0.0013732474281051843,
+    -0.003754831744831294,
+    0.0025722746971037535
+  ],
+  "selected_tip_gap_m": 0.35,
+  "candidates": [
+    {
+      "tip_gap_m": 0.2,
+      "pose": [
+        0.15137275118359472,
+        -0.0033689909657582244,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 0.25,
+      "pose": [
+        0.1013729165984314,
+        -0.003497604558782581,
+        0.0025722746971037535
+      ],
+      "blockers": [
+        "pallet_goal_clearance"
+      ],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "goal_pallet_planning_gap_m": -0.03606601875848914
+    },
+    {
+      "tip_gap_m": 0.3,
+      "pose": [
+        0.05137308201326829,
+        -0.003626218151806938,
+        0.0025722746971037535
+      ],
+      "blockers": [
+        "route_invalid_goal"
+      ],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "goal_pallet_planning_gap_m": 0.013933981241510685,
+      "planner_status": "invalid_goal"
+    },
+    {
+      "tip_gap_m": 0.35,
+      "pose": [
+        0.0013732474281051843,
+        -0.003754831744831294,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": true,
+      "final_yaw_rad": 0.0025722746971037535,
+      "goal_pallet_planning_gap_m": 0.0639339812415105,
+      "planner_status": "success",
+      "path_map": [
+        [
+          -0.2856198562796045,
+          -0.014750719907256831
+        ],
+        [
+          -0.2154809558867492,
+          -0.06882005084303566
+        ],
+        [
+          -0.06548095365157502,
+          -0.06882005084303566
+        ],
+        [
+          0.0013732474281051843,
+          -0.003754831744831294
+        ]
+      ],
+      "map_sweep": {
+        "clear": true,
+        "margin_m": 1.08,
+        "continuous_envelope_pieces": 3,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 2.654861140212809,
+          "occupied": 2.6048611394677508,
+          "uncertain": null,
+          "boundary": 2.704861140957867
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "path_length_m": 0.331850171794595,
+      "path_pallet_clearance_m": 0.16999999999999948,
+      "minimum_reserved_clearance_m": 0.16999999999999948
+    },
+    {
+      "tip_gap_m": 0.4,
+      "pose": [
+        -0.048626587157058365,
+        -0.0038834453378556516,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 0.5,
+      "pose": [
+        -0.1486262563273848,
+        -0.004140672523904365,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 0.6,
+      "pose": [
+        -0.24862592549771123,
+        -0.0043978997099530775,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 0.7,
+      "pose": [
+        -0.3486255946680379,
+        -0.004655126896001792,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 0.8,
+      "pose": [
+        -0.44862526383836454,
+        -0.004912354082050505,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    },
+    {
+      "tip_gap_m": 1.0,
+      "pose": [
+        -0.6486246021790179,
+        -0.005426808454147933,
+        0.0025722746971037535
+      ],
+      "blockers": [],
+      "selected": false,
+      "final_yaw_rad": 0.0025722746971037535,
+      "not_evaluated": "lower_gap_priority"
+    }
+  ],
+  "base_radius_m": 1.03,
+  "reserved_radius_m": 1.08,
+  "planning_radius_m": 1.186066018758489,
+  "local_target_overlay": {
+    "cells_added": 30,
+    "source_map_modified": false
+  },
+  "ranking": "preferred_tip_gap, path_length, descending_clearance, stable_index",
+  "all_candidates_evaluated": false,
+  "contract": "navigation arrival only; no docking or motion enable",
+  "frame_id": "map",
+  "map_revision": 1,
+  "map_stamp_ns": 29700000000,
+  "solve_seconds": 0.5661152750008114
+}

@@ -19,8 +19,8 @@ from .candidate_selection import ApproachConfig, select_approach
 
 
 class PlannerNode(Node):
-    def __init__(self):
-        super().__init__('mdp_planner')
+    def __init__(self, parameter_overrides=None):
+        super().__init__('mdp_planner', parameter_overrides=parameter_overrides)
         defaults = dict(algorithm='mdp', map_topic='/map', odom_topic='/drive_controller/odom',
                         pose_topic='/mdp/pose', goal_topic='/goal_pose', path_topic='/mdp/path',
                         robot_radius=1.03, allow_unknown=False, occupied_threshold=65, discount=0.95,

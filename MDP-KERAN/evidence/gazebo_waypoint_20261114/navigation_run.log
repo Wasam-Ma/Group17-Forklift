@@ -1,0 +1,84 @@
+[WARN] [1794604517.488866801] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794604517.488910534] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010013131369484616, 0.0026893904644250534, 0.3318824488198705)
+Diagnostic complete: rotate (-0.0032900669934196867, -0.0005644503288479193, 0.018004325755138988)
+Diagnostic complete: translate (-0.2888485909124456, -0.0057059083805943685, 0.01800344943766609)
+Two-position local registration passed
+[INFO] [1794604566.444485611] [mdp_follower]: disabled
+[INFO] [1794604566.458706031] [mdp_planner]: planning: map changed
+[INFO] [1794604566.649343712] [mdp_planner]: Map 119x119 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794604566.781245915] [mdp_planner]: waiting_for_approach_target
+[INFO] [1794604569.465469049] [mdp_planner]: planning: approach target changed
+Validation stopped: Object of type bool_ is not JSON serializable
+{
+  "stage": "navigate",
+  "error": "Object of type bool_ is not JSON serializable",
+  "session_id": "cbeee4afa22c40e4956f9d4e3a213618",
+  "counts": {
+    "map": 9,
+    "scan": 309,
+    "odom": 868,
+    "world": 5271,
+    "commands": 241
+  },
+  "frame_pairs": [
+    {
+      "session_id": "cbeee4afa22c40e4956f9d4e3a213618",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.8880600728093075e-18,
+        -2.3198323464339653e-36,
+        4.469271052383329e-19
+      ],
+      "world_stamp_ns": 10407000000,
+      "map_stamp_ns": 10380000000
+    },
+    {
+      "session_id": "cbeee4afa22c40e4956f9d4e3a213618",
+      "world": [
+        -0.2888485909124456,
+        -0.0057059083805943685,
+        0.01800344943766609
+      ],
+      "map": [
+        -0.29599291330423905,
+        -0.01271969181045942,
+        0.016134577273851758
+      ],
+      "world_stamp_ns": 28533000000,
+      "map_stamp_ns": 28510000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "cbeee4afa22c40e4956f9d4e3a213618",
+    "map_from_world": [
+      -0.003567081606408824,
+      -0.0037768070856015992,
+      -0.0009344360819071649
+    ],
+    "samples": 2,
+    "baseline_m": 0.28890494260665234,
+    "errors": [
+      {
+        "xy_m": 0.005195030601318015,
+        "yaw_rad": 0.0009344360819071657
+      },
+      {
+        "xy_m": 0.005005767425102486,
+        "yaw_rad": 0.0009344360819071654
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": null,
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

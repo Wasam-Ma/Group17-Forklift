@@ -1,0 +1,436 @@
+[WARN] [1794605075.913177990] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1794605075.913225239] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Stationary inputs ready; real Gazebo model and fresh SLAM received
+Diagnostic complete: rotate (0.010010214982464606, 0.002688414693613655, 0.3318198400670644)
+Diagnostic complete: rotate (-0.0032837952520155815, -0.0005633296630403664, 0.018544999937433946)
+Diagnostic complete: translate (-0.28859936355845034, -0.005854732552484727, 0.01854416776624419)
+Two-position local registration passed
+[INFO] [1794605130.089330486] [mdp_follower]: disabled
+[INFO] [1794605130.096605771] [mdp_planner]: planning: map changed
+[INFO] [1794605130.348962588] [mdp_planner]: Map 119x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605130.488554797] [mdp_planner]: waiting_for_goal
+[INFO] [1794605133.096805666] [mdp_planner]: planning: goal changed
+[INFO] [1794605133.789673400] [mdp_planner]: success
+[INFO] [1794605133.798531008] [mdp_follower]: waiting_for_path
+[INFO] [1794605133.808765847] [mdp_follower]: no_path
+[INFO] [1794605133.848406895] [mdp_follower]: tracking
+[INFO] [1794605136.989949742] [mdp_planner]: planning: off path
+[INFO] [1794605137.430168043] [mdp_planner]: success
+[INFO] [1794605137.434712382] [mdp_planner]: planning: map changed
+[INFO] [1794605137.602255194] [mdp_planner]: Map 119x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605137.868363694] [mdp_planner]: success
+[INFO] [1794605137.877428967] [mdp_follower]: no_path
+[INFO] [1794605137.895706931] [mdp_follower]: tracking
+[INFO] [1794605137.991012396] [mdp_planner]: planning: off path
+[INFO] [1794605138.310275297] [mdp_planner]: success
+[INFO] [1794605138.496075835] [mdp_planner]: planning: off path
+[INFO] [1794605138.906644524] [mdp_planner]: success
+[INFO] [1794605138.991579899] [mdp_planner]: planning: off path
+[INFO] [1794605139.310940960] [mdp_planner]: success
+[INFO] [1794605140.492783548] [mdp_planner]: planning: off path
+[INFO] [1794605140.792572875] [mdp_planner]: success
+[INFO] [1794605142.251043272] [mdp_planner]: planning: map changed
+[INFO] [1794605142.454050790] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605142.869905693] [mdp_planner]: success
+[INFO] [1794605142.871465531] [mdp_follower]: no_path
+[INFO] [1794605142.894161276] [mdp_follower]: tracking
+[INFO] [1794605145.991840699] [mdp_planner]: planning: off path
+[INFO] [1794605146.430677106] [mdp_planner]: success
+[INFO] [1794605146.492402499] [mdp_planner]: planning: off path
+[INFO] [1794605146.844045145] [mdp_planner]: success
+[INFO] [1794605147.245803996] [mdp_planner]: planning: map changed
+[INFO] [1794605147.413960072] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605147.446054516] [mdp_follower]: no_path
+[INFO] [1794605147.755279905] [mdp_planner]: success
+[INFO] [1794605147.792875231] [mdp_follower]: tracking
+[INFO] [1794605149.989699986] [mdp_planner]: planning: off path
+[INFO] [1794605150.331024764] [mdp_planner]: success
+[INFO] [1794605152.254085935] [mdp_planner]: planning: map changed
+[INFO] [1794605152.523711529] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605153.045969135] [mdp_planner]: success
+[INFO] [1794605153.048636100] [mdp_follower]: stale_input
+[INFO] [1794605153.092949083] [mdp_follower]: tracking
+[INFO] [1794605157.255350263] [mdp_planner]: planning: map changed
+[INFO] [1794605157.436490932] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605157.920412902] [mdp_planner]: success
+[INFO] [1794605157.929054470] [mdp_follower]: no_path
+[INFO] [1794605157.945617864] [mdp_follower]: tracking
+[INFO] [1794605162.255333078] [mdp_planner]: planning: map changed
+[INFO] [1794605162.452421401] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605162.889809312] [mdp_planner]: success
+[INFO] [1794605162.893042721] [mdp_follower]: no_path
+[INFO] [1794605162.947924046] [mdp_follower]: tracking
+[INFO] [1794605165.992602846] [mdp_planner]: planning: off path
+[INFO] [1794605166.634498504] [mdp_planner]: success
+[INFO] [1794605167.261991713] [mdp_planner]: planning: map changed
+[INFO] [1794605167.482495866] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605167.908182669] [mdp_planner]: success
+[INFO] [1794605167.919416882] [mdp_follower]: no_path
+[INFO] [1794605167.943642967] [mdp_follower]: tracking
+[INFO] [1794605172.264239853] [mdp_planner]: planning: map changed
+[INFO] [1794605172.460193700] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605172.829472227] [mdp_planner]: success
+[INFO] [1794605172.835044684] [mdp_follower]: no_path
+[INFO] [1794605172.847501732] [mdp_follower]: tracking
+[INFO] [1794605177.264569958] [mdp_planner]: planning: map changed
+[INFO] [1794605177.524890714] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605178.041626941] [mdp_planner]: success
+[INFO] [1794605178.047371347] [mdp_follower]: stale_input
+[INFO] [1794605178.094423517] [mdp_follower]: tracking
+[INFO] [1794605180.488817695] [mdp_planner]: planning: off path
+[INFO] [1794605180.864731580] [mdp_planner]: success
+[INFO] [1794605182.262459478] [mdp_planner]: planning: map changed
+[INFO] [1794605182.456580668] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605182.858333682] [mdp_planner]: success
+[INFO] [1794605182.861341637] [mdp_follower]: no_path
+[INFO] [1794605182.894847274] [mdp_follower]: tracking
+[INFO] [1794605187.267851071] [mdp_planner]: planning: map changed
+[INFO] [1794605187.508284988] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605187.899514466] [mdp_planner]: success
+[INFO] [1794605191.898492995] [mdp_follower]: aligning_goal
+[INFO] [1794605192.258896219] [mdp_planner]: planning: map changed
+[INFO] [1794605192.462863489] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605192.843868773] [mdp_planner]: success
+[INFO] [1794605192.850045735] [mdp_follower]: no_path
+[INFO] [1794605192.892352827] [mdp_follower]: aligning_goal
+[INFO] [1794605196.893327628] [mdp_follower]: tracking
+[INFO] [1794605197.279520000] [mdp_planner]: planning: map changed
+[INFO] [1794605197.481708478] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605197.983429035] [mdp_planner]: success
+[INFO] [1794605197.985753206] [mdp_follower]: stale_input
+[INFO] [1794605197.992993273] [mdp_follower]: tracking
+[INFO] [1794605201.245131477] [mdp_follower]: aligning_goal
+[INFO] [1794605202.266151382] [mdp_planner]: planning: map changed
+[INFO] [1794605202.463322070] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605202.833944737] [mdp_planner]: success
+[INFO] [1794605202.842961478] [mdp_follower]: no_path
+[INFO] [1794605202.894617041] [mdp_follower]: aligning_goal
+[INFO] [1794605206.247688731] [mdp_follower]: tracking
+[INFO] [1794605207.263959075] [mdp_planner]: planning: map changed
+[INFO] [1794605207.434271520] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605207.442356892] [mdp_follower]: no_path
+[INFO] [1794605207.776623500] [mdp_planner]: success
+[INFO] [1794605207.799334397] [mdp_follower]: tracking
+[INFO] [1794605211.145208853] [mdp_follower]: aligning_goal
+[INFO] [1794605212.271049027] [mdp_planner]: planning: map changed
+[INFO] [1794605212.455152738] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605212.817440161] [mdp_planner]: success
+[INFO] [1794605212.820386460] [mdp_follower]: no_path
+[INFO] [1794605212.847337744] [mdp_follower]: aligning_goal
+[INFO] [1794605216.145355487] [mdp_follower]: tracking
+[INFO] [1794605217.264123219] [mdp_planner]: planning: map changed
+[INFO] [1794605217.437342513] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605217.939140218] [mdp_planner]: success
+[INFO] [1794605217.944150901] [mdp_follower]: no_path
+[INFO] [1794605217.993199880] [mdp_follower]: tracking
+[INFO] [1794605220.344402791] [mdp_follower]: aligning_goal
+[INFO] [1794605222.283450116] [mdp_planner]: planning: map changed
+[INFO] [1794605222.469619206] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605222.829558662] [mdp_planner]: success
+[INFO] [1794605222.833787056] [mdp_follower]: no_path
+[INFO] [1794605222.846473813] [mdp_follower]: aligning_goal
+[INFO] [1794605224.449710114] [mdp_follower]: tracking
+[INFO] [1794605227.289844198] [mdp_planner]: planning: map changed
+[INFO] [1794605227.509744149] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605227.849004494] [mdp_planner]: success
+[INFO] [1794605228.894559571] [mdp_follower]: aligning_goal
+[INFO] [1794605232.280343527] [mdp_planner]: planning: map changed
+[INFO] [1794605232.495359200] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605232.898395149] [mdp_planner]: success
+[INFO] [1794605233.045079742] [mdp_follower]: tracking
+[INFO] [1794605237.044021063] [mdp_follower]: aligning_goal
+[INFO] [1794605237.279759448] [mdp_planner]: planning: map changed
+[INFO] [1794605237.481442211] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605238.036189135] [mdp_planner]: success
+[INFO] [1794605238.046364223] [mdp_follower]: stale_input
+[INFO] [1794605238.058378761] [mdp_follower]: aligning_goal
+[INFO] [1794605242.245555793] [mdp_follower]: tracking
+[INFO] [1794605242.307664614] [mdp_planner]: planning: map changed
+[INFO] [1794605242.582670051] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605243.028522482] [mdp_planner]: success
+[INFO] [1794605243.032487775] [mdp_follower]: stale_input
+[INFO] [1794605243.058446123] [mdp_follower]: tracking
+[INFO] [1794605247.149236949] [mdp_follower]: aligning_goal
+[INFO] [1794605247.295285354] [mdp_planner]: planning: map changed
+[INFO] [1794605247.483536732] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605247.907056118] [mdp_planner]: success
+[INFO] [1794605251.543489520] [mdp_follower]: tracking
+[INFO] [1794605252.280630875] [mdp_planner]: planning: map changed
+[INFO] [1794605252.479149676] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605252.838297177] [mdp_planner]: success
+[INFO] [1794605252.850691359] [mdp_follower]: no_path
+[INFO] [1794605252.893750049] [mdp_follower]: tracking
+[INFO] [1794605255.748575611] [mdp_follower]: aligning_goal
+[INFO] [1794605257.292046695] [mdp_planner]: planning: map changed
+[INFO] [1794605257.471374434] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605257.955347679] [mdp_planner]: success
+[INFO] [1794605257.963489812] [mdp_follower]: no_path
+[INFO] [1794605257.994325371] [mdp_follower]: aligning_goal
+[INFO] [1794605258.592617858] [mdp_follower]: tracking
+[INFO] [1794605259.345016552] [mdp_follower]: aligning_goal
+[INFO] [1794605261.045976266] [mdp_follower]: tracking
+[INFO] [1794605262.289461920] [mdp_planner]: planning: map changed
+[INFO] [1794605262.532218030] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605262.796873579] [mdp_planner]: success
+[INFO] [1794605265.292299917] [mdp_follower]: aligning_goal
+[INFO] [1794605267.299858776] [mdp_planner]: planning: map changed
+[INFO] [1794605267.557672476] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605268.095436920] [mdp_planner]: success
+[INFO] [1794605270.292441178] [mdp_follower]: tracking
+[INFO] [1794605271.301068422] [mdp_follower]: aligning_goal
+[INFO] [1794605272.143772965] [mdp_follower]: tracking
+[INFO] [1794605272.281235540] [mdp_planner]: planning: map changed
+[INFO] [1794605272.552272919] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605272.927795827] [mdp_planner]: success
+[INFO] [1794605277.300239720] [mdp_planner]: planning: map changed
+[INFO] [1794605277.480276314] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605277.974641920] [mdp_planner]: success
+[INFO] [1794605277.979735261] [mdp_follower]: no_path
+[INFO] [1794605278.001805079] [mdp_follower]: tracking
+[INFO] [1794605278.096340408] [mdp_follower]: aligning_goal
+[INFO] [1794605278.646896490] [mdp_follower]: tracking
+[INFO] [1794605279.393210592] [mdp_follower]: aligning_goal
+[INFO] [1794605282.288034499] [mdp_planner]: planning: map changed
+[INFO] [1794605282.490466475] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605282.825612760] [mdp_planner]: success
+[INFO] [1794605283.592550555] [mdp_follower]: tracking
+[INFO] [1794605284.397682460] [mdp_follower]: aligning_goal
+[INFO] [1794605287.297436334] [mdp_planner]: planning: map changed
+[INFO] [1794605287.505957295] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605287.938329390] [mdp_planner]: success
+[INFO] [1794605287.994100619] [mdp_follower]: arrival_stopping
+[INFO] [1794605288.044925316] [mdp_follower]: tracking
+[INFO] [1794605291.443911897] [mdp_follower]: aligning_goal
+[INFO] [1794605292.243740629] [mdp_follower]: tracking
+[INFO] [1794605292.284567451] [mdp_planner]: planning: map changed
+[INFO] [1794605292.459851997] [mdp_planner]: Map 120x120 -> 40x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605292.857162168] [mdp_planner]: success
+[INFO] [1794605292.863857910] [mdp_follower]: no_path
+[INFO] [1794605292.896606724] [mdp_follower]: tracking
+[INFO] [1794605293.844695294] [mdp_follower]: aligning_goal
+[INFO] [1794605297.271684140] [mdp_planner]: planning: map changed
+[INFO] [1794605297.561443909] [mdp_planner]: Map 121x120 -> 41x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605298.021454943] [mdp_planner]: success
+[INFO] [1794605298.027546406] [mdp_follower]: stale_input
+[INFO] [1794605298.057450607] [mdp_follower]: aligning_goal
+[INFO] [1794605300.392414877] [mdp_follower]: tracking
+[INFO] [1794605302.317234507] [mdp_planner]: planning: map changed
+[INFO] [1794605302.551515617] [mdp_planner]: Map 121x120 -> 41x40, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605302.919321992] [mdp_planner]: success
+[INFO] [1794605303.344895136] [mdp_follower]: aligning_goal
+[INFO] [1794605306.745144830] [mdp_follower]: tracking
+[INFO] [1794605307.282444431] [mdp_planner]: planning: map changed
+[INFO] [1794605307.605912382] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605308.112763774] [mdp_planner]: success
+[INFO] [1794605308.119601692] [mdp_follower]: stale_input
+[INFO] [1794605308.150410605] [mdp_follower]: tracking
+[INFO] [1794605309.944399532] [mdp_follower]: aligning_goal
+[INFO] [1794605312.282087479] [mdp_planner]: planning: map changed
+[INFO] [1794605312.554269039] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605312.878162571] [mdp_planner]: success
+[INFO] [1794605314.145586388] [mdp_follower]: arrival_stopping
+[INFO] [1794605314.992732719] [mdp_follower]: tracking
+[INFO] [1794605316.843675190] [mdp_follower]: aligning_goal
+[INFO] [1794605317.311114619] [mdp_planner]: planning: map changed
+[INFO] [1794605317.656452916] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605318.157471990] [mdp_planner]: success
+[INFO] [1794605318.162453419] [mdp_follower]: stale_input
+[INFO] [1794605318.196156308] [mdp_follower]: aligning_goal
+[INFO] [1794605320.892649870] [mdp_follower]: arrival_stopping
+[INFO] [1794605321.893201556] [mdp_follower]: tracking
+[INFO] [1794605322.308861940] [mdp_planner]: planning: map changed
+[INFO] [1794605322.613400226] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605322.983590370] [mdp_planner]: success
+[INFO] [1794605325.293081227] [mdp_follower]: aligning_goal
+[INFO] [1794605326.489613200] [mdp_planner]: planning: off path
+[INFO] [1794605326.938510357] [mdp_planner]: success
+[INFO] [1794605327.321348470] [mdp_planner]: planning: map changed
+[INFO] [1794605327.692725100] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605328.108500721] [mdp_planner]: success
+[INFO] [1794605328.112276449] [mdp_follower]: stale_input
+[INFO] [1794605328.147993208] [mdp_follower]: aligning_goal
+[INFO] [1794605330.943979673] [mdp_follower]: arrival_stopping
+[INFO] [1794605332.285754986] [mdp_planner]: planning: map changed
+[INFO] [1794605332.649773143] [mdp_planner]: Map 121x121 -> 41x41, factor=3, resolution=0.150m, inflation=1.186m
+[INFO] [1794605333.104480476] [mdp_planner]: success
+[INFO] [1794605333.107449432] [mdp_follower]: stale_input
+[INFO] [1794605333.144808150] [mdp_follower]: arrival_stopping
+[INFO] [1794605333.745603580] [mdp_follower]: stopped
+[INFO] [1794605333.746726051] [mdp_follower]: docking_ready
+{
+  "stage": "navigate_b",
+  "error": null,
+  "session_id": "53e751b94497409285016755c6c429e7",
+  "counts": {
+    "map": 50,
+    "scan": 1502,
+    "odom": 4240,
+    "world": 28159,
+    "commands": 293
+  },
+  "frame_pairs": [
+    {
+      "session_id": "53e751b94497409285016755c6c429e7",
+      "world": [
+        2.2353415917752763e-18,
+        2.7817884400181545e-20,
+        -2.8397437111547184e-19
+      ],
+      "map": [
+        4.5097398410356364e-18,
+        -2.144400890014455e-36,
+        1.0985352825796532e-19
+      ],
+      "world_stamp_ns": 8922000000,
+      "map_stamp_ns": 8907000000
+    },
+    {
+      "session_id": "53e751b94497409285016755c6c429e7",
+      "world": [
+        -0.28859936355845034,
+        -0.005854732552484727,
+        0.01854416776624419
+      ],
+      "map": [
+        -0.29584960194028087,
+        -0.013545117496851111,
+        0.020289819319807497
+      ],
+      "world_stamp_ns": 26823000000,
+      "map_stamp_ns": 26809000000
+    },
+    {
+      "session_id": "53e751b94497409285016755c6c429e7",
+      "world": [
+        -0.9763237813359261,
+        -0.9567049360049086,
+        -0.015077147827979092
+      ],
+      "map": [
+        -0.9959650481352584,
+        -0.9601659592693733,
+        -0.011266622815730088
+      ],
+      "world_stamp_ns": 150210000000,
+      "map_stamp_ns": 150210000000
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "53e751b94497409285016755c6c429e7",
+    "map_from_world": [
+      -0.003630449211915032,
+      -0.003593300096720357,
+      0.0008728257767816538
+    ],
+    "samples": 2,
+    "baseline_m": 0.28865874408997855,
+    "errors": [
+      {
+        "xy_m": 0.005108029665671982,
+        "yaw_rad": 0.0008728257767816534
+      },
+      {
+        "xy_m": 0.005284522628200155,
+        "yaw_rad": 0.0008728257767816536
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "navigation": {
+    "initial_selected_goal_map": [
+      -0.9766702525704244,
+      -1.0044429754471367,
+      0.0008728257767816538
+    ],
+    "selected_goal_map": [
+      -0.9766702525704244,
+      -1.0044429754471367,
+      0.0008728257767816538
+    ],
+    "selected_goal_world": [
+      -0.9739130000000001,
+      -1.0,
+      0.0
+    ],
+    "final_map": [
+      -0.9959650481352584,
+      -0.9601659592693733,
+      -0.011266622815730088
+    ],
+    "final_world": [
+      -0.9763237813359261,
+      -0.9567049360049086,
+      -0.015077147827979092
+    ],
+    "position_error_map_m": 0.04829848131664864,
+    "yaw_error_map_rad": 0.012139448592511742,
+    "position_error_world_m": 0.04336213132433311,
+    "yaw_error_world_rad": 0.015077147827979092,
+    "stopped_and_released": true,
+    "controller": "docking_ready",
+    "scene_envelope": {
+      "clear": true,
+      "margin_m": 1.08,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 3.2422277276201186,
+        "side_wall/side_wall_collision": 2.9596967572327744,
+        "rear_wall/rear_wall_collision": 1.9760870000000001,
+        "back_wall/back_wall_collision": 1.9500000000000002,
+        "low_box/low_box_collision": 2.3082933417096285,
+        "pickup_pallet": 1.5422277276201186
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "selected_tip_gap_m": null,
+    "final_command_zero": true,
+    "post_release_velocity_silent": true,
+    "target_source": "canonical Point B vehicle preplacement from historical carried offset; actual test is unloaded",
+    "actual_load": "unloaded",
+    "purpose": "B_vehicle_preplacement",
+    "passed": true
+  },
+  "selected_goal_history": [
+    {
+      "stamp_ns": 28722000000,
+      "frame_id": "map",
+      "pose": [
+        -0.9766702525704244,
+        -1.0044429754471367,
+        0.0008728257767816538
+      ]
+    }
+  ],
+  "post_navigation_registration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "53e751b94497409285016755c6c429e7",
+    "map_from_world": [
+      -0.01018493088006203,
+      -0.002311423996650137,
+      0.0018520587909440472
+    ],
+    "samples": 3,
+    "baseline_m": 1.3669281109766664,
+    "errors": [
+      {
+        "xy_m": 0.010443921577833266,
+        "yaw_rad": 0.0018520587909440468
+      },
+      {
+        "xy_m": 0.0056581687076888345,
+        "yaw_rad": 0.0001064072373807394
+      },
+      {
+        "xy_m": 0.011249083623804824,
+        "yaw_rad": 0.0019584662213049577
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "used_synthetic_map": false,
+  "teleported_vehicle": false,
+  "scene_sha256": "22a705222d3d343602431b42d5b49e800cd2faa42f5ce6a95b13c7fc8cd46645"
+}

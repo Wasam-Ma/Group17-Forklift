@@ -1,12 +1,14 @@
 # Keran / Kieran — MDP navigation module
 
+Latest scene-frame correction and actual local Gazebo evidence: [WAYPOINT_READINESS_20261114.md](WAYPOINT_READINESS_20261114.md). A newly selected safe preapproach and the Point B vehicle preplacement passed unloaded physics navigation, final pose, stop and release checks. Legacy Candidate A/B remain unaccepted ordinary navigation stops. Loaded transport, placement and reverse withdrawal remain pending.
+
 Latest local navigation contract: [NAVIGATION_CONTRACT_20261114.md](NAVIGATION_CONTRACT_20261114.md).
 
 Latest known-space exploration provider and coverage lifecycle: [EXPLORATION_POLICY_20261114.md](EXPLORATION_POLICY_20261114.md). It publishes proposals only; task-manager execution integration and actual SLAM observations remain pending.
 
 Earlier paired-map checks: [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md). Earlier algorithm/interface evidence: [CONTINUATION_20261113.md](CONTINUATION_20261113.md).
 
-The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. The published baseline is mdp commit `b437fbd`; the 2026-11-14 navigation contract is a later local update. No upload or merge is performed by this package.
+The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. The previous published baseline is mdp commit `4a7c51f`; the scene-frame and actual Gazebo verification update is prepared on top of it. Publication receipts identify later uploads; no main merge is part of this package.
 
 ## Build on ROS 2 Jazzy
 
@@ -25,7 +27,7 @@ Dependencies: ROS 2 Jazzy, colcon, tf2_ros, tf2_geometry_msgs, nav_msgs, geometr
 Use the real simulation's ROS_DOMAIN_ID. Do not launch a second follower or a synthetic plant in that domain.
 
 ```bash
-# Start disabled to inspect real inputs. No goal is approved in this handoff.
+# The default is disabled. Inspect the current scene/session before acquiring control.
 ros2 launch mdp_keran navigation.launch.py use_sim_time:=true enabled:=false footprint_profile:=unloaded
 # For a separately approved loaded route, select footprint_profile:=loaded (radius 1.16 m).
 ```
@@ -73,4 +75,4 @@ python3 scripts/package_handoff.py
 
 The MDP core uses only the Python standard library. Actions are eight directions; probabilities default to 0.8/0.1/0.1; collision stays in place with -100, entering the terminal goal gives +100, ordinary step -1 plus configured unknown/proximity costs. Intended collision and diagonal corner-cutting actions are excluded. Offline experiments explicitly permit unknown cells to study their cost; production ingestion blocks unknown cells. Equal-step A* is used for the deterministic p=1, gamma=1 proof; geometric A* is used in the shared-slip comparison.
 
-The older saved maps have no usable center cells under the current conservative settings. The new paired map has 398 unloaded / 364 loaded usable planning cells, but B pre-placement and withdrawal endpoints are blocked. Its single world/map pair remains provisional; see the paired-map report. The current follower is forward-only and cannot execute a fixed-yaw withdrawal by receiving a rearward goal. Real SLAM pre-docking navigation, physical docking takeover, loaded transport, placement, three-world mission trials and the 80% complete-transport target remain unaccepted. Historical records are preserved separately from new evidence.
+The older saved maps have no usable center cells under the current conservative settings. The Nov 13 paired map has 398 unloaded / 364 loaded usable planning cells, but B preplacement and withdrawal endpoints are blocked. Its single world/map pair remains provisional; see the paired-map report. A separate Nov 14 Gazebo/SLAM session now provides local multi-position registration and two successful unloaded navigation legs; its transform is not reusable for the old map or another session. Scene points use world and must be transformed to current map coordinates after verification. The current follower is forward-only and cannot execute a fixed-yaw withdrawal by receiving a rearward goal. Physical docking takeover, loaded transport, placement, three-world mission trials and the 80% complete-transport target remain unaccepted. Historical records are preserved separately from new evidence.

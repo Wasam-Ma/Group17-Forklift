@@ -45,6 +45,7 @@ def test_unknown_distance_respects_rotated_origin():
 
 
 def test_free_target_pixel_does_not_allow_robot_over_unknown(profile):
+    profile['frame_id']='map'  # An explicit toy-map fixture, not a world/map identity assumption.
     rows=[[0]*40 for _ in range(40)]
     rows[20][22]=-1
     report=review_candidates(profile,GridMap(rows,.15,(-3,-3)))
@@ -60,11 +61,13 @@ def test_no_start_or_alignment_never_selects_a_goal(profile):
     for candidate in report['candidates']:
         assert not candidate['ready_for_acceptance_test']
         assert 'map_frame_alignment_unverified' in candidate['blockers']
-        assert 'robot_start_not_supplied' in candidate['blockers']
+        assert 'current_session_world_map_transform_required' in candidate['blockers']
+        assert candidate['pose_map'] is None
 
 
 def test_clear_synthetic_goal_can_be_checked_by_both_algorithms(profile):
     profile=copy.deepcopy(profile)
+    profile['frame_id']='map'
     profile['candidates']=[dict(name='synthetic',pose=[0.,0.,0.],aruco_visibility_verified=True)]
     profile['map_alignment_verified']=True
     profile['docking_standoff_verified']=True
@@ -74,3 +77,20 @@ def test_clear_synthetic_goal_can_be_checked_by_both_algorithms(profile):
     assert candidate['ready_for_acceptance_test']
     # A successful offline check still never writes a selected navigation goal.
     assert report['selected_goal'] is None
+
+
+def test_world_candidates_cannot_be_silently_used_as_map_coordinates(profile):
+    profile['map_alignment_verified']=True
+    report=review_candidates(profile,GridMap([[0]*40 for _ in range(40)],.15,(-3,-3)),start=(0,0))
+    assert all(c['pose_map'] is None and c['route_status']=='not_tested' for c in report['candidates'])
+    assert all('current_session_world_map_transform_required' in c['blockers'] for c in report['candidates'])
+
+
+def test_world_candidates_use_checked_transform_and_reject_other_session(profile):
+    calibration=dict(status='verified_local_two_position_samples',session_id='current',map_from_world=(10.,0.,0.))
+    source=GridMap([[0]*40 for _ in range(40)],.15,(7,-3))
+    report=review_candidates(profile,source,start=(10.,0.),calibration=calibration,session_id='current')
+    assert report['candidates'][1]['pose_map']==(10.25,0.,0.)
+    assert report['candidates'][1]['raw_cell_value']==0
+    with pytest.raises(ValueError,match='current map session'):
+        review_candidates(profile,source,calibration=calibration,session_id='old')
