@@ -11,7 +11,8 @@ def generate_launch_description():
             'require_navigation_release':('true',bool),'marker_size':('0.1',float),
             'insertion_depth':('0.50',float),'range_uncertainty':('0.04',float),
             'odom_topic':('/localisation/odometry/filtered',str),
-            'odom_frame':('docking_odom',str),'require_fusion_health':('true',bool)}
+            'odom_frame':('docking_odom',str),'require_fusion_health':('true',bool),
+            'fusion_wall_timeout':('0.35',float)}
     declared=[DeclareLaunchArgument(k,default_value=v[0]) for k,v in values.items()]
     def p(k):return ParameterValue(LaunchConfiguration(k),value_type=values[k][1])
     return LaunchDescription(declared+[
@@ -21,8 +22,10 @@ def generate_launch_description():
              parameters=[{'use_sim_time':p('use_sim_time'),'require_navigation_release':p('require_navigation_release'),
                           'insertion_depth':p('insertion_depth'),'range_uncertainty':p('range_uncertainty'),
                           'odom_topic':p('odom_topic'),'odom_frame':p('odom_frame'),
-                          'require_fusion_health':p('require_fusion_health')}]),
+                          'require_fusion_health':p('require_fusion_health'),
+                          'fusion_wall_timeout':p('fusion_wall_timeout')}]),
         Node(package='group17_forklift',executable='pickup_verifier.py',name='pickup_verifier',output='screen',
              parameters=[{'use_sim_time':p('use_sim_time'),'odom_topic':p('odom_topic'),
-                          'odom_frame':p('odom_frame'),'require_fusion_health':p('require_fusion_health')}]),
+                          'odom_frame':p('odom_frame'),'require_fusion_health':p('require_fusion_health'),
+                          'fusion_wall_timeout':p('fusion_wall_timeout')}]),
     ])

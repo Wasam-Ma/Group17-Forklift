@@ -194,7 +194,7 @@ class AlignmentWrapperTests(unittest.TestCase):
         n.pub.get_subscription_count.return_value=1
         n.get_clock=Mock(return_value=Mock(now=lambda:types.SimpleNamespace(nanoseconds=10**9)))
         n.parameters={'require_navigation_release':True,'require_fusion_health':True,
-                      'odom_topic':'/localisation/odometry/filtered','odom_frame':'docking_odom','input_timeout':0.5}
+                      'odom_topic':'/localisation/odometry/filtered','odom_frame':'docking_odom','input_timeout':0.5,'fusion_wall_timeout':0.35}
         n.p=lambda k:n.parameters[k]
         n.client=Mock();n.client.service_is_ready.return_value=True
         n.future=Future();n.client.call_async.return_value=n.future
@@ -335,7 +335,7 @@ class PickupWrapperTests(unittest.TestCase):
         n.positive_frames=0;n.last_sample=None;n.pub=Mock();n.status_pub=Mock()
         n.fusion_ready=True;n.fusion_time=10;n.fusion_stamp_ns=10**9;n.fusion_reason=''
         n.get_clock=lambda:types.SimpleNamespace(now=lambda:types.SimpleNamespace(nanoseconds=10**9))
-        n.get_parameter=lambda k:types.SimpleNamespace(value={'require_fusion_health':True,'odom_frame':'docking_odom'}[k])
+        n.get_parameter=lambda k:types.SimpleNamespace(value={'require_fusion_health':True,'odom_frame':'docking_odom','fusion_wall_timeout':0.35}[k])
         return n
 
     def test_needs_three_distinct_postlift_frames(self):
@@ -384,6 +384,14 @@ class FusionHealthTests(unittest.TestCase):
         return n
 
     def pickup_node(self):return PickupWrapperTests().node()
+
+    def test_explicit_vm_heartbeat_budget_keeps_ros_stamp_limit(self):
+        n=self.alignment_node()
+        n.parameters['fusion_wall_timeout']=0.75
+        self.assertIsNone(n.fusion_problem(10.36))
+        self.assertIn('heartbeat_stale',n.fusion_problem(10.76))
+        n.get_clock=lambda:types.SimpleNamespace(now=lambda:types.SimpleNamespace(nanoseconds=1600000000))
+        self.assertIn('stamp_stale',n.fusion_problem(10.2))
 
     def test_activation_without_fusion_health_is_rejected_before_navigation_release(self):
         n=self.alignment_node(active=False);n.fusion_ready=False

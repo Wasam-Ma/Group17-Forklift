@@ -31,7 +31,10 @@ class Alignment(Node):
         defaults['odom_topic'] = '/localisation/odometry/filtered'
         defaults['odom_frame'] = 'docking_odom'
         defaults['require_fusion_health'] = True
+        defaults['fusion_wall_timeout'] = 0.35
         for key,value in defaults.items():self.declare_parameter(key,value)
+        if not math.isfinite(self.p('fusion_wall_timeout')) or self.p('fusion_wall_timeout') <= 0:
+            raise ValueError('fusion_wall_timeout must be finite and positive')
         self.core = Docking(DockConfig(**{k:self.p(k) for k in vars(DockConfig())}))
         self.odom,self.odom_time,self.odom_stamp = None,-math.inf,0.0
         self.odom_stamp_ns = 0
@@ -97,7 +100,7 @@ class Alignment(Node):
     def fusion_problem(self,now):
         if not self.p('require_fusion_health'):return None
         if not self.fusion_ready:return self.fusion_reason or 'fusion_not_ready'
-        if now-self.fusion_time>0.35:return 'fusion_status_heartbeat_stale'
+        if now-self.fusion_time>self.p('fusion_wall_timeout'):return 'fusion_status_heartbeat_stale'
         age=(self.get_clock().now().nanoseconds-self.fusion_stamp_ns)/1e9
         if self.fusion_stamp_ns<=0 or not -0.05<=age<=0.5:return 'fusion_status_stamp_stale'
         return None

@@ -28,6 +28,10 @@ class PickupVerifier(Node):
         self.declare_parameter('odom_topic','/localisation/odometry/filtered')
         self.declare_parameter('odom_frame','docking_odom')
         self.declare_parameter('require_fusion_health',True)
+        self.declare_parameter('fusion_wall_timeout',0.35)
+        timeout=self.get_parameter('fusion_wall_timeout').value
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError('fusion_wall_timeout must be finite and positive')
         self.state='IDLE';self.baseline=None;self.base=None;self.fork=None
         self.joint=None;self.joint_time=-math.inf;self.motion=None;self.motion_time=-math.inf
         self.motion_stamp_ns=0
@@ -75,7 +79,7 @@ class PickupVerifier(Node):
     def fusion_problem(self,now):
         if not self.p('require_fusion_health'):return None
         if not self.fusion_ready:return self.fusion_reason or 'fusion_not_ready'
-        if now-self.fusion_time>0.35:return 'fusion_status_heartbeat_stale'
+        if now-self.fusion_time>self.get_parameter('fusion_wall_timeout').value:return 'fusion_status_heartbeat_stale'
         age=(self.get_clock().now().nanoseconds-self.fusion_stamp_ns)/1e9
         if self.fusion_stamp_ns<=0 or not -0.05<=age<=0.5:return 'fusion_status_stamp_stale'
         return None
