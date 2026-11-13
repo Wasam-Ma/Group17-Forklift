@@ -292,7 +292,7 @@ def add_pallet_marker(link, marker):
                       center_z + (middle - row) * cell, cell, white)
 
 
-def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True):
+def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False):
     sdf=ET.Element("sdf",version="1.12");world=el(sdf,"world",name="forklift_world")
     physics=el(world,"physics",name="physics",type="ignored")
     el(physics,"max_step_size",.001);el(physics,"real_time_factor",1)
@@ -307,7 +307,17 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True):
             if tag=="visual":
                 mat=el(item,"material");el(mat,"ambient",rgba);el(mat,"diffuse",rgba)
     ground=el(world,"model",name="ground");el(ground,"static","true");sdf_box(el(ground,"link",name="ground_link"),"ground",[20,20,.1],[0,0,-.05],"0.65 0.68 0.70 1")
-    for name,xyz,size in [("front_wall",[3,0,1.1],[.1,5,2.2]),("side_wall",[0,3,1.1],[6,.1,2.2]),("low_box",[2,1,.15],[.3,.3,.3])]:
+    # Opt-in engineering fixture: four walls at +/-3 m, clear interior 5.9 m.
+    # Extend both original walls to overlap the corners instead of leaving
+    # openings. The default two-wall fixture remains byte-for-byte unchanged.
+    walls = [("front_wall",[3,0,1.1],[.1,5,2.2]),
+             ("side_wall",[0,3,1.1],[6,.1,2.2])]
+    if closed_room:
+        walls = [("front_wall",[3,0,1.1],[.1,6.1,2.2]),
+                 ("side_wall",[0,3,1.1],[6.1,.1,2.2]),
+                 ("rear_wall",[-3,0,1.1],[.1,6.1,2.2]),
+                 ("back_wall",[0,-3,1.1],[6.1,.1,2.2])]
+    for name,xyz,size in walls + [("low_box",[2,1,.15],[.3,.3,.3])]:
         m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")
     if pallet:
         m=el(world,"model",name="pallet");el(m,"pose","1.55 0 0.003 0 0 0");el(m,"static","false")

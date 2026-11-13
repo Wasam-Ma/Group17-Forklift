@@ -54,3 +54,11 @@ The imported Ubuntu version passed driving, full unloaded lift travel, sensor ch
 - [ROS interfaces](docs/INTERFACES.md)
 - [Pallet marker and detection test](docs/MARKER_SPEC.md)
 - [Team handoff](docs/TEAM_HANDOFF.md)
+
+
+## Optional closed-room mapping fixture
+
+The default two-wall scene is preserved. For the four-wall engineering test,
+use `closed_room:=true` and follow [the closed-room test procedure](docs/CLOSED_ROOM_TEST.md).
+Restart simulation and localisation together and collect a fresh map; previous
+world/map alignment and route checks do not transfer automatically.
