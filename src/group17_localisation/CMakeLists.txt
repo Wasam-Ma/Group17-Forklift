@@ -9,9 +9,10 @@ install(
 )
 
 install(
-  PROGRAMS scripts/covariance_adapter.py
+  PROGRAMS scripts/covariance_adapter.py scripts/mapping_handoff.py scripts/mapping_audit.py
   DESTINATION lib/${PROJECT_NAME}
 )
-install(FILES scripts/fusion_checks.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/fusion_checks.py scripts/mapping_checks.py DESTINATION lib/${PROJECT_NAME})
 ament_package()
+
 

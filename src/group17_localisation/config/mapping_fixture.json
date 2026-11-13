@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reference_frame": "world",
+  "scope": "CURRENT FIXED GAZEBO TEST FIXTURE ONLY. Prior knowledge for engineering checks; never inject into an unknown-environment mission or SLAM map.",
+  "geometry_source": "Wasam-Ma/Group17-Forklift docs/geometry-handoff@37b37da5e60ede9a8887dcbe3eaccab4522eff75",
+  "unloaded_review_radius_m": 1.03,
+  "loaded_model_radius_m": 1.05285636796716,
+  "loaded_review_margin_m": 0.10,
+  "margin_status": "Provisional review allowance; Keran must calibrate planner/tracking margins. No radius reduction is authorised by a successful coverage check.",
+  "review_poses": [
+    {"name": "predocking_020m_gap", "load": "unloaded", "world_xy_yaw": [0.15, 0.0, 0.0]},
+    {"name": "B_preplacement", "load": "loaded", "world_xy_yaw": [-0.973913, -1.0, 0.0]},
+    {"name": "B_placement", "load": "loaded", "world_xy_yaw": [-0.673913, -1.0, 0.0]},
+    {"name": "B_withdrawn", "load": "unloaded", "world_xy_yaw": [-1.373913, -1.0, 0.0]}
+  ],
+  "not_approved": ["World/map correspondence", "Any navigation goal", "Routes between these poses", "Loaded tracking and clearance", "Pallet placement and withdrawal", "Camera view and pickup verification"]
+}
