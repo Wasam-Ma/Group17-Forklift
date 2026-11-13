@@ -71,6 +71,46 @@ def checked_covariance(cov, size, index, fallback, allow_missing_sentinel=False)
     return values
 
 
+class SensorInputGuard:
+    """Check individual sensor stamps independently of consumer readiness.
+
+    A consumer FAULT must not cut the EKF's measurement supply. This guard only
+    accepts fresh, increasing wheel/IMU stamps; it grants no permission to use
+    the EKF output. After a clock regression it rejects that sample and starts
+    a new input epoch. The separate FusionGate still requires an explicit
+    pipeline restart after a fault.
+    """
+
+    def __init__(self, timeout=0.35):
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError('timeout must be finite and positive')
+        self.timeout = float(timeout)
+        self._last_stamps = {}
+        self._last_ros_ns = None
+        self._last_wall = None
+
+    def accept(self, name, stamp_ns, wall, ros_ns):
+        if name not in ('wheel', 'imu'):
+            raise ValueError('unknown sensor input: ' + str(name))
+        if (isinstance(ros_ns, bool) or not isinstance(ros_ns, int) or
+                ros_ns <= 0 or not isinstance(wall, (int, float)) or
+                isinstance(wall, bool) or not math.isfinite(wall) or wall < 0):
+            return False
+        regressed = ((self._last_ros_ns is not None and ros_ns < self._last_ros_ns)
+                     or (self._last_wall is not None and wall < self._last_wall))
+        self._last_ros_ns, self._last_wall = ros_ns, float(wall)
+        if regressed:
+            self._last_stamps.clear()
+            return False
+        if (isinstance(stamp_ns, bool) or not isinstance(stamp_ns, int) or
+                stamp_ns <= 0 or ros_ns - stamp_ns > self.timeout * 1e9 or
+                stamp_ns - ros_ns > FusionGate.FUTURE_TOLERANCE_NS or
+                stamp_ns <= self._last_stamps.get(name, 0)):
+            return False
+        self._last_stamps[name] = stamp_ns
+        return True
+
+
 class FusionGate:
     """Require continuously fresh wheel, IMU and filter messages before use.
 
@@ -98,16 +138,43 @@ class FusionGate:
         self._warming_since = None
         self._last_ros_ns = None
         self._last_wall = None
+        self.first_fault = None
 
     def _source(self, name):
         if name not in self.SOURCES:
             raise ValueError('unknown fusion source: ' + str(name))
+
+    def _fault_snapshot(self, name, reason):
+        """Freeze the last observed timing, before removing a rejected source."""
+        sources = {}
+        for source in self.SOURCES:
+            if source not in self._samples:
+                sources[source] = {'seen': False}
+                continue
+            stamp, received = self._samples[source]
+            wall_age = self._last_wall - received
+            ros_age = (self._last_ros_ns - stamp) / 1e9
+            sources[source] = {
+                'seen': True, 'stamp_ns': stamp,
+                'wall_age_s': wall_age, 'ros_age_s': ros_age,
+                'wall_timeout': wall_age > self.timeout,
+                'ros_timeout': ros_age > self.timeout,
+                'future_stamp': -ros_age > self.FUTURE_TOLERANCE_NS / 1e9,
+            }
+        return {
+            'source': name, 'reason': str(reason), 'timeout_s': self.timeout,
+            'last_observed_ros_ns': self._last_ros_ns,
+            'last_observed_wall_monotonic_s': self._last_wall,
+            'sources': sources,
+        }
 
     def reject(self, name, reason):
         """Invalidate one source; a fault after READY cannot recover silently."""
         self._source(name)
         if self.state == 'FAULT':
             return
+        if self.state == 'READY':
+            self.first_fault = self._fault_snapshot(name, reason)
         self._samples.pop(name, None)
         self._warming_since = None
         self.reason = str(name) + ': ' + str(reason)
@@ -117,6 +184,8 @@ class FusionGate:
         if self.state == 'FAULT':
             return False
         was_ready = self.state == 'READY'
+        if was_ready:
+            self.first_fault = self._fault_snapshot('clock', reason)
         self._samples.clear()
         self._last_stamps.clear()
         self._warming_since = None

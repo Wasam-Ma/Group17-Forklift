@@ -3,6 +3,7 @@
 
 The EKF prediction is not a sensor-health heartbeat. After READY, losing any
 input locks the guarded output until this pipeline is restarted while stopped.
+Valid sensor inputs keep feeding the EKF even while the guarded output is locked.
 This node never publishes TF or velocity commands.
 """
 import copy
@@ -18,7 +19,7 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu
 from std_msgs.msg import String
 
-from fusion_checks import FusionGate, checked_covariance
+from fusion_checks import FusionGate, SensorInputGuard, checked_covariance
 
 
 def finite(values):
@@ -61,6 +62,7 @@ class CovarianceAdapter(Node):
         for key, value in defaults.items():
             self.declare_parameter(key, value)
         self.gate = FusionGate(timeout=self.p('input_timeout'), warmup=self.p('warmup'))
+        self.input_guard = SensorInputGuard(timeout=self.p('input_timeout'))
         self.previous_status = None
         self.odom_pub = self.create_publisher(Odometry, '/localisation/odom', 10)
         self.imu_pub = self.create_publisher(Imu, '/localisation/imu', qos_profile_sensor_data)
@@ -80,6 +82,15 @@ class CovarianceAdapter(Node):
         return self.gate.observe(source, stamp.sec*10**9+stamp.nanosec,
                                  time.monotonic(), self.get_clock().now().nanoseconds)
 
+    def accept_sensor_input(self, source, message):
+        stamp = message.header.stamp
+        stamp_ns = stamp.sec*10**9 + stamp.nanosec
+        wall, ros_ns = time.monotonic(), self.get_clock().now().nanoseconds
+        # The output gate may latch here because any source timed out. That
+        # must not suppress this valid measurement on its way into the EKF.
+        self.gate.observe(source, stamp_ns, wall, ros_ns)
+        return self.input_guard.accept(source, stamp_ns, wall, ros_ns)
+
     def odom_callback(self, message):
         try:
             if message.header.frame_id != 'odom' or message.child_frame_id != 'base_footprint':
@@ -91,7 +102,7 @@ class CovarianceAdapter(Node):
         except (ValueError, TypeError) as error:
             self.gate.reject('wheel', str(error))
             return
-        if self.observe('wheel', message):
+        if self.accept_sensor_input('wheel', message):
             corrected = copy.deepcopy(message)
             corrected.twist.covariance = covariance
             self.odom_pub.publish(corrected)
@@ -108,7 +119,7 @@ class CovarianceAdapter(Node):
         except (ValueError, TypeError) as error:
             self.gate.reject('imu', str(error))
             return
-        if self.observe('imu', message):
+        if self.accept_sensor_input('imu', message):
             corrected = copy.deepcopy(message)
             corrected.angular_velocity_covariance = covariance
             self.imu_pub.publish(corrected)
@@ -137,11 +148,15 @@ class CovarianceAdapter(Node):
             'topic': '/localisation/odometry/filtered', 'frame_id': 'docking_odom',
             'stamp_ns': self.get_clock().now().nanoseconds,
             'tf_publisher': False, 'scope': 'local_relative_docking_only',
+            'first_fault': self.gate.first_fault,
         }
         self.status_pub.publish(String(data=json.dumps(status)))
         key = (self.gate.state, self.gate.reason)
         if key != self.previous_status:
             self.get_logger().info('Fusion ' + self.gate.state + ': ' + self.gate.reason)
+            if self.gate.first_fault is not None:
+                self.get_logger().info('Fusion first fault timing: ' +
+                                       json.dumps(self.gate.first_fault))
             self.previous_status = key
 
 

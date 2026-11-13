@@ -57,6 +57,20 @@ the consumer estimate. Recover while stopped by restarting localisation and
 resetting/restarting docking. The filter may keep predicting, which is why the
 internal prediction topic must never bypass the guard.
 
+The 13 November correction separates sensor forwarding from that consumer
+lockout. Valid, fresh, increasing wheel/IMU measurements continue to reach the
+EKF after a FAULT; stale, future, repeated or malformed inputs remain rejected.
+This avoids starving the EKF because its consumer watchdog tripped. It does not
+automatically reopen the guarded feedback. `fusion_status.first_fault` freezes
+the first fault's source, reason, and last observed per-source wall/ROS ages.
+For a timeout, its `wall_timeout` and `ros_timeout` flags distinguish an arrival
+gap from an old measurement stamp. The first snapshot is also logged once.
+
+The observed post-fault EKF receive rate of about 4 Hz is not proof of the
+original timeout cause: the previous adapter stopped feeding the EKF after
+locking out. Run the stationary retest in docs/FUSED_DOCKING.md before motion.
+The 0.35 s timeout and 0.5 s warmup are unchanged.
+
 Existing valid nonzero source covariance is retained. Entirely zero covariance
 gets the existing **provisional** fused-component variance:
 

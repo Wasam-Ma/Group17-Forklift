@@ -25,7 +25,9 @@ changed by this update.
 - Parent frame: **`docking_odom`**, child frame: **`base_footprint`**.
 - Status: `std_msgs/msg/String` containing JSON with `state`, `ready`, `reason`,
   `frame_id`, and integer `stamp_ns` (ROS time nanoseconds).
-- Filter frequency: 30 Hz. Steady-clock guard/status checks: 20 Hz.
+- Configured filter frequency: 30 Hz. Steady-clock guard/status checks: 20 Hz.
+  Measure actual received rates in the reference VM; configuration is not a
+  measured rate or latency guarantee.
 - Both sensor inputs and the prediction must remain valid and fresh for at least
   0.5 seconds before the gate reaches `READY`.
 - Default source timeout: 0.35 seconds, checked against arrival wall time and
@@ -33,6 +35,13 @@ changed by this update.
 - Once ready, a source fault or timeout latches `FAULT`. Restoring a stream does
   not silently resume the mission; restart localisation and reset/restart the
   docking nodes while the vehicle is stopped.
+- Valid sensor forwarding is independent of the consumer lockout. Even after
+  `FAULT`, fresh, increasing, validated wheel/IMU packets keep feeding the EKF.
+  This cannot re-enable the guarded estimate. Stale, future, duplicate or
+  malformed input is rejected in either state.
+- `first_fault` in the status JSON freezes timing at the first fault: source,
+  reason, configured timeout, last observed clocks, and each source's wall age
+  and ROS message age with timeout flags. Later recovery cannot overwrite it.
 
 The public feedback is gated; `/localisation/ekf_prediction` is **not** a healthy
 sensor heartbeat and must not be fed directly into docking. An EKF may continue
@@ -120,6 +129,7 @@ Then launch separately:
 Terminal 1 — simulation, retaining the previously working VM rendering settings:
 
 ```bash
+LIBGL_ALWAYS_SOFTWARE=true QT_QPA_PLATFORM=xcb \
 ros2 launch group17_forklift sim.launch.py \
   sensors:=true pallet_marker:=true aruco:=false
 ```
@@ -178,6 +188,42 @@ updated. `odom_topic`, `odom_frame` and `require_fusion_health` are explicit Imi
 parameters; there is no automatic fallback. A raw-source experiment would also
 need valid covariance and an explicit health-check override, and would not test
 wheel + IMU fusion. It is not the acceptance path above.
+
+## Stationary retest after the input-forwarding correction
+
+An observed failure briefly reached READY, then latched `filter: source_timeout`.
+After that latch, raw wheel/IMU receive rates were about 82 Hz and the internal
+EKF receive rate about 4 Hz. The old adapter also stopped sensor forwarding on
+FAULT, so these post-fault rates cannot identify the original trigger. The
+13 November fix removes that input/output coupling and adds first-fault timing;
+it does not establish live acceptance or relax the timeout.
+
+With the vehicle stationary, stop only the localisation launch, rebuild its
+updated package, source the overlay, and restart that launch. Keep the existing
+simulator and ROS_DOMAIN_ID; do not launch duplicate adapters, filters or SLAM
+nodes. Observe the status for at least 30 wall seconds, rather than accepting a
+single READY sample:
+
+```bash
+timeout 30s ros2 topic echo /localisation/fusion_status std_msgs/msg/String \
+  --no-daemon --qos-reliability best_effort
+```
+
+`timeout` returning 124 at the end of this observation is expected. If a fault
+appears, preserve `first_fault` and the launch logs before restarting again.
+With no motion publisher active, compare raw inputs, adapter outputs and EKF:
+
+```bash
+timeout 15s ros2 topic hz \
+  /drive_controller/odom /imu /localisation/odom /localisation/imu \
+  /localisation/ekf_prediction \
+  --wall-time --window 100 --qos-reliability best_effort
+```
+
+These are subscriber receive rates, not localisation accuracy measurements.
+Verify raw and validated inputs continue together even while the guarded output
+is locked. Do not tune the timeout just to mask an unexplained stall. Motion
+testing remains conditional on a stable READY status and the checks below.
 
 ## Required live acceptance
 

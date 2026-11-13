@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
-from fusion_checks import FusionGate
+from fusion_checks import FusionGate, SensorInputGuard
 
 
 def ns(**values):
@@ -25,6 +25,7 @@ def load_adapter():
     modules['rclpy.qos'].qos_profile_sensor_data = object()
     for name, value in [('nav_msgs.msg', 'Odometry'), ('sensor_msgs.msg', 'Imu'), ('std_msgs.msg', 'String')]:
         setattr(modules[name], value, type(value, (), {}))
+    modules['std_msgs.msg'].String = lambda **kwargs: ns(**kwargs)
     spec = importlib.util.spec_from_file_location('adapter_test_subject', SCRIPTS / 'covariance_adapter.py')
     module = importlib.util.module_from_spec(spec)
     with patch.dict(sys.modules, modules):
@@ -40,12 +41,15 @@ class AdapterTests(unittest.TestCase):
     def setUp(self):
         self.node = object.__new__(self.module.CovarianceAdapter)
         self.node.gate = FusionGate(timeout=.35, warmup=.5)
+        self.node.input_guard = SensorInputGuard(timeout=.35)
         self.node.clock_ns = 10*10**9
         self.node.get_clock = lambda: ns(now=lambda: ns(nanoseconds=self.node.clock_ns))
         self.node.p = lambda name: {'assumed_wheel_velocity_variance': .0025,
                                    'assumed_imu_yaw_rate_variance': .0004}[name]
-        for name in ('odom_pub', 'imu_pub', 'filtered_pub'):
+        for name in ('odom_pub', 'imu_pub', 'filtered_pub', 'status_pub'):
             setattr(self.node, name, Mock())
+        self.node.previous_status = None
+        self.node.get_logger = Mock(return_value=Mock())
 
     def header(self, frame):
         stamp = self.node.clock_ns
@@ -137,6 +141,96 @@ class AdapterTests(unittest.TestCase):
         with patch.object(self.module.time, 'monotonic', return_value=0):
             self.node.filtered_callback(message)
         self.node.filtered_pub.publish.assert_not_called()
+
+    def filter_fault(self):
+        self.warm()
+        for i in range(8, 13):
+            self.step(i/10, filtered=False)
+        self.assertEqual(self.node.gate.state, 'FAULT')
+        self.assertIn('filter', self.node.gate.reason)
+
+    def test_filter_timeout_keeps_valid_wheel_and_imu_inputs_flowing(self):
+        self.filter_fault()
+        wheel_count = self.node.odom_pub.publish.call_count
+        imu_count = self.node.imu_pub.publish.call_count
+        filtered_count = self.node.filtered_pub.publish.call_count
+        for i in range(13, 19):
+            self.step(i/10)
+        self.assertEqual(self.node.odom_pub.publish.call_count, wheel_count + 6)
+        self.assertEqual(self.node.imu_pub.publish.call_count, imu_count + 6)
+        self.assertEqual(self.node.filtered_pub.publish.call_count, filtered_count)
+        self.assertEqual(self.node.gate.state, 'FAULT')
+
+    def test_first_fresh_input_after_outage_feeds_ekf_but_latches_output(self):
+        self.warm()
+        counts = [pub.publish.call_count for pub in
+                  (self.node.odom_pub, self.node.imu_pub, self.node.filtered_pub)]
+        self.step(1.2)
+        self.assertEqual(self.node.gate.state, 'FAULT')
+        self.assertEqual(self.node.odom_pub.publish.call_count, counts[0] + 1)
+        self.assertEqual(self.node.imu_pub.publish.call_count, counts[1] + 1)
+        self.assertEqual(self.node.filtered_pub.publish.call_count, counts[2])
+
+    def test_stale_future_duplicate_and_old_sensor_stamps_block_after_fault(self):
+        self.filter_fault()
+        # Duplicate/old messages remain within the age window; freshness alone
+        # must not let replayed measurements reach the EKF after a fault.
+        self.node.clock_ns = 11_300_000_000
+        for offset in (-.5, .051, -.1, -.15):
+            for factory, callback, publisher in (
+                    (self.odom, self.node.odom_callback, self.node.odom_pub),
+                    (self.imu, self.node.imu_callback, self.node.imu_pub)):
+                with self.subTest(offset=offset, factory=factory.__name__):
+                    message = factory()
+                    stamp = round(self.node.clock_ns + offset*1e9)
+                    message.header.stamp = ns(sec=stamp//10**9, nanosec=stamp % 10**9)
+                    count = publisher.publish.call_count
+                    with patch.object(self.module.time, 'monotonic', return_value=1.3):
+                        callback(message)
+                    self.assertEqual(publisher.publish.call_count, count)
+        self.step(1.4)
+        self.assertEqual(self.node.gate.state, 'FAULT')
+
+    def test_malformed_sources_still_block_after_fault(self):
+        self.filter_fault()
+        self.node.clock_ns = 11_300_000_000
+        cases = [('wheel', 'frame'), ('wheel', 'nan'), ('wheel', 'covariance'),
+                 ('imu', 'frame'), ('imu', 'nan'), ('imu', 'sentinel')]
+        for source, error in cases:
+            with self.subTest(source=source, error=error):
+                message = self.odom() if source == 'wheel' else self.imu()
+                publisher = self.node.odom_pub if source == 'wheel' else self.node.imu_pub
+                callback = self.node.odom_callback if source == 'wheel' else self.node.imu_callback
+                if error == 'frame':
+                    message.header.frame_id = 'incorrect_frame'
+                elif error == 'nan':
+                    if source == 'wheel':
+                        message.twist.twist.linear.x = float('nan')
+                    else:
+                        message.angular_velocity.z = float('nan')
+                elif error == 'covariance':
+                    message.twist.covariance[0] = -1.0
+                else:
+                    message.angular_velocity_covariance[0] = -1.0
+                count = publisher.publish.call_count
+                with patch.object(self.module.time, 'monotonic', return_value=1.3):
+                    callback(message)
+                self.assertEqual(publisher.publish.call_count, count)
+
+    def test_fault_status_preserves_first_timeout_timing_after_inputs_resume(self):
+        import copy
+        import json
+        self.filter_fault()
+        first_fault = copy.deepcopy(self.node.gate.first_fault)
+        self.step(1.3)
+        with patch.object(self.module.time, 'monotonic', return_value=1.3):
+            self.node.tick()
+        status = json.loads(self.node.status_pub.publish.call_args.args[0].data)
+        self.assertEqual(status['first_fault'], first_fault)
+        self.assertEqual(status['first_fault']['source'], 'filter')
+        self.assertFalse(status['ready'])
+        self.assertTrue(status['first_fault']['sources']['filter']['wall_timeout'])
+        self.assertFalse(status['first_fault']['sources']['wheel']['wall_timeout'])
 
 
 if __name__ == '__main__':

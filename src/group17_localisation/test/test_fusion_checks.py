@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from fusion_checks import FusionGate, checked_covariance
+from fusion_checks import FusionGate, SensorInputGuard, checked_covariance
 
 
 class CovarianceTests(unittest.TestCase):
@@ -65,6 +65,47 @@ class CovarianceTests(unittest.TestCase):
     def test_zero_variance_cannot_have_nonzero_correlation(self):
         with self.assertRaises(ValueError):
             checked_covariance([0.0, .1, 0.0, .1, 1.0, 0.0, 0.0, 0.0, 1.0], 9, 8, .1)
+
+
+class SensorInputGuardTests(unittest.TestCase):
+    def test_sources_have_independent_increasing_stamps(self):
+        guard = SensorInputGuard()
+        self.assertTrue(guard.accept('wheel', 10_000_000_000, 0.0, 10_000_000_000))
+        self.assertTrue(guard.accept('imu', 10_000_000_000, 0.0, 10_000_000_000))
+        self.assertFalse(guard.accept('imu', 10_000_000_000, .1, 10_100_000_000))
+        self.assertFalse(guard.accept('imu', 9_999_000_000, .1, 10_100_000_000))
+        self.assertTrue(guard.accept('imu', 10_100_000_000, .1, 10_100_000_000))
+
+    def test_valid_new_input_after_outage_is_accepted(self):
+        guard = SensorInputGuard()
+        self.assertTrue(guard.accept('wheel', 10_000_000_000, 0.0, 10_000_000_000))
+        self.assertTrue(guard.accept('wheel', 11_000_000_000, 1.0, 11_000_000_000))
+
+    def test_invalid_stale_and_future_stamps_are_rejected(self):
+        for stamp in (0, -1, True, math.nan, 10.0, 9_649_000_000, 10_051_000_000):
+            with self.subTest(stamp=stamp):
+                self.assertFalse(SensorInputGuard().accept('wheel', stamp, 0.0, 10_000_000_000))
+
+    def test_clock_regression_discards_transition_then_allows_new_sensor_epoch(self):
+        guard = SensorInputGuard()
+        self.assertTrue(guard.accept('imu', 10_000_000_000, 1.0, 10_000_000_000))
+        self.assertFalse(guard.accept('imu', 1_000_000_000, 1.1, 1_000_000_000))
+        self.assertTrue(guard.accept('imu', 1_010_000_000, 1.2, 1_010_000_000))
+        self.assertFalse(guard.accept('imu', 1_020_000_000, 1.0, 1_020_000_000))
+
+    def test_invalid_clocks_never_accept_sensor_data(self):
+        for wall, ros_ns in ((0.0, 0), (0.0, True), (0.0, math.nan),
+                             (-1.0, 10_000_000_000), (math.nan, 10_000_000_000),
+                             (math.inf, 10_000_000_000), (True, 10_000_000_000)):
+            with self.subTest(wall=wall, ros_ns=ros_ns):
+                self.assertFalse(SensorInputGuard().accept('imu', 10_000_000_000, wall, ros_ns))
+
+    def test_invalid_timeout_and_unrecognised_source_are_rejected(self):
+        for timeout in (0, -1, math.nan, math.inf):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                SensorInputGuard(timeout)
+        with self.assertRaises(ValueError):
+            SensorInputGuard().accept('filter', 10_000_000_000, 0.0, 10_000_000_000)
 
 
 class FusionGateTests(unittest.TestCase):
@@ -210,6 +251,37 @@ class FusionGateTests(unittest.TestCase):
         gate = FusionGate()
         with self.assertRaises(ValueError):
             gate.observe('camera', self.ros(0.0), 0.0, self.ros(0.0))
+
+    def test_timeout_snapshot_distinguishes_wall_arrival_and_ros_message_age(self):
+        gate = self.ready_gate()
+        self.assertFalse(gate.ready(.36, self.ros(0.0)))
+        timing = gate.first_fault['sources']['wheel']
+        self.assertTrue(timing['wall_timeout'])
+        self.assertFalse(timing['ros_timeout'])
+        self.assertAlmostEqual(timing['wall_age_s'], .36)
+        self.assertAlmostEqual(timing['ros_age_s'], 0.0)
+
+        gate = self.ready_gate()
+        self.assertFalse(gate.ready(.1, self.ros(.36)))
+        timing = gate.first_fault['sources']['wheel']
+        self.assertFalse(timing['wall_timeout'])
+        self.assertTrue(timing['ros_timeout'])
+
+    def test_first_fault_diagnostics_cannot_be_overwritten(self):
+        import copy
+        gate = self.ready_gate()
+        gate.reject('imu', 'invalid_gyro')
+        evidence = copy.deepcopy(gate.first_fault)
+        gate.reject('filter', 'another_error')
+        self.assertFalse(gate.ready(10.0, self.ros(10.0)))
+        self.assertEqual(gate.first_fault, evidence)
+        self.assertEqual(evidence['reason'], 'invalid_gyro')
+
+    def test_clock_fault_keeps_diagnostic_snapshot_before_clearing_samples(self):
+        gate = self.ready_gate()
+        self.assertFalse(gate.ready(.1, 0))
+        self.assertEqual(gate.first_fault['source'], 'clock')
+        self.assertTrue(gate.first_fault['sources']['wheel']['seen'])
 
 
 if __name__ == '__main__':
