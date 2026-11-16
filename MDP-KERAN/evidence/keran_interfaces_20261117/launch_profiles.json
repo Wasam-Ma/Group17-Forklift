@@ -1,0 +1,21 @@
+[
+  {
+    "profile": "unloaded",
+    "launch_started": true,
+    "enabled": false,
+    "installed_robot_radius_m": 1.03,
+    "follower_profile_matches": true,
+    "current_task_state_required": true
+  },
+  {
+    "profile": "loaded",
+    "launch_started": true,
+    "enabled": false,
+    "installed_robot_radius_m": 1.16,
+    "follower_profile_matches": true,
+    "current_task_state_required": true
+  },
+  {
+    "unsafe_loaded_override_rejected": true
+  }
+]

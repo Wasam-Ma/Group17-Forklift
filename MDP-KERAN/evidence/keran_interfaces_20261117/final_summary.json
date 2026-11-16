@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-17",
+  "scope": "Keran navigation-only local interface update; no vehicle or Gazebo motion",
+  "published_baseline": "e7a548e6dd87908caeb81ae8b1b3f51ce78c270f",
+  "github_uploaded": false,
+  "source_tests_passed": 219,
+  "installed_package_tests_passed": 190,
+  "installed_files_match": 33,
+  "disabled_launch_profiles_passed": [
+    "unloaded",
+    "loaded"
+  ],
+  "unsafe_loaded_override_rejected": true,
+  "features": {
+    "transport_state_and_bridge": true,
+    "loaded_profile_required": true,
+    "fresh_stationary_acquisition_in_production": true,
+    "leg_transition_requires_explicit_acquisition": true,
+    "startup_only_profile_and_radius": true,
+    "docking_capture_filter": true,
+    "map_bound_scene_goal_preview": true,
+    "provided_load_pose_radius_recalculation": true
+  },
+  "peer_contract": {
+    "source": "integration/jazzy-harmonic@56ff9fb and integration/lyrical-jetty@15c8bc1",
+    "nominal_handover_gap_m": 0.2,
+    "maximum_alignment_travel_m": 0.35,
+    "keran_alignment_reserve_m": 0.05,
+    "still_requires_Imi_confirmation": true
+  },
+  "historical_map_diagnostic": {
+    "source_date": "2026-11-14",
+    "input_provenance": "work/keran-interfaces-20261117/historical-preview/provenance.json",
+    "algorithm": "mdp",
+    "routes": {
+      "pickup_preapproach": {
+        "status": "success",
+        "clear": true
+      },
+      "B_preplacement": {
+        "status": "success",
+        "clear": true
+      }
+    },
+    "source": "historical_reference",
+    "authorizes_motion": false
+  },
+  "acceptance": {
+    "new_combined_gazebo_run": false,
+    "Imi_joint_control_handover": false,
+    "loaded_physics_route": false,
+    "pallet_placement": false,
+    "reverse_withdrawal": false,
+    "global_map_alignment": false
+  },
+  "no_teammate_source_modified": true,
+  "original_team_checkout_clean": true,
+  "old_map_input_hashes_unchanged": true,
+  "source_module_sha256": {
+    "src/mdp_keran/mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "src/mdp_keran/mdp_keran/candidate_selection.py": "5d9d48348d4e152d0457df64784f9ff3da6aa4b7b727a6c4f7a3dde88ab40379",
+    "src/mdp_keran/mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "src/mdp_keran/mdp_keran/docking_abort_node.py": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a",
+    "src/mdp_keran/mdp_keran/exploration.py": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+    "src/mdp_keran/mdp_keran/exploration_node.py": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+    "src/mdp_keran/mdp_keran/fixture_node.py": "78f40ee4fa18e5c9adc862c10b427bbee53e5922b86447d5901e472043a887f0",
+    "src/mdp_keran/mdp_keran/follower_node.py": "46994b300cd4759817129a2251d756b01cb953bde26b2f65f21f3a177ed7a7f8",
+    "src/mdp_keran/mdp_keran/geometry.py": "931d08268282f17da7a3a3f1c335d2e1949329523ab6d9357fbd719f6d4a1bbf",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+    "src/mdp_keran/mdp_keran/navigation_contract.py": "5e398024f2dbd24afd6784acb97c690e7274dd3f2bef7edbbae4968b58c5eb88",
+    "src/mdp_keran/mdp_keran/planner_node.py": "f4d762cd412b820dd085a97f5ce163cbb4c8c080957b798cdd77936091fb014d",
+    "src/mdp_keran/mdp_keran/predocking.py": "6d820f49fa4b2f6df170ef50716dc26280128801dbaef5b7d8eba395b88eb2d7",
+    "src/mdp_keran/mdp_keran/ros_utils.py": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+    "src/mdp_keran/mdp_keran/scene_goal_delivery.py": "44565f2df02b21f90127786d7067ecb62de8d989f6959adec11b6e413372f3d7",
+    "src/mdp_keran/mdp_keran/scene_waypoints.py": "a4372c27b781c96bf9b4518bbd4b74126401de1a3a0da4f71cb9a25e72135f64",
+    "src/mdp_keran/mdp_keran/spatial_review.py": "2c7c1c2ed156495a3e6bba1a009224e9fac460cd75fc58072d4030dc4eeeaf3a",
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": "306251dd0ce8dd2ac7b77c2bb73d0dd7b0a3fc11de9dc0ab81434c766c3d045e",
+    "src/mdp_keran/mdp_keran/tracking.py": "0029e765720c933b910f861e5a9d66fb29b63c9b9611f77aacc20fb2478219e4",
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57"
+  },
+  "installed_first_attempt_note": "Missing sourced install overlay; corrected environment and reran. Original log retained under work.",
+  "evidence_sha256": {
+    "build.log": "93496f2e172eb2e85857bc78164e578c9a593eb855abedeec23112985c594a1c",
+    "changed_package_files.json": "13cc92d302974c0211e8149f7500b9d59d2d8d265593822c5fc2c874dd97b728",
+    "installed_source_audit.json": "9b0fe91f67aba77aae1d088b8270d20ca6b202fb060bbf5bc327ce9a1f0eac04",
+    "installed_tests.log": "5159eef602b8d763419fe205c59ff393facca6a1bbd795f45b4471c9c28ce320",
+    "launch_profiles.json": "3727b4e0c001935fa4739a556cf3848732d49cdbc2d8a0f196956489b2e6c6e6",
+    "loaded_launch.log": "55e8a0920dae4352c5671876ba96f2e112232a20124fd8770a8e096eb32ed2e7",
+    "source_tests.log": "1e50bec3348959563a561648eac096e0a465ab106b1c016fbf89543ca2c9d9ae",
+    "unloaded_launch.log": "36b9bd3cc98d26e1a79651b4901c36a7e20d9e3c9c6c3fc0a72bff16f534f634"
+  }
+}

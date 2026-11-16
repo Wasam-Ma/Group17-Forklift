@@ -25,6 +25,8 @@ def validate_frame_pairs(pairs, minimum_baseline=.20, xy_tolerance=.05,
             raise ValueError('Calibration limits must be positive and finite')
     if len(pairs) < 2:
         raise ValueError('At least two independent world/map samples are required')
+    if any(not isinstance(p.get('session_id'),str) or not p['session_id'].strip() for p in pairs):
+        raise ValueError('A nonempty string map-session identifier is required')
     sessions = {p.get('session_id') for p in pairs}
     if len(sessions) != 1 or None in sessions or '' in sessions:
         raise ValueError('All pairs must belong to one identified map session')

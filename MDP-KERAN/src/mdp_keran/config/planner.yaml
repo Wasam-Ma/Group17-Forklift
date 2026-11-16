@@ -16,10 +16,18 @@ mdp_planner:
     approach_preferred_tip_gap: 0.30
     approach_candidate_tip_gaps: [0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70, 0.80, 1.00]
     approach_extra_clearance: 0.05
+    # Same nominal capture/travel limits as the reviewed Imi controller.
+    # Actual camera visibility and physical docking still need joint acceptance.
+    docking_minimum_entry_range: 0.95
+    docking_maximum_entry_range: 1.842
+    docking_handover_tip_gap: 0.20
+    docking_maximum_alignment_travel: 0.35
+    docking_alignment_reserve: 0.05
     path_topic: /mdp/path
     # Default unloaded profile; navigation.launch.py selects the profile floor.
     # Loaded uses 1.16 m. The 0.10 m engineering allowance is not calibrated.
     robot_radius: 1.03
+    footprint_profile: unloaded
     allow_unknown: false
     occupied_threshold: 65
     discount: 0.95
@@ -50,5 +58,7 @@ mdp_follower:
     pose_timeout: 0.7
     path_timeout: 2.0
     enabled: false
+    footprint_profile: unloaded
+    require_task_state: true
     cmd_topic: /drive_controller/cmd_vel
     base_frame: base_footprint

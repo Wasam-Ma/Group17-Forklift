@@ -20,11 +20,14 @@ def launch_nodes(context):
         Node(package='mdp_keran', executable='planner', name='mdp_planner', output='screen',
              parameters=[str(share/'config/planner.yaml'), common,
                          {'algorithm': LaunchConfiguration('algorithm'), 'robot_radius': radius,
+                          'footprint_profile': LaunchConfiguration('footprint_profile'),
                           'goal_mode': LaunchConfiguration('goal_mode'),
                           'allow_unknown': ParameterValue(LaunchConfiguration('allow_unknown'), value_type=bool)}]),
         Node(package='mdp_keran', executable='follower', name='mdp_follower', output='screen',
              parameters=[str(share/'config/planner.yaml'), common,
-                         {'enabled': ParameterValue(LaunchConfiguration('enabled'), value_type=bool)}])]
+                         {'enabled': ParameterValue(LaunchConfiguration('enabled'), value_type=bool),
+                          'footprint_profile': LaunchConfiguration('footprint_profile'),
+                          'require_task_state': True}])]
 
 
 def generate_launch_description():

@@ -5,9 +5,9 @@ import pytest
 from mdp_keran.core import GridMap, Config
 from mdp_keran.astar import AStarPlanner
 from mdp_keran.map_adapter import prepare_grid
-from mdp_keran.candidate_selection import ApproachConfig, candidates_for_target, select_approach
+from mdp_keran.candidate_selection import ApproachConfig, DockingCapture, candidates_for_target, select_approach
 
-TOY=ApproachConfig(fork_tip_forward=.20, preferred_tip_gap=.60)
+TOY=ApproachConfig(fork_tip_forward=.20, preferred_tip_gap=.60, docking_capture=None)
 
 
 def engine(source, config=None):
@@ -73,3 +73,23 @@ def test_missing_clearance_inflation_is_rejected():
     {'pallet_width':-1.0},{'candidate_tip_gaps':()}])
 def test_invalid_contract_parameters_are_rejected(changes):
     with pytest.raises(ValueError):replace(ApproachConfig(),**changes)
+
+
+def test_far_candidates_rejected_even_when_the_map_route_exists():
+    source=GridMap([[0]*100 for _ in range(100)],.1,(-5.,-5.))
+    grid,_=prepare_grid(source,2500,allow_unknown=False)
+    config=ApproachConfig(preferred_tip_gap=.60)
+    planner=AStarPlanner(grid,Config(robot_radius=1.03+config.extra_clearance+grid.resolution/math.sqrt(2)))
+    report,result=select_approach(source,planner,(-1.,0.,0.),(1.55,0.,0.),1.03,config,evaluate_all=True)
+    assert result.status=='success' and report['selected_tip_gap_m']<=.50
+    far=[c for c in report['candidates'] if c['tip_gap_m']>=.60]
+    assert far and all('docking_alignment_travel' in c['blockers'] and not c['selected'] for c in far)
+    assert not next(c for c in report['candidates'] if c['selected'])['docking_capture']['actual_visibility_and_capture_verified']
+
+
+def test_capture_range_and_travel_budgets_are_both_enforced():
+    limits=DockingCapture()
+    assert not limits.review(.35,.90)['blockers']
+    assert 'docking_alignment_travel' in limits.review(.60,.90)['blockers']
+    assert 'docking_entry_range' in limits.review(.35,.20)['blockers']
+    with pytest.raises(ValueError):DockingCapture(alignment_reserve=.35)

@@ -3,6 +3,7 @@ import math
 import json
 from dataclasses import replace
 import time
+import uuid
 import rclpy
 from rclpy.node import Node
 from rclpy.clock import Clock, ClockType
@@ -15,7 +16,10 @@ from .core import GridMap, Config
 from .map_adapter import prepare_grid
 from .astar import create_planner
 from .ros_utils import yaw, in_frame, odom_pose
-from .candidate_selection import ApproachConfig, select_approach
+from .candidate_selection import ApproachConfig, DockingCapture, select_approach
+from .navigation_contract import startup_only_parameters
+from .scene_goal_delivery import source_map_digest, default_profiles
+from .geometry import select_radius
 
 
 class PlannerNode(Node):
@@ -23,7 +27,8 @@ class PlannerNode(Node):
         super().__init__('mdp_planner', parameter_overrides=parameter_overrides)
         defaults = dict(algorithm='mdp', map_topic='/map', odom_topic='/drive_controller/odom',
                         pose_topic='/mdp/pose', goal_topic='/goal_pose', path_topic='/mdp/path',
-                        robot_radius=1.03, allow_unknown=False, occupied_threshold=65, discount=0.95,
+                        robot_radius=1.03, footprint_profile='unloaded',
+                        allow_unknown=False, occupied_threshold=65, discount=0.95,
                         intended_probability=0.8, unknown_cost=4.0, proximity_cost=3.0,
                         proximity_radius=1.0, tolerance=1e-4, max_iterations=2000,
                         max_cells=2500, pose_timeout=1.0, map_timeout=0.0,
@@ -32,6 +37,9 @@ class PlannerNode(Node):
                         approach_pallet_length=.60, approach_pallet_width=.80,
                         approach_fork_tip_forward=.90, approach_minimum_tip_gap=.20,
                         approach_preferred_tip_gap=.30, approach_extra_clearance=.05,
+                        docking_minimum_entry_range=.95,docking_maximum_entry_range=1.842,
+                        docking_handover_tip_gap=.20,docking_maximum_alignment_travel=.35,
+                        docking_alignment_reserve=.05,
                         approach_candidate_tip_gaps=[.20, .25, .30, .35, .40, .50, .60, .70, .80, 1.00])
         for name, value in defaults.items():
             self.declare_parameter(name, value)
@@ -40,9 +48,18 @@ class PlannerNode(Node):
             raise ValueError('pose_source must be odom or pose')
         if self.p('goal_mode') not in ('explicit', 'approach'):
             raise ValueError('goal_mode must be explicit or approach')
+        if self.p('footprint_profile') not in ('unloaded','loaded'):
+            raise ValueError('Unknown footprint_profile')
+        if self.p('footprint_profile')=='loaded' and self.p('goal_mode')!='explicit':
+            raise ValueError('Loaded transport requires an explicit vehicle goal')
+        select_radius(default_profiles(),self.p('footprint_profile'),self.p('robot_radius'))
+        self.add_on_set_parameters_callback(startup_only_parameters(
+            ('footprint_profile','robot_radius','goal_mode')+
+            tuple(k for k in defaults if k.startswith(('approach_','docking_')))))
         if self.p('goal_mode') == 'approach' and self.p('allow_unknown'):
             raise ValueError('Approach selection requires unknown cells to remain blocked')
-        self.approach_config = ApproachConfig(**{
+        capture=DockingCapture(**{key:self.p('docking_'+key) for key in vars(DockingCapture())})
+        self.approach_config = ApproachConfig(docking_capture=capture, **{
             key: self.p('approach_'+key) for key in (
                 'pallet_length', 'pallet_width', 'fork_tip_forward', 'minimum_tip_gap',
                 'preferred_tip_gap', 'extra_clearance', 'candidate_tip_gaps')})
@@ -57,6 +74,9 @@ class PlannerNode(Node):
         self.status_pub = self.create_publisher(String, '/mdp/status', durable)
         self.create_subscription(OccupancyGrid, self.p('map_topic'), self.map_cb, durable)
         self.candidate_status_pub = self.create_publisher(String, '/mdp/candidate_status', durable)
+        self.context_pub = self.create_publisher(String, '/mdp/planning_context', durable)
+        self.instance_id=uuid.uuid4().hex
+        self.source_map_sha256=None
         self.selected_goal_pub = self.create_publisher(PoseStamped, self.p('goal_topic'), 10)
         if self.p('goal_mode') == 'explicit':
             self.create_subscription(PoseStamped, self.p('goal_topic'), self.goal_cb, 10)
@@ -84,6 +104,12 @@ class PlannerNode(Node):
 
     def status(self, text):
         self.status_pub.publish(String(data=text))
+        self.context_pub.publish(String(data=json.dumps(dict(
+            planner_instance_id=self.instance_id,stamp_ns=self.get_clock().now().nanoseconds,
+            footprint_profile=self.p('footprint_profile'),robot_radius_m=self.cfg.robot_radius,
+            source_map_sha256=self.source_map_sha256,map_revision=self.map_revision,
+            frame_id=self.frame,map_stamp_ns=self.map_stamp_ns,route_ready=text=='success',
+            goal_mode=self.p('goal_mode'),authorizes_motion=False))))
         if text != self.last_status:
             self.get_logger().info(text)
             self.last_status = text
@@ -105,6 +131,7 @@ class PlannerNode(Node):
             return
         self.invalidate('planning: map changed')
         self.grid = self.engine = self.source_grid = None
+        self.source_map_sha256=None
         self.signature = None
         self.map_error = None
         try:
@@ -117,6 +144,7 @@ class PlannerNode(Node):
                        resolution=msg.info.resolution,
                        origin=(msg.info.origin.position.x,msg.info.origin.position.y), origin_yaw=yaw(q))
             self.source_grid = source_grid
+            self.source_map_sha256=source_map_digest(source_grid,msg.header.frame_id)
             self.grid, factor = prepare_grid(source_grid, self.p('max_cells'),
                                              self.cfg.occupied_threshold, self.p('allow_unknown'))
             self.frame = msg.header.frame_id

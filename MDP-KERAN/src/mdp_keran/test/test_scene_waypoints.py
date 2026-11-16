@@ -53,3 +53,10 @@ def test_destination_is_not_a_base_goal_and_old_session_is_rejected():
         point_in_current_map(registry(),'dropoff_B',result,'capture-1')
     with pytest.raises(ValueError,match='current map session'):
         point_in_current_map(registry(),'predocking_candidate_B',result,'other-capture')
+
+
+@pytest.mark.parametrize('session',[1,True,{},'   '])
+def test_session_identity_must_be_an_explicit_nonempty_string(session):
+    samples=pairs()
+    for p in samples:p['session_id']=session
+    with pytest.raises(ValueError,match='identifier'):validate_frame_pairs(samples)

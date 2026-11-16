@@ -26,7 +26,10 @@ def map_message(blocked=False):
 
 @pytest.fixture
 def node():
-    rclpy.init(args=['--ros-args','-p','goal_mode:=approach','-p','algorithm:=astar'])
+    # Preserve the native 10 cm grid: this rotated fixture must contain a goal
+    # inside the fixed docking travel budget, without relaxing that budget.
+    rclpy.init(args=['--ros-args','-p','goal_mode:=approach','-p','algorithm:=astar',
+                    '-p','max_cells:=6400'])
     n=PlannerNode();n.path_pub=Recorder();n.selected_goal_pub=Recorder();n.candidate_status_pub=Recorder()
     try:yield n
     finally:n.destroy_node();rclpy.shutdown()

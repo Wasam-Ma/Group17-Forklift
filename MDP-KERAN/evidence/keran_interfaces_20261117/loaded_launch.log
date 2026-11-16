@@ -1,0 +1,11 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-17-01-53-02-681947-ir-PC-143
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [planner-1]: process started with pid [146]
+[INFO] [follower-2]: process started with pid [147]
+[follower-2] [INFO] [1794851583.320654186] [mdp_follower]: disabled
+[planner-1] [INFO] [1794851583.791066044] [mdp_planner]: waiting_for_map
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [follower-2]: sending signal 'SIGINT' to process[follower-2]
+[INFO] [planner-1]: sending signal 'SIGINT' to process[planner-1]
+[INFO] [planner-1]: process has finished cleanly [pid 146]
+[INFO] [follower-2]: process has finished cleanly [pid 147]

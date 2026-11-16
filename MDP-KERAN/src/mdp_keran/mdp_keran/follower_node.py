@@ -13,6 +13,7 @@ from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformListener
 from .tracking import command, ArrivalGate
 from .ros_utils import in_frame, odom_pose, yaw
+from .navigation_contract import NAVIGATION_STATES, startup_only_parameters
 
 
 class FollowerNode(Node):
@@ -23,6 +24,7 @@ class FollowerNode(Node):
                 max_speed=0.12,max_angular=0.5,waypoint_tolerance=0.08,
                 goal_position_tolerance=0.05,goal_capture_ratio=.5,goal_yaw_tolerance=0.10,turn_threshold=0.35,
                 pose_timeout=0.7,path_timeout=2.0,enabled=True,
+                footprint_profile='unloaded', require_task_state=False,
                 arrival_hold_seconds=.5, stop_linear_tolerance=.02,
                 stop_angular_tolerance=.03).items():
             self.declare_parameter(name,value)
@@ -35,6 +37,10 @@ class FollowerNode(Node):
             raise ValueError('goal_position_tolerance must be in (0, 0.10] m')
         if not 0<self.p('goal_capture_ratio')<=1:
             raise ValueError('goal_capture_ratio must be in (0, 1]')
+        if self.p('footprint_profile') not in ('unloaded','loaded'):
+            raise ValueError('Unknown footprint_profile')
+        self.add_on_set_parameters_callback(startup_only_parameters(
+            ('footprint_profile','require_task_state')))
         durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(Path,self.p('path_topic'),self.path_cb,durable)
         self.create_subscription(Odometry,self.p('odom_topic'),self.odom_cb,qos_profile_sensor_data)
@@ -49,6 +55,9 @@ class FollowerNode(Node):
         self.goal_signature=None
         self.arrival_gate=ArrivalGate(self.p('arrival_hold_seconds'),
                                      self.p('stop_linear_tolerance'), self.p('stop_angular_tolerance'))
+        self.acquisition_gate=ArrivalGate(self.p('arrival_hold_seconds'),
+                                     self.p('stop_linear_tolerance'), self.p('stop_angular_tolerance'))
+        self.acquisition_stationary=False
         self.motion_sequence=0
         self.motion_stamp_ns=-1
         self.motion_time=0.0
@@ -75,13 +84,20 @@ class FollowerNode(Node):
             self.send()
         self.owns_control=False
         self.arrival_gate.reset()
+        self.acquisition_gate.reset();self.acquisition_stationary=False
         self.publish_status(status)
 
     def task_state_cb(self,msg):
+        previous=self.task_state
         self.task_state=msg.data
-        if msg.data != 'NAVIGATE':
+        if msg.data not in NAVIGATION_STATES:
             if self.owns_control:
                 self.release_control('task_aborted' if msg.data=='TIMEOUT' else 'control_released')
+        elif msg.data=='TRANSPORT' and self.p('footprint_profile')!='loaded':
+            self.release_control('loaded_profile_required')
+        elif previous in NAVIGATION_STATES and previous!=msg.data:
+            # A new leg cannot inherit the old leg's path or motion ownership.
+            self.release_control('navigation_leg_changed')
 
     def set_control(self,request,response):
         if not request.data:
@@ -89,11 +105,25 @@ class FollowerNode(Node):
             response.success=True
             response.message='Follower released; no more velocity publications until explicit acquisition'
         else:
-            if self.task_state not in (None,'NAVIGATE'):
+            if self.task_state is None and self.p('require_task_state'):
+                response.success=False
+                response.message='Current task state required after startup/relaunch'
+                return response
+            if self.task_state is not None and self.task_state not in NAVIGATION_STATES:
                 response.success=False
                 response.message='Cannot acquire navigation control while task state is '+self.task_state
                 return response
+            if self.task_state=='TRANSPORT' and self.p('footprint_profile')!='loaded':
+                response.success=False
+                response.message='TRANSPORT requires a stopped/released relaunch with footprint_profile:=loaded'
+                return response
             if not self.owns_control:
+                if self.p('require_task_state') or self.task_state=='TRANSPORT':
+                    if (self.pose is None or time.monotonic()-self.motion_time>self.p('pose_timeout')
+                            or not self.acquisition_stationary):
+                        response.success=False
+                        response.message='Fresh stationary odometry hold required before acquiring a new leg'
+                        return response
                 self.set_parameters([Parameter('enabled',value=True)])
                 self.path=None;self.path_time=0.0;self.signature=None;self.index=0
                 self.goal_captured=False;self.goal_signature=None
@@ -128,6 +158,8 @@ class FollowerNode(Node):
 
     def odom_cb(self,msg):
         now=time.monotonic()
+        if now-self.motion_time>self.p('pose_timeout'):
+            self.acquisition_gate.reset();self.acquisition_stationary=False
         stamp=msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
         age=(self.get_clock().now().nanoseconds-stamp)/1e9
         twist=msg.twist.twist
@@ -139,10 +171,14 @@ class FollowerNode(Node):
             self.pose=None
             self.motion=(math.inf,math.inf)
             self.arrival_gate.reset()
+            self.acquisition_gate.reset();self.acquisition_stationary=False
             return
         self.motion_stamp_ns=stamp
         self.motion=(math.hypot(values[0],values[1]),abs(values[2]))
         self.pose=odom_pose(msg);self.pose_time=now
+        self.acquisition_gate.begin(self.motion_sequence-1)
+        self.acquisition_stationary=self.acquisition_gate.observe(
+            self.motion_sequence,now,*self.motion)
 
     def send(self,v=0.0,w=0.0,status='stopped'):
         if not self.owns_control:
@@ -156,6 +192,8 @@ class FollowerNode(Node):
     def tick(self):
         if not self.owns_control:
             return
+        if self.task_state is None and self.p('require_task_state'):
+            self.release_control('waiting_for_task_state');return
         now=time.monotonic()
         if not self.p('enabled'):
             self.release_control('disabled');return

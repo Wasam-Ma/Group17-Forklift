@@ -8,6 +8,7 @@ from std_msgs.msg import String,Bool
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Path
 from .ros_utils import yaw
+from .navigation_contract import NAVIGATION_STATES
 
 
 class TaskBridgeNode(Node):
@@ -34,13 +35,13 @@ class TaskBridgeNode(Node):
         if msg.data==self.state:return
         self.state=msg.data;self.goal=None;self.route_matches=False
         self.seen_tracking=False;self.complete=False
-        if self.state=='NAVIGATE':
-            self.done_pub.publish(Bool(data=False))
+        self.done_pub.publish(Bool(data=False))
+        if self.state in NAVIGATION_STATES:
             self.status('waiting_for_current_goal')
         else:self.status('inactive: '+self.state)
 
     def goal_cb(self,msg):
-        if self.state!='NAVIGATE':return
+        if self.state not in NAVIGATION_STATES:return
         p=msg.pose.position;q=msg.pose.orientation
         values=(p.x,p.y,q.x,q.y,q.z,q.w)
         if not msg.header.frame_id or not all(math.isfinite(v) for v in values):return
@@ -51,7 +52,7 @@ class TaskBridgeNode(Node):
         self.status('waiting_for_matching_path')
 
     def path_cb(self,msg):
-        if self.state!='NAVIGATE' or self.goal is None:return
+        if self.state not in NAVIGATION_STATES or self.goal is None:return
         if self.complete:return
         if not msg.poses:
             self.route_matches=False;self.seen_tracking=False;return
@@ -61,7 +62,7 @@ class TaskBridgeNode(Node):
         if not self.route_matches:self.seen_tracking=False
 
     def follower_cb(self,msg):
-        if self.state!='NAVIGATE' or self.goal is None or not self.route_matches:return
+        if self.state not in NAVIGATION_STATES or self.goal is None or not self.route_matches:return
         if msg.data in ('tracking','aligning_goal','arrival_stopping'):
             self.seen_tracking=True
             self.status('following_current_route')
@@ -74,7 +75,7 @@ class TaskBridgeNode(Node):
             self.status('navigation_done: follower released')
 
     def tick(self):
-        if self.state=='NAVIGATE' and self.complete:
+        if self.state in NAVIGATION_STATES and self.complete:
             self.done_pub.publish(Bool(data=True))
 
 

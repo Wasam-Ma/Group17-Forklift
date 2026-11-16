@@ -1,0 +1,18 @@
+[
+  "src/mdp_keran/config/planner.yaml",
+  "src/mdp_keran/launch/navigation.launch.py",
+  "src/mdp_keran/mdp_keran/candidate_selection.py",
+  "src/mdp_keran/mdp_keran/follower_node.py",
+  "src/mdp_keran/mdp_keran/navigation_contract.py",
+  "src/mdp_keran/mdp_keran/planner_node.py",
+  "src/mdp_keran/mdp_keran/scene_goal_delivery.py",
+  "src/mdp_keran/mdp_keran/scene_waypoints.py",
+  "src/mdp_keran/mdp_keran/task_bridge_node.py",
+  "src/mdp_keran/package.xml",
+  "src/mdp_keran/setup.py",
+  "src/mdp_keran/test/test_approach_node.py",
+  "src/mdp_keran/test/test_candidate_selection.py",
+  "src/mdp_keran/test/test_scene_goal_delivery.py",
+  "src/mdp_keran/test/test_scene_waypoints.py",
+  "src/mdp_keran/test/test_transport_contract.py"
+]

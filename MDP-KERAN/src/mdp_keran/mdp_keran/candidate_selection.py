@@ -8,6 +8,37 @@ from .astar import create_planner, AStarPlanner
 
 
 @dataclass(frozen=True)
+class DockingCapture:
+    """Pinned Imi interface limits; nominal geometry is not visual acceptance."""
+    minimum_entry_range: float = 0.95
+    maximum_entry_range: float = 1.842
+    handover_tip_gap: float = 0.20
+    maximum_alignment_travel: float = 0.35
+    alignment_reserve: float = 0.05
+
+    def __post_init__(self):
+        for key,value in vars(self).items():
+            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:
+                raise ValueError('Docking limit must be positive and finite: '+key)
+        if self.minimum_entry_range>=self.maximum_entry_range:
+            raise ValueError('Invalid docking entry range')
+        if self.alignment_reserve>=self.maximum_alignment_travel:
+            raise ValueError('Alignment reserve consumes the complete docking travel budget')
+
+    def review(self,tip_gap,fork_tip_forward):
+        entry=fork_tip_forward+tip_gap
+        travel=abs(tip_gap-self.handover_tip_gap)
+        blockers=[]
+        if not self.minimum_entry_range<=entry<=self.maximum_entry_range:
+            blockers.append('docking_entry_range')
+        if travel+self.alignment_reserve>self.maximum_alignment_travel+1e-10:
+            blockers.append('docking_alignment_travel')
+        return dict(entry_range_m=entry,nominal_alignment_travel_m=travel,
+                    alignment_reserve_m=self.alignment_reserve,blockers=blockers,
+                    actual_visibility_and_capture_verified=False)
+
+
+@dataclass(frozen=True)
 class ApproachConfig:
     pallet_length: float = 0.60
     pallet_width: float = 0.80
@@ -16,6 +47,7 @@ class ApproachConfig:
     preferred_tip_gap: float = 0.30
     candidate_tip_gaps: tuple = (0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70, 0.80, 1.00)
     extra_clearance: float = 0.05
+    docking_capture: DockingCapture | None = DockingCapture()
 
     def __post_init__(self):
         for key in ('pallet_length', 'pallet_width', 'fork_tip_forward',
@@ -30,6 +62,8 @@ class ApproachConfig:
                 or not math.isfinite(v) or v < self.minimum_tip_gap for v in gaps):
             raise ValueError('Supply 1..20 finite gaps no smaller than minimum_tip_gap')
         object.__setattr__(self, 'candidate_tip_gaps', tuple(sorted(set(gaps))))
+        if self.docking_capture is not None and not isinstance(self.docking_capture,DockingCapture):
+            raise ValueError('docking_capture must be DockingCapture or None for an explicit numeric fixture')
 
 
 def candidates_for_target(target, config):
@@ -82,6 +116,11 @@ def select_approach(source, engine, start, target, base_radius, config=None, eva
     engine = create_planner(overlay, 'astar' if isinstance(engine, AStarPlanner) else 'mdp', engine.config)
     evaluations = [dict(candidate, blockers=[], selected=False, final_yaw_rad=target[2])
                    for candidate in candidates_for_target(target, config)]
+    for candidate in evaluations:
+        if config.docking_capture is not None:
+            capture=config.docking_capture.review(candidate['tip_gap_m'],config.fork_tip_forward)
+            candidate['docking_capture']=capture
+            candidate['blockers'].extend(capture['blockers'])
     accepted = []
     try:
         start_cell = engine.grid.world_to_cell(*start[:2])
@@ -91,6 +130,8 @@ def select_approach(source, engine, start, target, base_radius, config=None, eva
         round(abs(evaluations[i]['tip_gap_m']-config.preferred_tip_gap), 12), i))
     for index in order:
         candidate = evaluations[index]
+        if candidate['blockers']:
+            continue
         deviation = round(abs(candidate['tip_gap_m']-config.preferred_tip_gap), 12)
         if accepted and not evaluate_all and deviation > min(item[0][0] for item in accepted):
             candidate['not_evaluated'] = 'lower_gap_priority'
@@ -137,6 +178,7 @@ def select_approach(source, engine, start, target, base_radius, config=None, eva
                   local_target_overlay=dict(cells_added=added, source_map_modified=False),
                   ranking='preferred_tip_gap, path_length, descending_clearance, stable_index',
                   all_candidates_evaluated=evaluate_all,
+                  docking_capture_limits=(None if config.docking_capture is None else vars(config.docking_capture)),
                   contract='navigation arrival only; no docking or motion enable')
     if not accepted:
         return report, None

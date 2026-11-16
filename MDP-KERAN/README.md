@@ -1,5 +1,7 @@
 # Keran / Kieran — MDP navigation module
 
+Latest published navigation-only update: [KERAN_IMI_HANDOFF_20261117.md](KERAN_IMI_HANDOFF_20261117.md), with a ready-to-send [Imi message](IMI_MESSAGE_20261117.md). Transport states, profile guards, docking-compatible candidates and map-bound goal previews are included in this publication. Joint Gazebo/loaded acceptance remains pending; Nov 14 physics evidence applies to its original code version.
+
 Latest scene-frame correction and actual local Gazebo evidence: [WAYPOINT_READINESS_20261114.md](WAYPOINT_READINESS_20261114.md). A newly selected safe preapproach and the Point B vehicle preplacement passed unloaded physics navigation, final pose, stop and release checks. Legacy Candidate A/B remain unaccepted ordinary navigation stops. Loaded transport, placement and reverse withdrawal remain pending.
 
 Latest local navigation contract: [NAVIGATION_CONTRACT_20261114.md](NAVIGATION_CONTRACT_20261114.md).
@@ -8,7 +10,7 @@ Latest known-space exploration provider and coverage lifecycle: [EXPLORATION_POL
 
 Earlier paired-map checks: [PAIRED_MAP_REVIEW_20261113.md](PAIRED_MAP_REVIEW_20261113.md). Earlier algorithm/interface evidence: [CONTINUATION_20261113.md](CONTINUATION_20261113.md).
 
-The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. The previous published baseline is mdp commit `4a7c51f`; the scene-frame and actual Gazebo verification update is prepared on top of it. Publication receipts identify later uploads; no main merge is part of this package.
+The current source is top-level `src/mdp_keran/`. The nested old `MDP-KERAN-handoff/` is obsolete. The Nov 17 interface update is published on `mdp`; see [publication and build instructions](GITHUB_MDP_INTERFACES_20261117.md). Its previous published baseline is `e7a548e`. This branch keeps the package at `MDP-KERAN/src/mdp_keran/`; integration branches use root-level `src/mdp_keran/`. No main merge is included.
 
 ## Build on ROS 2 Jazzy
 
@@ -54,7 +56,7 @@ Production radius floors: unloaded 1.03 m, loaded 1.16 m. A robot_radius overrid
 | Optional abort bridge | /mdp/docking_abort_status | Requests docking disable on TIMEOUT/IDLE/DONE; reports unconfirmed if no acknowledgement |
 | Optional guard | /mdp/aruco_valid | std_msgs/Bool; marker visibility + fresh TF; not pickup verification |
 
-On arrival the follower requires final position within 0.05 m and yaw within 0.10 rad, sends zero, and confirms stationary odometry for 0.50 s before releasing. It then makes no velocity publications. Map/goal/path changes cannot acquire released control. Every received task state except NAVIGATE releases it; reacquisition is denied in non-navigation states. Docking must be disabled before explicit reacquisition. The optional team_interfaces launch also runs a docking abort bridge; start it before the task manager. It only requests docking disable and reports unconfirmed service outcomes. There is no global speed mux. The optional task bridge requires both goal and path in the same map frame and a current tracking/alignment event. Publish a new current goal after NAVIGATE; retained goals and zero-distance immediate arrivals are not a mission-ID protocol.
+On arrival the follower requires final position within 0.05 m and yaw within 0.10 rad, sends zero, and confirms stationary odometry for 0.50 s before releasing. It then makes no velocity publications. Map/goal/path changes cannot acquire released control. States outside NAVIGATE/TRANSPORT release it; switching between these navigation stages also releases it. TRANSPORT requires a loaded startup profile; production acquisition requires a current task state and fresh stationary feedback. Docking must be disabled before explicit reacquisition. The optional team_interfaces launch also runs a docking abort bridge; start it before the task manager. It only requests docking disable and reports unconfirmed service outcomes. There is no global speed mux. The optional task bridge requires both goal and path in the same map frame and a current tracking/alignment event. Publish a new current goal after entering each NAVIGATE/TRANSPORT leg; retained goals and zero-distance immediate arrivals are not a mission-ID protocol.
 
 ## Independent verification
 
