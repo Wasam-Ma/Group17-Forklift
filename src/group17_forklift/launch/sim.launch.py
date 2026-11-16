@@ -26,7 +26,8 @@ def setup(context):
     description=model.robot_xml(share,cfg,sensors=sensors,controllers_path=controllers)
     urdf=runtime/'forklift.urdf';urdf.write_text(description)
     world=runtime/'world.sdf';world.write_text(model.world_xml(
-        share,cfg,sensors=sensors,pallet=flag('pallet'),pallet_marker=flag('pallet_marker')))
+        share,cfg,sensors=sensors,pallet=flag('pallet'),pallet_marker=flag('pallet_marker'),
+        closed_room=flag('closed_room')))
     bridge=runtime/'bridge.yaml';bridge.write_text(json.dumps(model.bridge_config(sensors,include_clock=False),indent=2))
     gzshare=Path(get_package_share_directory('ros_gz_sim'))
     gz=IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gzshare/'launch/gz_sim.launch.py')),
@@ -50,7 +51,8 @@ def setup(context):
     events=[RegisterEventHandler(OnProcessExit(target_action=spawn,on_exit=after(jsb))),
             RegisterEventHandler(OnProcessExit(target_action=jsb,on_exit=after(drive))),
             RegisterEventHandler(OnProcessExit(target_action=drive,on_exit=after(lift)))]
-    nodes=[LogInfo(msg='Generated simulation files: '+str(runtime)),*events,gz,rsp,
+    scene_name = 'closed_room (5.9 m clear interior)' if flag('closed_room') else 'original two-wall fixture'
+    nodes=[LogInfo(msg='Generated simulation files: '+str(runtime)+'; scene: '+scene_name),*events,gz,rsp,
            Node(package='ros_gz_bridge',executable='parameter_bridge',name='forklift_clock_bridge',
                 arguments=['/world/forklift_world/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
                 remappings=[('/world/forklift_world/clock','/clock')],output='screen'),
@@ -64,4 +66,6 @@ def setup(context):
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('sensors',default_value='false'),DeclareLaunchArgument('gui',default_value='true'),
         DeclareLaunchArgument('rviz',default_value='false'),DeclareLaunchArgument('pallet',default_value='true'),
+        DeclareLaunchArgument('closed_room',default_value='false',
+                             description='Opt-in four-wall engineering room; no map is supplied to ROS'),
         DeclareLaunchArgument('pallet_marker',default_value='true'),OpaqueFunction(function=setup)])

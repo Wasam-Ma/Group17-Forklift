@@ -1,0 +1,31 @@
+mdp_exploration:
+  ros__parameters:
+    map_topic: /map
+    odom_topic: /drive_controller/odom
+    pose_source: odom
+    pose_topic: /mdp/pose
+    robot_radius: 1.03
+    # Screening only; the existing navigation planner still defaults to MDP.
+    algorithm: astar
+    max_cells: 2500
+    extra_clearance: 0.05
+    # Sensor hypotheses, to be measured on the team's actual sensor setup.
+    observation_range: 3.0
+    field_of_view: 3.141592653589793
+    minimum_travel: 0.30
+    minimum_gain_area: 0.01
+    # A focused critical hole may progress one measured cell at a time.
+    focused_minimum_gain_cells: 1
+    exclusion_radius: 0.50
+    visibility_candidates: 64
+    route_candidates: 4
+    map_wait_seconds: 20.0
+    execution_timeout: 120.0
+    max_failed_steps: 3
+    pose_timeout: 1.0
+    map_timeout: 15.0
+    proposal_ttl: 5.0
+    update_period: 1.0
+    # Optional [xmin, ymin, xmax, ymax], already in focus_frame; [] covers all frontiers.
+    focus_bounds_json: '[]'
+    focus_frame: map

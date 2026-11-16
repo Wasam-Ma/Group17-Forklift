@@ -1,0 +1,112 @@
+Group 17 local fused docking — offline verification
+UTC: 2026-11-12T13:15:54.714625+00:00
+Host: macOS-14.1.2-arm64-arm-64bit-Mach-O
+Python: 3.14.7
+Sushma parent: 3ba6fa298aa2ef6d7e1377940ce4ba2c6af71b25
+Imi parent: a845a6e23c2b0bc076e788e2f226d4248777b803
+
+Result: 36 localisation tests and 50 vision/docking tests passed (86 total).
+Python syntax, UTF-8/LF and package XML checked for the changed local trees.
+Wrapper tests explicitly use lightweight ROS stubs; the real EKF is not executed.
+No ROS/DDS, colcon install, OpenCV processing or Gazebo physics acceptance claimed.
+No camera, geometry, planner, global TF or task-manager change is part of this update.
+Live checks, source-loss latency and marker visibility remain required.
+Command in combined checkout: python3 -m unittest discover -s src/group17_localisation/test -v
+test_bad_ekf_frame_locks_output_after_ready (test_adapter.AdapterTests.test_bad_ekf_frame_locks_output_after_ready) ... ok
+test_gyro_unavailable_sentinel_is_not_a_healthy_imu (test_adapter.AdapterTests.test_gyro_unavailable_sentinel_is_not_a_healthy_imu) ... ok
+test_imu_loss_blocks_even_when_ekf_prediction_keeps_arriving (test_adapter.AdapterTests.test_imu_loss_blocks_even_when_ekf_prediction_keeps_arriving) ... ok
+test_known_gyro_variance_is_preserved_and_source_is_not_mutated (test_adapter.AdapterTests.test_known_gyro_variance_is_preserved_and_source_is_not_mutated) ... ok
+test_no_fused_output_without_both_sensor_sources (test_adapter.AdapterTests.test_no_fused_output_without_both_sensor_sources) ... ok
+test_nonfinite_prediction_never_forwards (test_adapter.AdapterTests.test_nonfinite_prediction_never_forwards) ... ok
+test_unknown_wheel_covariance_gets_provisional_variance (test_adapter.AdapterTests.test_unknown_wheel_covariance_gets_provisional_variance) ... ok
+test_existing_nonzero_uncertainty_is_preserved (test_fusion_checks.CovarianceTests.test_existing_nonzero_uncertainty_is_preserved) ... ok
+test_invalid_entries_shape_index_and_fallback_are_rejected (test_fusion_checks.CovarianceTests.test_invalid_entries_shape_index_and_fallback_are_rejected) ... ok
+test_missing_selected_variance_in_nonzero_matrix_is_rejected (test_fusion_checks.CovarianceTests.test_missing_selected_variance_in_nonzero_matrix_is_rejected) ... ok
+test_nonsymmetric_covariance_is_rejected (test_fusion_checks.CovarianceTests.test_nonsymmetric_covariance_is_rejected) ... ok
+test_positive_diagonals_do_not_hide_indefinite_matrix (test_fusion_checks.CovarianceTests.test_positive_diagonals_do_not_hide_indefinite_matrix) ... ok
+test_singular_positive_semidefinite_matrix_is_valid (test_fusion_checks.CovarianceTests.test_singular_positive_semidefinite_matrix_is_valid) ... ok
+test_unavailable_imu_yaw_rate_is_rejected (test_fusion_checks.CovarianceTests.test_unavailable_imu_yaw_rate_is_rejected) ... ok
+test_unknown_imu_covariance_receives_selected_provisional_variance (test_fusion_checks.CovarianceTests.test_unknown_imu_covariance_receives_selected_provisional_variance) ... ok
+test_unknown_wheel_covariance_receives_vx_variance (test_fusion_checks.CovarianceTests.test_unknown_wheel_covariance_receives_vx_variance) ... ok
+test_zero_variance_cannot_have_nonzero_correlation (test_fusion_checks.CovarianceTests.test_zero_variance_cannot_have_nonzero_correlation) ... ok
+test_constructor_rejects_invalid_time_limits (test_fusion_checks.FusionGateTests.test_constructor_rejects_invalid_time_limits) ... ok
+test_continuously_fresh_sources_must_complete_warmup (test_fusion_checks.FusionGateTests.test_continuously_fresh_sources_must_complete_warmup) ... ok
+test_duplicate_stamp_does_not_refresh_source_freshness (test_fusion_checks.FusionGateTests.test_duplicate_stamp_does_not_refresh_source_freshness) ... ok
+test_expired_source_resets_warmup_before_readiness (test_fusion_checks.FusionGateTests.test_expired_source_resets_warmup_before_readiness) ... ok
+test_fault_latches_even_when_sources_resume (test_fusion_checks.FusionGateTests.test_fault_latches_even_when_sources_resume) ... ok
+test_first_new_message_after_outage_cannot_hide_the_outage (test_fusion_checks.FusionGateTests.test_first_new_message_after_outage_cannot_hide_the_outage) ... ok
+test_fresh_filter_predictions_cannot_hide_missing_imu (test_fusion_checks.FusionGateTests.test_fresh_filter_predictions_cannot_hide_missing_imu) ... ok
+test_future_stamp_beyond_tolerance_is_rejected (test_fusion_checks.FusionGateTests.test_future_stamp_beyond_tolerance_is_rejected) ... ok
+test_in_window_out_of_order_stamp_does_not_replace_newer_sample (test_fusion_checks.FusionGateTests.test_in_window_out_of_order_stamp_does_not_replace_newer_sample) ... ok
+test_invalid_clock_after_ready_latches_fault (test_fusion_checks.FusionGateTests.test_invalid_clock_after_ready_latches_fault) ... ok
+test_monotonic_clock_regression_after_ready_latches_fault (test_fusion_checks.FusionGateTests.test_monotonic_clock_regression_after_ready_latches_fault) ... ok
+test_old_source_stamp_is_rejected_even_with_recent_arrival (test_fusion_checks.FusionGateTests.test_old_source_stamp_is_rejected_even_with_recent_arrival) ... ok
+test_paused_ros_clock_still_expires_sources_on_wall_time (test_fusion_checks.FusionGateTests.test_paused_ros_clock_still_expires_sources_on_wall_time) ... ok
+test_reject_before_ready_requires_replacement_source_and_new_warmup (test_fusion_checks.FusionGateTests.test_reject_before_ready_requires_replacement_source_and_new_warmup) ... ok
+test_requires_all_three_sources (test_fusion_checks.FusionGateTests.test_requires_all_three_sources) ... ok
+test_ros_clock_regression_after_ready_latches_fault (test_fusion_checks.FusionGateTests.test_ros_clock_regression_after_ready_latches_fault) ... ok
+test_ros_clock_regression_before_ready_clears_previous_epoch (test_fusion_checks.FusionGateTests.test_ros_clock_regression_before_ready_clears_previous_epoch) ... ok
+test_unknown_source_is_programmer_error (test_fusion_checks.FusionGateTests.test_unknown_source_is_programmer_error) ... ok
+test_zero_or_noninteger_timestamp_does_not_count_as_source (test_fusion_checks.FusionGateTests.test_zero_or_noninteger_timestamp_does_not_count_as_source) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.010s
+
+OK
+
+Command in combined checkout: python3 -m unittest discover -s src/group17_forklift/test -v
+test_cancellation_ignores_late_navigation_acknowledgement (test_vision.AlignmentWrapperTests.test_cancellation_ignores_late_navigation_acknowledgement) ... ok
+test_completed_run_requires_explicit_reset_before_restart (test_vision.AlignmentWrapperTests.test_completed_run_requires_explicit_reset_before_restart) ... ok
+test_no_commands_or_ownership_before_navigation_acknowledgement (test_vision.AlignmentWrapperTests.test_no_commands_or_ownership_before_navigation_acknowledgement) ... ok
+test_capture_range_actually_used (test_vision.DockingTests.test_capture_range_actually_used) ... ok
+test_config_rejects_unsafe_depth_and_nonfinite (test_vision.DockingTests.test_config_rejects_unsafe_depth_and_nonfinite) ... ok
+test_disabled_sends_no_commands (test_vision.DockingTests.test_disabled_sends_no_commands) ... ok
+test_distinct_stable_frames_enable_bounded_insertion (test_vision.DockingTests.test_distinct_stable_frames_enable_bounded_insertion) ... ok
+test_expected_marker_loss_during_insertion_uses_fresh_odom (test_vision.DockingTests.test_expected_marker_loss_during_insertion_uses_fresh_odom) ... ok
+test_insertion_lateral_departure_fails (test_vision.DockingTests.test_insertion_lateral_departure_fails) ... ok
+test_insertion_no_progress_fails (test_vision.DockingTests.test_insertion_no_progress_fails) ... ok
+test_insertion_overshoot_fails (test_vision.DockingTests.test_insertion_overshoot_fails) ... ok
+test_insertion_stops_at_distance_then_releases (test_vision.DockingTests.test_insertion_stops_at_distance_then_releases) ... ok
+test_marker_lost_during_alignment_stops_immediately (test_vision.DockingTests.test_marker_lost_during_alignment_stops_immediately) ... ok
+test_relative_insertion_is_invariant_to_private_odom_origin (test_vision.DockingTests.test_relative_insertion_is_invariant_to_private_odom_origin) ... ok
+test_repeated_same_image_is_not_five_frames (test_vision.DockingTests.test_repeated_same_image_is_not_five_frames) ... ok
+test_small_offset_kinematic_cases_with_range_error (test_vision.DockingTests.test_small_offset_kinematic_cases_with_range_error) ... ok
+test_stale_odometry_stops (test_vision.DockingTests.test_stale_odometry_stops) ... ok
+test_stale_true_with_old_pose_fails (test_vision.DockingTests.test_stale_true_with_old_pose_fails) ... ok
+test_visibility_without_pose_stops (test_vision.DockingTests.test_visibility_without_pose_stops) ... ok
+test_accepts_fresh_finite_fused_pose_and_stationary_twist (test_vision.FusedOdometryInputTests.test_accepts_fresh_finite_fused_pose_and_stationary_twist) ... ok
+test_duplicate_or_reordered_packets_do_not_refresh_watchdogs (test_vision.FusedOdometryInputTests.test_duplicate_or_reordered_packets_do_not_refresh_watchdogs) ... ok
+test_invalid_or_missing_covariance_rejected (test_vision.FusedOdometryInputTests.test_invalid_or_missing_covariance_rejected) ... ok
+test_nonfinite_pose_or_zero_quaternion_rejected_by_motion_control (test_vision.FusedOdometryInputTests.test_nonfinite_pose_or_zero_quaternion_rejected_by_motion_control) ... ok
+test_nonfinite_twist_cannot_drive_or_prove_stationary_pickup (test_vision.FusedOdometryInputTests.test_nonfinite_twist_cannot_drive_or_prove_stationary_pickup) ... ok
+test_raw_odometry_requires_explicit_frame_selection (test_vision.FusedOdometryInputTests.test_raw_odometry_requires_explicit_frame_selection) ... ok
+test_stale_and_future_packets_rejected (test_vision.FusedOdometryInputTests.test_stale_and_future_packets_rejected) ... ok
+test_wrong_frames_clear_previous_usable_samples (test_vision.FusedOdometryInputTests.test_wrong_frames_clear_previous_usable_samples) ... ok
+test_activation_without_fusion_health_is_rejected_before_navigation_release (test_vision.FusionHealthTests.test_activation_without_fusion_health_is_rejected_before_navigation_release) ... ok
+test_disabled_node_does_not_take_control_or_publish_zero_on_health_fault (test_vision.FusionHealthTests.test_disabled_node_does_not_take_control_or_publish_zero_on_health_fault) ... ok
+test_fusion_fault_stops_even_with_fresh_odometry (test_vision.FusionHealthTests.test_fusion_fault_stops_even_with_fresh_odometry) ... ok
+test_missing_health_heartbeat_stops_even_with_fresh_odometry (test_vision.FusionHealthTests.test_missing_health_heartbeat_stops_even_with_fresh_odometry) ... ok
+test_pickup_cannot_succeed_or_keep_baseline_after_health_fault (test_vision.FusionHealthTests.test_pickup_cannot_succeed_or_keep_baseline_after_health_fault) ... ok
+test_raw_test_requires_explicit_health_opt_out (test_vision.FusionHealthTests.test_raw_test_requires_explicit_health_opt_out) ... ok
+test_replayed_ready_does_not_refresh_either_health_watchdog (test_vision.FusionHealthTests.test_replayed_ready_does_not_refresh_either_health_watchdog) ... ok
+test_stale_wrong_frame_or_invalid_health_status_cannot_arm (test_vision.FusionHealthTests.test_stale_wrong_frame_or_invalid_health_status_cannot_arm) ... ok
+test_waiting_status_keeps_upstream_diagnostic_without_claiming_ready (test_vision.FusionHealthTests.test_waiting_status_keeps_upstream_diagnostic_without_claiming_ready) ... ok
+test_horizontal_marker_rejected (test_vision.GeometryTests.test_horizontal_marker_rejected) ... ok
+test_pi_rotation_quaternion_roundtrip (test_vision.GeometryTests.test_pi_rotation_quaternion_roundtrip) ... ok
+test_real_optical_convention_and_entry_offset (test_vision.GeometryTests.test_real_optical_convention_and_entry_offset) ... ok
+test_zero_quaternion_rejected (test_vision.GeometryTests.test_zero_quaternion_rejected) ... ok
+test_detector_cannot_publish_pickup_ok (test_vision.PackagingTests.test_detector_cannot_publish_pickup_ok) ... ok
+test_executables_and_dependencies_declared (test_vision.PackagingTests.test_executables_and_dependencies_declared) ... ok
+test_python_syntax_and_linux_entry_points (test_vision.PackagingTests.test_python_syntax_and_linux_entry_points) ... ok
+test_empty_fork_lifts_but_pallet_stays_on_ground (test_vision.PickupTests.test_empty_fork_lifts_but_pallet_stays_on_ground) ... ok
+test_moving_vehicle_or_nonfinite_evidence_rejected (test_vision.PickupTests.test_moving_vehicle_or_nonfinite_evidence_rejected) ... ok
+test_rise_and_relative_fork_stability_required (test_vision.PickupTests.test_rise_and_relative_fork_stability_required) ... ok
+test_visibility_without_lift_is_not_pickup (test_vision.PickupTests.test_visibility_without_lift_is_not_pickup) ... ok
+test_lift_stage_never_publishes_pickup_success (test_vision.PickupWrapperTests.test_lift_stage_never_publishes_pickup_success) ... ok
+test_missing_marker_fails_closed_after_prior_success (test_vision.PickupWrapperTests.test_missing_marker_fails_closed_after_prior_success) ... ok
+test_needs_three_distinct_postlift_frames (test_vision.PickupWrapperTests.test_needs_three_distinct_postlift_frames) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.038s
+
+OK

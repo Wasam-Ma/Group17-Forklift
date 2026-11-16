@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "conditional_offline_review_only",
+  "map_directory": "maps/Group17_PairedMap_20261113_023902",
+  "source_commit": "65ee073f1bfd8a3d68ce0fb89e95928761eb6a81",
+  "source_grid_sha256": "3c832528b77f772f0d79d6fe02ef01c0338e38b0e20af1f2afa11ac04eebcdd8",
+  "coordinate_frame_for_fixture_poses": "world",
+  "world_map_alignment_verified": false,
+  "selected_goal": null,
+  "autonomous_motion_approved": false,
+  "allow_unknown": false,
+  "unknown_policy_team_decision": "pending; retain blocked production setting",
+  "point_b_sensing_team_decision": "pending; visual zone is not an approved ArUco substitute",
+  "reference_fixture_verified_in_capture": false,
+  "low_obstacles_verified": false,
+  "pallet_pickup_world": [
+    1.55,
+    0.0,
+    0.0
+  ],
+  "pallet_size_xy_m": [
+    0.6,
+    0.8
+  ],
+  "pallet_target_world": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "carried_pallet_in_base": [
+    0.673913,
+    0.0,
+    0.0
+  ],
+  "carried_pose_confirmed_in_capture": false,
+  "fork_tip_forward_m": 0.9,
+  "preplacement_distance_m": 0.3,
+  "withdrawal_distance_m": 0.7,
+  "predocking_candidates_world": [
+    {
+      "name": "predocking_020m_gap",
+      "pose": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "approved": false
+    },
+    {
+      "name": "predocking_025m_gap_diagnostic",
+      "pose": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "approved": false
+    },
+    {
+      "name": "historical_B_010m_gap",
+      "pose": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "approved": false
+    },
+    {
+      "name": "historical_A_past_entry",
+      "pose": [
+        0.55,
+        0.0,
+        0.0
+      ],
+      "approved": false
+    }
+  ],
+  "runtime_uses_existing_circle_profiles": true,
+  "polygon_sweeps_are_diagnostics_only": true,
+  "whole_mission_accepted": false,
+  "source_files_sha256": {
+    "snapshot.json": "caa51df9ba19e537f3227a5fbbec2cd8872eb57194881a307028db08a278efa5",
+    "session.json": "1472fd605619b766ae1b201c3131b299142d303ca550e5ab50e9f4a3ec62e183",
+    "map.pgm": "1e8f43f14053f113e93e06f59ff826fc8daf0d04f913972733988a1df5a3ff40",
+    "map.yaml": "ebbf517b672bd68a15b53f8f2592bf07d9772bba6f14e6b3d56a5571535f234a"
+  },
+  "second_world_map_pair_status": "not_available_confirmed_by_user; conditional_offline_review_only",
+  "runtime_motion_gate_note": "Review metadata only; this file is not a runtime safety interlock or a launch file.",
+  "is_runtime_safety_interlock": false,
+  "withdrawal_controller_status": "dedicated reverse stage required; current navigation follower is forward-only"
+}

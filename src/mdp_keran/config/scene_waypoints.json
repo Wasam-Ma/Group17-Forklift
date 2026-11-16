@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "canonical_frame": "world",
+  "units": {"position": "metres", "yaw": "radians"},
+  "scope": "Keran convention for the pinned team Gazebo scene; not navigation acceptance",
+  "model_commit": "4350449092ef54176515e9fea897b080d69cf59f",
+  "mapping_commit": "65ee073f1bfd8a3d68ce0fb89e95928761eb6a81",
+  "geometry_commit": "37b37da5e60ede9a8887dcbe3eaccab4522eff75",
+  "frame_resolution": "Scene/business definitions use world. Convert through a newly checked same-session world/map relationship before navigation. Historical map-labelled annotations are display references, not registration evidence.",
+  "points": {
+    "pickup_pallet": {
+      "role": "pallet_center",
+      "pose_world_xy_yaw": [1.55, 0.0, 0.0],
+      "source": "src/group17_forklift/tools/model.py:world_xml"
+    },
+    "predocking_candidate_A": {
+      "role": "legacy_predocking_candidate",
+      "pose_world_xy_yaw": [0.55, 0.0, 0.0],
+      "source": "src/group17_localisation/scripts/pallet_annotations.py; canonical world interpretation adopted here",
+      "navigation_accepted": false,
+      "reason": "At the pinned aligned pallet pose, fork tips pass its entry plane by 0.20 m; not an ordinary navigation stop"
+    },
+    "predocking_candidate_B": {
+      "role": "legacy_predocking_candidate",
+      "pose_world_xy_yaw": [0.25, 0.0, 0.0],
+      "source": "mapping_handover/HANDOVER.txt:GAZEBO WORLD COORDINATES",
+      "navigation_accepted": false,
+      "reason": "Nominal 0.10 m fork-tip gap is below the current 0.20 m minimum; full navigation envelope also overlaps the target pallet"
+    },
+    "dropoff_B": {
+      "role": "pallet_destination",
+      "pose_world_xy_yaw": [0.0, -1.0, 0.0],
+      "source": "docs/geometry/dropoff_B_definition.json",
+      "historical_visual_scene_confirmation": true,
+      "vehicle_base_goal": false,
+      "navigation_accepted": false
+    }
+  },
+  "runtime_selected_goal": null,
+  "note": "Never reinterpret dropoff_B as candidate B, or a pallet destination as the vehicle base. New safe approach candidates have separate IDs and do not overwrite A/B."
+}

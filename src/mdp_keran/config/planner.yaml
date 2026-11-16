@@ -1,0 +1,54 @@
+mdp_planner:
+  ros__parameters:
+    algorithm: mdp
+    map_topic: /map
+    odom_topic: /drive_controller/odom
+    pose_source: odom
+    pose_topic: /mdp/pose
+    goal_topic: /goal_pose
+    # explicit consumes /goal_pose; approach generates and validates candidates.
+    goal_mode: explicit
+    approach_target_topic: /mdp/approach_target
+    approach_pallet_length: 0.60
+    approach_pallet_width: 0.80
+    approach_fork_tip_forward: 0.90
+    approach_minimum_tip_gap: 0.20
+    approach_preferred_tip_gap: 0.30
+    approach_candidate_tip_gaps: [0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70, 0.80, 1.00]
+    approach_extra_clearance: 0.05
+    path_topic: /mdp/path
+    # Default unloaded profile; navigation.launch.py selects the profile floor.
+    # Loaded uses 1.16 m. The 0.10 m engineering allowance is not calibrated.
+    robot_radius: 1.03
+    allow_unknown: false
+    occupied_threshold: 65
+    discount: 0.95
+    intended_probability: 0.8
+    unknown_cost: 4.0
+    proximity_cost: 3.0
+    proximity_radius: 1.0
+    tolerance: 0.0001
+    max_iterations: 2000
+    max_cells: 2500
+    pose_timeout: 1.0
+    # Live SLAM publishes every 5 s; stop if map reception stops for 15 s.
+    map_timeout: 15.0
+    replan_period: 0.5
+mdp_follower:
+  ros__parameters:
+    max_speed: 0.12
+    max_angular: 0.5
+    waypoint_tolerance: 0.08
+    goal_position_tolerance: 0.05
+    # Enter final yaw alignment inside 2.5 cm, retain the 5 cm acceptance limit.
+    goal_capture_ratio: 0.5
+    goal_yaw_tolerance: 0.10
+    arrival_hold_seconds: 0.50
+    stop_linear_tolerance: 0.02
+    stop_angular_tolerance: 0.03
+    turn_threshold: 0.35
+    pose_timeout: 0.7
+    path_timeout: 2.0
+    enabled: false
+    cmd_topic: /drive_controller/cmd_vel
+    base_frame: base_footprint

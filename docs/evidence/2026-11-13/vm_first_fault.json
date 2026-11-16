@@ -1,0 +1,12 @@
+{
+  "provenance": "Exact timing values transcribed from user-pasted VM first_fault record; not a new runtime test",
+  "source": "filter",
+  "reason": "source_timeout",
+  "timeout_s": 0.35,
+  "filter_wall_age_s": 0.3588601669998752,
+  "filter_ros_age_s": 0.102,
+  "wheel_wall_age_s": 0.34924225000031583,
+  "imu_wall_age_s": 0.3481582080003136,
+  "wall_timeout": true,
+  "ros_timeout": false
+}

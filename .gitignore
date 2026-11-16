@@ -1,7 +1,7 @@
-/build/
-/install/
-/log/
-/repair_backups/
-__pycache__/
-*.pyc
-.DS_Store
+**/build/
+**/install/
+**/log/
+**/__pycache__/
+*.py[cod]
+.venv/
+.vscode/
