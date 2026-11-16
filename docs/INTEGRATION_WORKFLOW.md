@@ -1,10 +1,10 @@
-# Shared integration workflow
+# Dual-environment integration workflow
 
 Created 16 November 2026. Integration owner: Ruijun Ma.
 
 ## Purpose
 
-Use `integration/shared` for combining and testing the team's modules. This branch starts from main at `4350449092ef54176515e9fea897b080d69cf59f`. Module branches have NOT yet been merged into it. This is not an accepted autonomous system release.
+Use the two branches below for combining and testing the team's modules. `integration/shared` is superseded and should no longer be used. Both branches originate from main at `4350449092ef54176515e9fea897b080d69cf59f`. Module branches have NOT yet been merged into it. This is not an accepted autonomous system release.
 
 ## Collaboration
 
@@ -28,6 +28,15 @@ Use `integration/shared` for combining and testing the team's modules. This bran
 
 ## Environment and acceptance
 
-The original reference baseline is Ubuntu 26.04 ARM64 / ROS 2 Lyrical / Gazebo Jetty. Some module evidence uses Ubuntu 24.04 / ROS 2 Jazzy / Gazebo Harmonic. A team-wide acceptance platform decision is pending; creating this branch does not migrate the software.
+| Branch | Target environment | Role |
+| --- | --- | --- |
+| integration/lyrical-jetty | Ubuntu 26.04 ARM64 / ROS 2 Lyrical / Gazebo Jetty | Primary integration and reference-VM testing, coordinated by Ruijun |
+| integration/jazzy-harmonic | Ubuntu 24.04 / ROS 2 Jazzy / Gazebo Harmonic | Compatibility integration and target-environment testing |
 
-Next integration checks: simulation and sensors; stable map/TF/localisation; navigation stop and control release; docking activation and controlled insertion; lift and genuine pickup verification; loaded navigation, placement and reverse withdrawal. Record actual behaviour, commit SHAs, exact run commands and remaining failures. Mocked feedback or manual commands do not demonstrate an autonomous full transfer.
+At creation both contain the same simulation baseline and this workflow; member module branches have not been merged. The Jazzy branch name is a target, NOT a claim that migration or runtime acceptance is complete. The inherited top-level README and source currently describe the original Lyrical baseline.
+
+Implement common algorithms and module interfaces consistently in both branches. Integrate first on the primary branch, then port the relevant functional commits to the compatibility branch and apply environment-specific adjustments. Never overwrite compatibility fixes with a blind full-branch replacement. Record source commit provenance for ports and retain contributor attribution.
+
+Each environment must keep its own test record: exact commit, OS/architecture, ROS/Gazebo versions, dependencies, build/run commands, passed checks and remaining failures. Passing in one environment does not approve the other. Ubuntu 24.04 testing responsibility needs team confirmation. The final presentation acceptance platform is pending.
+
+Next checks: simulation and sensors; stable map/TF/localisation; navigation stop and control release; docking activation and controlled insertion; lift and genuine pickup verification; loaded navigation, placement and reverse withdrawal. Mocked feedback and manual actions do not demonstrate an autonomous full transfer.
