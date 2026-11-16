@@ -1,0 +1,38 @@
+{
+  "recomputation": "PASS",
+  "insertion_depth_m": 0.526087,
+  "loaded_length_m": 1.723913,
+  "loaded_width_m": 0.8,
+  "radius_shortfall_vs_1_03_m": 0.022856367967160063,
+  "placement_loaded_world_bounds": {
+    "x": [
+      -1.4239130000000002,
+      0.29999999999999993
+    ],
+    "y": [
+      -1.4,
+      -0.6
+    ]
+  },
+  "withdrawn_unloaded_world_bounds": {
+    "x": [
+      -2.123913,
+      -0.4739129999999999
+    ],
+    "y": [
+      -1.375,
+      -0.625
+    ]
+  },
+  "fork_tip_gap_after_0_70m_withdrawal_m": 0.17391299999999993,
+  "placement_obstacle_clearances_m": {
+    "front_wall": 2.6500000000000004,
+    "side_wall": 3.5500000000000003,
+    "low_box": 2.1224985276791126
+  },
+  "withdrawal_endpoint_obstacle_clearances_m": {
+    "front_wall": 3.423913,
+    "side_wall": 3.575,
+    "low_box": 2.7524891701093033
+  }
+}

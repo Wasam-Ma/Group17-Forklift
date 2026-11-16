@@ -1,0 +1,19 @@
+Closed-room opt-in fixture: offline validation, 13 November 2026
+Base: 9f137b53cce9f0eaacb1b488ad61fce13aac71b7
+
+test_clear_interior_and_corner_overlap (test_closed_room.ClosedRoomTests.test_clear_interior_and_corner_overlap) ... ok
+test_default_world_is_byte_identical_for_all_original_flags (test_closed_room.ClosedRoomTests.test_default_world_is_byte_identical_for_all_original_flags) ... ok
+test_every_lidar_direction_intersects_a_boundary_within_range (test_closed_room.ClosedRoomTests.test_every_lidar_direction_intersects_a_boundary_within_range) ... ok
+test_floor_low_box_pallet_marker_and_plugins_are_preserved (test_closed_room.ClosedRoomTests.test_floor_low_box_pallet_marker_and_plugins_are_preserved) ... ok
+test_four_static_walls_match_their_collision_geometry (test_closed_room.ClosedRoomTests.test_four_static_walls_match_their_collision_geometry) ... ok
+test_optional_pallet_and_marker_flags_still_work (test_closed_room.ClosedRoomTests.test_optional_pallet_and_marker_flags_still_work) ... ok
+test_original_scene_retains_open_directions (test_closed_room.ClosedRoomTests.test_original_scene_retains_open_directions) ... ok
+test_launch_argument_is_opt_in (test_closed_room.LaunchWiringTests.test_launch_argument_is_opt_in) ... ok
+test_setup_forwards_both_modes_to_generated_world (test_closed_room.LaunchWiringTests.test_setup_forwards_both_modes_to_generated_world) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK
+
+All package Python files pass AST parsing. Model code preceding world_xml (robot, sensors, controllers, bridges, pallet-marker generation) is byte-identical to the parent. Default two-wall world serialization matches 8 frozen hashes from the parent. Four-wall visibility checks are independent analytic box-ray intersections; launch tests use explicit stubs. No native ROS, colcon, SDF engine, Gazebo rendering/physics, measured LiDAR coverage, SLAM or mission acceptance is claimed.
