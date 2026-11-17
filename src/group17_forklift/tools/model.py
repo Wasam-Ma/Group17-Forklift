@@ -292,7 +292,7 @@ def add_pallet_marker(link, marker):
                       center_z + (middle - row) * cell, cell, white)
 
 
-def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False):
+def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False, large_room=False):
     sdf=ET.Element("sdf",version="1.12");world=el(sdf,"world",name="forklift_world")
     physics=el(world,"physics",name="physics",type="ignored")
     el(physics,"max_step_size",.001);el(physics,"real_time_factor",1)
@@ -317,10 +317,21 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
                  ("side_wall",[0,3,1.1],[6.1,.1,2.2]),
                  ("rear_wall",[-3,0,1.1],[.1,6.1,2.2]),
                  ("back_wall",[0,-3,1.1],[6.1,.1,2.2])]
+    if large_room:
+        # Wall inner faces at +/-5 m: exactly 10 m clear interior.
+        walls = [("front_wall",[5.05,0,1.1],[.1,10.2,2.2]),
+                 ("side_wall",[0,5.05,1.1],[10.2,.1,2.2]),
+                 ("rear_wall",[-5.05,0,1.1],[.1,10.2,2.2]),
+                 ("back_wall",[0,-5.05,1.1],[10.2,.1,2.2])]
+        zone=el(world,"model",name="dropoff_B_zone");el(zone,"static","true")
+        el(zone,"pose","3 3 0.002 0 0 0")
+        visual=el(el(zone,"link",name="visual_only_zone"),"visual",name="target")
+        el(el(el(visual,"geometry"),"box"),"size","0.6 0.8 0.002")
+        mat=el(visual,"material");el(mat,"ambient","0.1 0.8 0.25 1");el(mat,"diffuse","0.1 0.8 0.25 1")
     for name,xyz,size in walls + [("low_box",[2,1,.15],[.3,.3,.3])]:
         m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")
     if pallet:
-        m=el(world,"model",name="pallet");el(m,"pose","1.55 0 0.003 0 0 0");el(m,"static","false")
+        m=el(world,"model",name="pallet");el(m,"pose","-1.45 -3 0.003 0 0 0" if large_room else "1.55 0 0.003 0 0 0");el(m,"static","false")
         link=el(m,"link",name="pallet_link");inertial(link,cfg["estimated_mass_kg"]["pallet"],[.6,.8,.14],[0,0,.07])
         # URDF and SDF use different inertia-origin syntax.
         iner=link.find("inertial");org=iner.find("origin");iner.remove(org);el(iner,"pose","0 0 0.07 0 0 0")

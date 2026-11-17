@@ -1,0 +1,32 @@
+{
+  "scene": "large_room_10m_v1",
+  "units": "metres_radians",
+  "frame": "world",
+  "clear_interior_xy": [
+    -5,
+    5
+  ],
+  "robot_base_start_xy_yaw": [
+    -3,
+    -3,
+    0
+  ],
+  "pickup_pallet_origin_xy_yaw": [
+    -1.45,
+    -3,
+    0
+  ],
+  "predocking_base_candidate_xy_yaw": [
+    -3,
+    -3,
+    0
+  ],
+  "B_pallet_target_xy_yaw": [
+    3,
+    3,
+    0
+  ],
+  "goal_acceptance": "pending_live_mapping_loaded_route_and_placement_checks",
+  "B_is_visual_only": true,
+  "old_maps_valid": false
+}
