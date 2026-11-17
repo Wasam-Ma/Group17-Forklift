@@ -1,3 +1,7 @@
+## Lift completion contract (17 November update)
+
+The default post-insertion result is now `LIFTED`, confirmed by the existing lift-joint feedback after a lift command. It no longer requires a fully visible marker or `/task/pickup_ok`. `/task/lifted` and `/lift/status` report action completion, not independent pallet-retention verification. See [LIFT_COMPLETION.md](LIFT_COMPLETION.md) for the current contract; this supersedes older visual pickup-gate descriptions below.
+
 # Shared ROS interfaces
 
 ROS lengths use metres and angles use radians. The robot frame uses +X forward, +Y left and +Z up. Time-sensitive nodes use `use_sim_time:=true` and stamp data or commands with the simulation clock.

@@ -1,0 +1,10 @@
+{
+  "scope": "offline_regression_only",
+  "forklift_tests_passed": 90,
+  "localisation_tests_passed": 98,
+  "python_syntax": "3.12",
+  "live_LIFTED_status_tested": false,
+  "new_sensors": false,
+  "completion": "inserted_and_joint_lift_at_target",
+  "physical_pallet_retention_verified": false
+}

@@ -1,60 +1,23 @@
-> Integration note: mock_inputs is now false by default. Use mock_inputs:=true explicitly for the synthetic demo. This v1 does not yet activate docking or implement transport/placement.
+# Task manager: insertion and lift action completion
 
-# group17_task_manager — task state machine (first version)
+Default sequence:
 
-```
-NAVIGATE → DOCK → CONFIRM_INSERTION → LIFT → VERIFY_PICKUP → DONE
-                (any stage too slow) → TIMEOUT: zero velocity, mission aborted
-```
+`NAVIGATE -> DOCK -> CONFIRM_INSERTION -> LIFT -> LIFTED`
 
-## Real vs mocked interfaces
+Timeouts still stop the vehicle and report `/task/failure`. Inputs are live by default (`mock_inputs:=false`). Navigation/docking activation and transport/placement remain integration work; this v1 node only consumes the documented completion inputs.
 
-| Topic | Type | Status |
-|---|---|---|
-| `/lift_controller/joint_trajectory` | `trajectory_msgs/JointTrajectory` | **REAL** — lift command (`fork_lift_joint`) |
-| `/joint_states` | `sensor_msgs/JointState` | **REAL** — lift reached height? |
-| `/drive_controller/cmd_vel` | `geometry_msgs/TwistStamped` | **REAL** — zero velocity on timeout / done |
-| `/task/navigation_done` | `std_msgs/Bool` | **[MOCK]** until MDP planner + path follower |
-| `/task/docking_done` | `std_msgs/Bool` | **[MOCK]** until docking controller |
-| `/task/insertion_ok` | `std_msgs/Bool` | **[MOCK]** until insertion check |
-| `/task/pickup_ok` | `std_msgs/Bool` | **[MOCK]** until vision pickup verification |
-| `/task/state`, `/task/failure` | `std_msgs/String` | Output |
+| Interface | Meaning |
+| --- | --- |
+| `/task/navigation_done` | Navigation input |
+| `/task/docking_done` | Alignment input |
+| `/task/insertion_ok` | Bounded insertion input |
+| `/lift_controller/joint_trajectory` | Real lift command, default target 0.10 m |
+| `/joint_states` | Fresh post-command lift feedback; within tolerance for 0.2 simulated seconds |
+| `/task/state` | State changes; final action state is `LIFTED` |
+| `/task/failure` | Timeout reason |
 
-With `mock_inputs:=true` (default) the node publishes each mocked input itself after
-`mock_delay` s and logs `[MOCK]`. A real module can publish the same topic instead.
+`/task/pickup_ok` is no longer an input. `LIFTED` confirms the commanded lift reached its target after insertion; it does not independently prove pallet retention or whole-mission success. No additional sensor is required. The separate `lift_completion.py` monitor in the vision launch publishes `/task/lifted` and `/lift/status`, including for manual `lift.py` commands.
 
-## Build
+For a synthetic navigation/docking/insertion sequence with real lift feedback, use `ros2 launch group17_task_manager task_manager.launch.py mock_inputs:=true`. For the timeout demo add `mock_fail_stage:=DOCK timeout_dock:=10.0`. These mock inputs do not certify autonomous pickup.
 
-Copy this folder into `src/` next to `group17_forklift`, then:
-
-```bash
-colcon build --packages-select group17_task_manager
-source install/setup.bash
-```
-
-## Demo 1 — successful sequence (lift is real)
-
-```bash
-# terminal 1: the forklift simulation, as in the main README
-# terminal 2:
-ros2 launch group17_task_manager task_manager.launch.py
-```
-
-Expected: states go through to `DONE` and the forks rise to 0.10 m in Gazebo.
-
-## Demo 2 — timeout stops the forklift
-
-```bash
-ros2 launch group17_task_manager task_manager.launch.py mock_fail_stage:=DOCK timeout_dock:=10.0
-# optional, to see the robot is held still:
-ros2 topic echo /drive_controller/cmd_vel
-```
-
-Expected: `timeout in DOCK after 10.0 s`, state `TIMEOUT`, zero velocity published continuously.
-`mock_fail_stage:=LIFT` gives a lift timeout instead.
-
-## Parameters
-
-`mock_inputs`, `mock_delay`, `mock_fail_stage`, `lift_joint` (`fork_lift_joint`), `lift_height` (0.10 m),
-`lift_move_time` (3 s), `lift_tolerance` (0.01 m), `timeout_navigate/dock/confirm_insertion/lift/verify_pickup`.
-
+Parameters: `use_sim_time`, `mock_inputs`, `mock_delay`, `mock_fail_stage`, `lift_joint`, `lift_height`, `lift_move_time`, `lift_tolerance`, and `timeout_navigate/dock/confirm_insertion/lift`.

@@ -1,7 +1,7 @@
 """Group 17 task manager - first runnable version (W7).
 
 Sequence:
-    NAVIGATE -> DOCK -> CONFIRM_INSERTION -> LIFT -> VERIFY_PICKUP -> DONE
+    NAVIGATE -> DOCK -> CONFIRM_INSERTION -> LIFT -> LIFTED
 
 If any stage exceeds its timeout the node enters TIMEOUT: it publishes zero
 velocity on /drive_controller/cmd_vel (forklift stops), reports the failure
@@ -18,13 +18,14 @@ A real module can publish the same topic at any time instead.
     /task/navigation_done   [MOCK] until the MDP planner + path follower (PR #1)
     /task/docking_done      [MOCK] until the docking controller
     /task/insertion_ok      [MOCK] until docking/vision insertion check
-    /task/pickup_ok         [MOCK] until vision pickup verification
 
 Outputs:
     /task/state    std_msgs/String  current state, published on every change
     /task/failure  std_msgs/String  reason, published on timeout
 """
 
+import math
+import time
 import rclpy
 from builtin_interfaces.msg import Duration as DurationMsg
 from geometry_msgs.msg import TwistStamped
@@ -38,18 +39,16 @@ NAVIGATE = 'NAVIGATE'
 DOCK = 'DOCK'
 CONFIRM_INSERTION = 'CONFIRM_INSERTION'
 LIFT = 'LIFT'
-VERIFY_PICKUP = 'VERIFY_PICKUP'
-DONE = 'DONE'
+LIFTED = 'LIFTED'
 TIMEOUT = 'TIMEOUT'
 
-SEQUENCE = [NAVIGATE, DOCK, CONFIRM_INSERTION, LIFT, VERIFY_PICKUP]
+SEQUENCE = [NAVIGATE, DOCK, CONFIRM_INSERTION, LIFT]
 
 # Stages that wait for a Bool input topic (LIFT uses real /joint_states feedback).
 INPUT_TOPICS = {
     NAVIGATE: '/task/navigation_done',
     DOCK: '/task/docking_done',
     CONFIRM_INSERTION: '/task/insertion_ok',
-    VERIFY_PICKUP: '/task/pickup_ok',
 }
 
 # Seconds allowed per stage before TIMEOUT.
@@ -58,7 +57,6 @@ DEFAULT_TIMEOUTS = {
     DOCK: 60.0,
     CONFIRM_INSERTION: 10.0,
     LIFT: 15.0,
-    VERIFY_PICKUP: 10.0,
 }
 
 
@@ -84,6 +82,9 @@ class TaskManager(Node):
         self.state_start = None
         self.inputs = {stage: False for stage in INPUT_TOPICS}
         self.lift_position = None
+        self.lift_stamp = None
+        self.lift_wall = -math.inf
+        self.lift_at_target_since = None
 
         self.state_pub = self.create_publisher(String, '/task/state', 10)
         self.failure_pub = self.create_publisher(String, '/task/failure', 10)
@@ -99,9 +100,9 @@ class TaskManager(Node):
 
         if self.p('mock_inputs'):
             fail = self.p('mock_fail_stage') or 'none'
-            self.get_logger().warn(
-                f'[MOCK] mock_inputs=true: navigation, docking, insertion and '
-                f'pickup inputs are simulated. Forced failure stage: {fail}')
+            self.get_logger().warning(
+                f'[MOCK] mock_inputs=true: navigation, docking and insertion '
+                f'inputs are simulated; lift feedback remains real. Forced failure stage: {fail}')
 
         self.timer = self.create_timer(0.1, self.step)
 
@@ -122,7 +123,22 @@ class TaskManager(Node):
         if joint in msg.name:
             idx = msg.name.index(joint)
             if idx < len(msg.position):
-                self.lift_position = msg.position[idx]
+                position = float(msg.position[idx])
+                stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
+                now = self.get_clock().now().nanoseconds / 1e9
+                if (not math.isfinite(position) or stamp <= 0
+                        or not -0.05 <= now-stamp <= 0.5
+                        or (self.lift_stamp is not None and stamp <= self.lift_stamp)):
+                    self.lift_at_target_since = None
+                    return
+                self.lift_position, self.lift_stamp = position, stamp
+                self.lift_wall = time.monotonic()
+                if self.state == LIFT and stamp > self.state_start.nanoseconds / 1e9:
+                    if abs(position-self.p('lift_height')) <= self.p('lift_tolerance'):
+                        if self.lift_at_target_since is None:
+                            self.lift_at_target_since = stamp
+                    else:
+                        self.lift_at_target_since = None
 
     # ------------------------------------------------------------ state machine
     def step(self):
@@ -132,7 +148,7 @@ class TaskManager(Node):
         if self.state == IDLE:
             self.enter(SEQUENCE[0])
             return
-        if self.state == DONE:
+        if self.state == LIFTED:
             return
         if self.state == TIMEOUT:
             self.publish_stop()  # keep holding the forklift still
@@ -141,7 +157,7 @@ class TaskManager(Node):
         elapsed = self.elapsed()
         if self.stage_complete(elapsed):
             idx = SEQUENCE.index(self.state)
-            self.enter(SEQUENCE[idx + 1] if idx + 1 < len(SEQUENCE) else DONE)
+            self.enter(SEQUENCE[idx + 1] if idx + 1 < len(SEQUENCE) else LIFTED)
         elif elapsed > self.p('timeout_' + self.state.lower()):
             self.on_timeout(elapsed)
 
@@ -149,9 +165,15 @@ class TaskManager(Node):
         if self.state == LIFT:
             if self.p('mock_fail_stage') == LIFT:
                 return False  # [MOCK] forced lift timeout
-            if self.lift_position is None:
+            now = self.get_clock().now().nanoseconds / 1e9
+            if (self.lift_position is None or self.lift_stamp is None
+                    or time.monotonic()-self.lift_wall > 0.75
+                    or not -0.05 <= now-self.lift_stamp <= 0.5):
+                self.lift_at_target_since = None
                 return False
-            return abs(self.lift_position - self.p('lift_height')) <= self.p('lift_tolerance')
+            return (self.lift_at_target_since is not None
+                    and self.lift_stamp-self.lift_at_target_since >= 0.2
+                    and abs(self.lift_position-self.p('lift_height')) <= self.p('lift_tolerance'))
 
         if (self.p('mock_inputs') and elapsed >= self.p('mock_delay')
                 and self.state != self.p('mock_fail_stage')
@@ -172,10 +194,11 @@ class TaskManager(Node):
         self.get_logger().info(f'STATE {old} -> {new_state}')
 
         if new_state == LIFT:
+            self.lift_at_target_since = None
             self.send_lift_command()
-        elif new_state == DONE:
+        elif new_state == LIFTED:
             self.publish_stop()
-            self.get_logger().info('MISSION SUCCESS: pallet picked up and verified')
+            self.get_logger().info('LIFTED: insertion completed and lift joint reached target; pallet retention not independently verified')
 
     def on_timeout(self, elapsed):
         stage = self.state
