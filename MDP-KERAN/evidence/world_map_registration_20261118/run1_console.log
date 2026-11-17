@@ -1,0 +1,42 @@
+Exact-time stationary sample: {"session_id": "fb760ed4937a4f4e9a970f624f26113c", "world": [-2.9999999999999996, -3.0, -2.241784621572771e-19], "map": [4.391069926840685e-18, -5.426492185653687e-37, 2.093672756450637e-19], "world_stamp_ns": 9151000000, "map_stamp_ns": 9151000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+Pinned new 10x10 scene and actual SLAM stationary; empty forks
+Calibration stopped: Physical scene/current SLAM rejects calibration corridor; movement withheld
+{
+  "session_id": "fb760ed4937a4f4e9a970f624f26113c",
+  "error": "Physical scene/current SLAM rejects calibration corridor; movement withheld",
+  "passed": false,
+  "actual_gazebo": true,
+  "synthetic_map": false,
+  "teleported_vehicle": false,
+  "empty_forks": true,
+  "assisted_calibration_only": true,
+  "navigation_acceptance": false,
+  "transport_acceptance": false,
+  "counts": {
+    "map": 3,
+    "scan": 101,
+    "odom": 266,
+    "world": 2041,
+    "commands": 19
+  },
+  "frame_pairs": [
+    {
+      "session_id": "fb760ed4937a4f4e9a970f624f26113c",
+      "world": [
+        -2.9999999999999996,
+        -3.0,
+        -2.241784621572771e-19
+      ],
+      "map": [
+        4.391069926840685e-18,
+        -5.426492185653687e-37,
+        2.093672756450637e-19
+      ],
+      "world_stamp_ns": 9151000000,
+      "map_stamp_ns": 9151000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    }
+  ],
+  "scene_sha256": "c64dc1bf0a96368eef37749d6fbe4a1e8c291c069b228f5e80df90e26617b760"
+}

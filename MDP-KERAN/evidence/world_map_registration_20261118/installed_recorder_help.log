@@ -1,0 +1,11 @@
+usage: record_registration [-h] --session-id SESSION_ID --output OUTPUT
+                           [--timeout TIMEOUT]
+
+Read-only Gazebo/TF collector. The operator moves/stops the vehicle
+separately.
+
+options:
+  -h, --help            show this help message and exit
+  --session-id SESSION_ID
+  --output OUTPUT
+  --timeout TIMEOUT

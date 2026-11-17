@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scene_id": "large_room_10x10",
+  "scene_commit": "958d089a78892469ddd271d4535f48496ecccbf7",
+  "mapping_commit": "1c03739956efe04b23027684a2cdfb2f4f830de0",
+  "canonical_frame": "world",
+  "pallet_destination_world": [3.0, 3.0, 0.0],
+  "pickup_pallet_world": [-1.45, -3.0, 0.0],
+  "pallet_size_xy_m": [0.6, 0.8],
+  "parking_reserve_world": [1.0, 3.0, 3.141592653589793],
+  "withdrawal_reference_distance_m": 1.0,
+  "collision_boxes_world": [
+    {"id": "low_box", "pose_world_xy_yaw": [2.0, 1.0, 0.0], "size_xy_m": [0.3, 0.3]},
+    {"id": "east_wall", "pose_world_xy_yaw": [5.05, 0.0, 0.0], "size_xy_m": [0.1, 10.2]},
+    {"id": "north_wall", "pose_world_xy_yaw": [0.0, 5.05, 0.0], "size_xy_m": [10.2, 0.1]},
+    {"id": "west_wall", "pose_world_xy_yaw": [-5.05, 0.0, 0.0], "size_xy_m": [0.1, 10.2]},
+    {"id": "south_wall", "pose_world_xy_yaw": [0.0, -5.05, 0.0], "size_xy_m": [10.2, 0.1]}
+  ],
+  "source": "maps/handover_2026-11-17/HANDOVER.md and matching scene model.py",
+  "runtime_accepted": false,
+  "parking_execution_enabled": false,
+  "note": "B is already defined by the team. Withdrawal distance is a planning reference only, not an executed action or acceptance."
+}

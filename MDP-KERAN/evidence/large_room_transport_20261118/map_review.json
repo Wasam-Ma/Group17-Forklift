@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "scene": {
+    "schema_version": 1,
+    "scene_id": "large_room_10x10",
+    "scene_commit": "958d089a78892469ddd271d4535f48496ecccbf7",
+    "mapping_commit": "1c03739956efe04b23027684a2cdfb2f4f830de0",
+    "canonical_frame": "world",
+    "pallet_destination_world": [
+      3.0,
+      3.0,
+      0.0
+    ],
+    "pickup_pallet_world": [
+      -1.45,
+      -3.0,
+      0.0
+    ],
+    "pallet_size_xy_m": [
+      0.6,
+      0.8
+    ],
+    "parking_reserve_world": [
+      1.0,
+      3.0,
+      3.141592653589793
+    ],
+    "withdrawal_reference_distance_m": 1.0,
+    "collision_boxes_world": [
+      {
+        "id": "low_box",
+        "pose_world_xy_yaw": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "size_xy_m": [
+          0.3,
+          0.3
+        ]
+      },
+      {
+        "id": "east_wall",
+        "pose_world_xy_yaw": [
+          5.05,
+          0.0,
+          0.0
+        ],
+        "size_xy_m": [
+          0.1,
+          10.2
+        ]
+      },
+      {
+        "id": "north_wall",
+        "pose_world_xy_yaw": [
+          0.0,
+          5.05,
+          0.0
+        ],
+        "size_xy_m": [
+          10.2,
+          0.1
+        ]
+      },
+      {
+        "id": "west_wall",
+        "pose_world_xy_yaw": [
+          -5.05,
+          0.0,
+          0.0
+        ],
+        "size_xy_m": [
+          0.1,
+          10.2
+        ]
+      },
+      {
+        "id": "south_wall",
+        "pose_world_xy_yaw": [
+          0.0,
+          -5.05,
+          0.0
+        ],
+        "size_xy_m": [
+          10.2,
+          0.1
+        ]
+      }
+    ],
+    "source": "maps/handover_2026-11-17/HANDOVER.md and matching scene model.py",
+    "runtime_accepted": false,
+    "parking_execution_enabled": false,
+    "note": "B is already defined by the team. Withdrawal distance is a planning reference only, not an executed action or acceptance."
+  },
+  "map_source_sha256": {
+    "forklift_large_room_latest.pgm": "b63a1198facf70c72e5eb78d07d604767f08df786fc087d516c71a30f9f22ca4",
+    "forklift_large_room_latest.yaml": "d331a606b7ffd77458200dd3607bae1babef7aa067f26c9208f819802bc7d1e2",
+    "HANDOVER.md": "ca4173e2924a41c4b834754abe116f0895b7b18b3ecffb54996a63f67d7ba1dc"
+  },
+  "source_shape": [
+    205,
+    206
+  ],
+  "resolution_m": 0.05,
+  "occupancy_counts": {
+    "-1": 5821,
+    "100": 1228,
+    "0": 35181
+  },
+  "unknown_fraction": 0.13784039782145394,
+  "registration": {
+    "status": "provisional_only",
+    "estimated_map_from_world": [
+      3.011254306020832,
+      2.9625340121920196,
+      -0.02203000000000011
+    ],
+    "observations": [
+      [
+        [
+          -2.99924,
+          -2.78622,
+          1.52553
+        ],
+        [
+          -0.048,
+          0.243,
+          1.505
+        ]
+      ],
+      [
+        [
+          -2.99512,
+          -2.69522,
+          1.52553
+        ],
+        [
+          -0.043,
+          0.334,
+          1.502
+        ]
+      ]
+    ],
+    "baseline_m": 0.09109321818884232,
+    "simultaneous": false,
+    "timestamps_available": false,
+    "passes_runtime_registration": false
+  },
+  "reference_carried_in_base": [
+    0.673913,
+    0.0,
+    0.0
+  ],
+  "carried_pose_source": "historical_reference_not_current_measurement",
+  "reference_vehicle_placement_world": [
+    2.3260870000000002,
+    3.0,
+    0.0
+  ],
+  "reference_vehicle_placement_map": [
+    5.402861533850564,
+    5.9105665085125025,
+    -0.02203000000000011
+  ],
+  "endpoint_contacts": {
+    "B_loaded": {
+      "clear": false,
+      "outside_map": false,
+      "blocker_counts": {
+        "unknown": 596
+      }
+    },
+    "B_unloaded": {
+      "clear": false,
+      "outside_map": false,
+      "blocker_counts": {
+        "unknown": 471
+      }
+    }
+  },
+  "conditional_routes": {
+    "unloaded_preapproach": {
+      "status": "success",
+      "clear": true,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.2067766952966368,
+      "pooling_factor": 5,
+      "continuous_map_sweep": {
+        "clear": true,
+        "margin_m": 1.03,
+        "continuous_envelope_pieces": 4,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 2.025,
+          "occupied": 1.825,
+          "uncertain": null,
+          "boundary": 2.0528976036092543
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "path_map": [
+        [
+          -0.043,
+          0.334
+        ],
+        [
+          0.017999999999999794,
+          0.42799999999999994
+        ],
+        [
+          0.017999999999999794,
+          0.17799999999999994
+        ],
+        [
+          0.017999999999999794,
+          -0.07200000000000006
+        ],
+        [
+          -0.054102396390745766,
+          0.02934661842045605
+        ]
+      ]
+    },
+    "loaded_to_B": {
+      "status": "invalid_goal",
+      "clear": false,
+      "robot_radius_m": 1.16,
+      "effective_planning_radius_m": 1.3367766952966367,
+      "pooling_factor": 5
+    }
+  },
+  "parking_reserve": {
+    "status": "reserved_world_pose_route_blocked",
+    "pose_world": [
+      1.0,
+      3.0,
+      3.141592653589793
+    ],
+    "pose_map": [
+      4.077096309704696,
+      5.939777842176921,
+      3.119562653589793
+    ],
+    "route": {
+      "status": "invalid_start",
+      "clear": false,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.2067766952966368,
+      "pooling_factor": 5
+    },
+    "endpoint_clear": false,
+    "authorizes_motion": false,
+    "parking_execution_enabled": false,
+    "requires_confirmed_placement_lowering_and_complete_withdrawal": true
+  },
+  "parking_reference_scene_full_turn": {
+    "clear": true,
+    "margin_m": 0.1,
+    "clearance_lower_bounds_m": {
+      "0": 1.1091742535708145,
+      "1": 3.073237174425665,
+      "2": 1.0732371744256641,
+      "3": 5.073237174425665,
+      "4": 7.073237174425664,
+      "5": 0.7732371744256646
+    },
+    "blockers": [],
+    "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+  },
+  "source_map_unchanged": true,
+  "low_obstacle_added_to_derived_map": true,
+  "authorizes_motion": false,
+  "runtime_goal_selected": null,
+  "actual_placement_loaded_physics_and_parking_accepted": false
+}

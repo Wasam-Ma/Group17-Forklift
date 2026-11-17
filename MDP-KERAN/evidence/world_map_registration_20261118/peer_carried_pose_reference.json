@@ -1,0 +1,37 @@
+{
+  "source": "User-supplied teammate screenshot on 2026-11-18",
+  "reference_frame": "forklift model",
+  "target": "pallet model origin (planar centre)",
+  "carried_in_forklift_model_xy_yaw": [
+    0.751442,
+    -0.004045,
+    -0.002721
+  ],
+  "sample_timestamps_available": false,
+  "synchronized_sampling": false,
+  "stationarity_condition_in_source": "valid as an approximate stopped-load record only if both remained stationary while queried",
+  "measured_current_session": false,
+  "world_B": [
+    3.0,
+    3.0,
+    0.0
+  ],
+  "approximate_vehicle_placement_world": [
+    2.24854977534541,
+    3.002000313866813,
+    0.0027210000000000003
+  ],
+  "loaded_envelope_reference": {
+    "carried_in_base_xy_yaw": [
+      0.751442,
+      -0.004045,
+      -0.002721
+    ],
+    "physical_radius_m": 1.1256783853637793,
+    "engineering_allowance_m": 0.1,
+    "required_robot_radius_m": 1.23,
+    "measurement_accuracy_verified": false
+  },
+  "authorizes_motion": false,
+  "source_image_sha256": "4ebde52e6625424eed2255609bc41f3c076e411cfdc0c64837f7447ea7969562"
+}

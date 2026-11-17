@@ -1,0 +1,18 @@
+[
+  {
+    "path": "src/group17_forklift/tools/log/latest",
+    "mode": "120000",
+    "type": "blob",
+    "sha": "b57d247c77c0293269460b70b9bb1360f27cf808",
+    "size": 12,
+    "url": "https://api.github.com/repos/Wasam-Ma/Group17-Forklift/git/blobs/b57d247c77c0293269460b70b9bb1360f27cf808"
+  },
+  {
+    "path": "src/group17_forklift/tools/log/latest_build",
+    "mode": "120000",
+    "type": "blob",
+    "sha": "71fc5c6a3e9add12fa514f22fa6d238a4d2ab7d3",
+    "size": 25,
+    "url": "https://api.github.com/repos/Wasam-Ma/Group17-Forklift/git/blobs/71fc5c6a3e9add12fa514f22fa6d238a4d2ab7d3"
+  }
+]

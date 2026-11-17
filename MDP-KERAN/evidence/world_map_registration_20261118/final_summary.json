@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "registration_passed": true,
+  "session_id": "c1c412c77aa54bff85b2d260da612537",
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "c1c412c77aa54bff85b2d260da612537",
+    "map_from_world": [
+      3.0013102041219395,
+      3.0059360232116425,
+      0.0012618588678241836
+    ],
+    "samples": 3,
+    "baseline_m": 0.5740641017441986,
+    "errors": [
+      {
+        "xy_m": 0.005534078201560931,
+        "yaw_rad": 0.0012618588678241832
+      },
+      {
+        "xy_m": 0.00757984176402065,
+        "yaw_rad": 0.0006341711804106163
+      },
+      {
+        "xy_m": 0.002681885706404687,
+        "yaw_rad": 0.0006276874362648559
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "source_map_sha256": "0d2001b94157a8ba41870e8523a113e168c9f0d071ee171d8ccfc1241ea9b6f6",
+  "exact_time_pairing": true,
+  "stationary_positions": 3,
+  "actual_gazebo": true,
+  "empty_forks": true,
+  "teleported_vehicle": false,
+  "assisted_mapping_only": true,
+  "source_tests_passed": 261,
+  "installed_tests_passed": 232,
+  "installed_files_matched": 41,
+  "first_strict_map_rejection_preserved": true,
+  "first_run_nonzero_commands": 0,
+  "cleanup": {
+    "domain": 205,
+    "remaining_nodes": [],
+    "velocity_publishers": 0,
+    "stopped_before_teardown": true
+  },
+  "peer_load_is_historical_unsynchronized_reference": true,
+  "peer_reference_vehicle_goal_world": [
+    2.24854977534541,
+    3.002000313866813,
+    0.0027210000000000003
+  ],
+  "reference_required_loaded_radius_m": 1.23,
+  "B_endpoint": {
+    "clear": false,
+    "outside_map": false,
+    "blockers": {
+      "unknown": 530
+    }
+  },
+  "loaded_route_status": "invalid_goal",
+  "parking_status": "reserved_world_pose_route_blocked",
+  "current_session_load_measured": false,
+  "full_room_accuracy_verified": false,
+  "loaded_navigation_physics_accepted": false,
+  "parking_execution_enabled": false,
+  "authorizes_motion": false,
+  "source_sha256": {
+    "src/mdp_keran/mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mdp_keran/mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "src/mdp_keran/mdp_keran/candidate_selection.py": "5d9d48348d4e152d0457df64784f9ff3da6aa4b7b727a6c4f7a3dde88ab40379",
+    "src/mdp_keran/mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "src/mdp_keran/mdp_keran/docking_abort_node.py": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a",
+    "src/mdp_keran/mdp_keran/exploration.py": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+    "src/mdp_keran/mdp_keran/exploration_node.py": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+    "src/mdp_keran/mdp_keran/fixture_node.py": "78f40ee4fa18e5c9adc862c10b427bbee53e5922b86447d5901e472043a887f0",
+    "src/mdp_keran/mdp_keran/follower_node.py": "f916e276065ec9109c9eb4f0110b5d04aaef3a1cc436ba264b7d60196dd42545",
+    "src/mdp_keran/mdp_keran/geometry.py": "931d08268282f17da7a3a3f1c335d2e1949329523ab6d9357fbd719f6d4a1bbf",
+    "src/mdp_keran/mdp_keran/map_adapter.py": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+    "src/mdp_keran/mdp_keran/navigation_contract.py": "ad9862fdcbba757f278b8fe6ea3c1d0cd86e59bd4584fef5bf4cafcff15d6aa4",
+    "src/mdp_keran/mdp_keran/planner_node.py": "f4d762cd412b820dd085a97f5ce163cbb4c8c080957b798cdd77936091fb014d",
+    "src/mdp_keran/mdp_keran/predocking.py": "6d820f49fa4b2f6df170ef50716dc26280128801dbaef5b7d8eba395b88eb2d7",
+    "src/mdp_keran/mdp_keran/registration.py": "4dddc575643f3cc70e53d5adbc21ca83635aac96af888ee609d676e11fd7dc89",
+    "src/mdp_keran/mdp_keran/registration_node.py": "c5b7e9773e4928fec23461ad92618d76fcc9256e21d3dc17f506556aae385d9e",
+    "src/mdp_keran/mdp_keran/ros_utils.py": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+    "src/mdp_keran/mdp_keran/scene_goal_delivery.py": "44565f2df02b21f90127786d7067ecb62de8d989f6959adec11b6e413372f3d7",
+    "src/mdp_keran/mdp_keran/scene_waypoints.py": "a4372c27b781c96bf9b4518bbd4b74126401de1a3a0da4f71cb9a25e72135f64",
+    "src/mdp_keran/mdp_keran/spatial_review.py": "2c7c1c2ed156495a3e6bba1a009224e9fac460cd75fc58072d4030dc4eeeaf3a",
+    "src/mdp_keran/mdp_keran/task_bridge_node.py": "306251dd0ce8dd2ac7b77c2bb73d0dd7b0a3fc11de9dc0ab81434c766c3d045e",
+    "src/mdp_keran/mdp_keran/tracking.py": "0029e765720c933b910f861e5a9d66fb29b63c9b9611f77aacc20fb2478219e4",
+    "src/mdp_keran/mdp_keran/transport.py": "bc7b6391a8de64b756aaf33898c72926073541112f08cd258b8858fadc907f2a",
+    "src/mdp_keran/mdp_keran/transport_node.py": "94401f727110953a00dd90438d1ad4515e38be7a3feca738b2969295f6e11bc1",
+    "src/mdp_keran/mdp_keran/transport_tools.py": "2928a0b9afcd5bcb7964c81755838666dc0ed827de44a1aa0604cbf6d334fd24",
+    "src/mdp_keran/mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57"
+  },
+  "validation_script_sha256": {
+    "scripts/validate_gazebo_waypoints.py": "5000604470f92c67432b8ba48e7afc2c7f9dff16a1f3bb0d2126522dc65b1f3c",
+    "scripts/validate_world_map_registration.py": "cf26f74f682ef9a5ba7f68bc2ade99e80e710d9f0d1f29d0e99dbf3772f78faf",
+    "scripts/review_registered_large_room.py": "e0a5084b9942c4118867a8d791000bd8c094d5f1064e7a1084e5748f75cb341b"
+  }
+}

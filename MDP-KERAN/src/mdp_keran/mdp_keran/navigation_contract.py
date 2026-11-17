@@ -1,7 +1,8 @@
 """Shared navigation stages and startup-only configuration rules."""
 from rcl_interfaces.msg import SetParametersResult
 
-NAVIGATION_STATES = ('NAVIGATE', 'TRANSPORT')
+NAVIGATION_STATES = ('NAVIGATE', 'TRANSPORT', 'TRANSPORT_REQUESTED')
+LOADED_STATES = ('TRANSPORT', 'TRANSPORT_REQUESTED')
 
 
 def startup_only_parameters(names):

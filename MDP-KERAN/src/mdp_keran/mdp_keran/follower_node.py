@@ -1,6 +1,7 @@
 """Track waypoints and relinquish the velocity topic before docking takes over."""
 import time
 import math
+import json
 import rclpy
 from rclpy.node import Node
 from rclpy.clock import Clock, ClockType
@@ -13,7 +14,7 @@ from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformListener
 from .tracking import command, ArrivalGate
 from .ros_utils import in_frame, odom_pose, yaw
-from .navigation_contract import NAVIGATION_STATES, startup_only_parameters
+from .navigation_contract import NAVIGATION_STATES, LOADED_STATES, startup_only_parameters
 
 
 class FollowerNode(Node):
@@ -25,6 +26,7 @@ class FollowerNode(Node):
                 goal_position_tolerance=0.05,goal_capture_ratio=.5,goal_yaw_tolerance=0.10,turn_threshold=0.35,
                 pose_timeout=0.7,path_timeout=2.0,enabled=True,
                 footprint_profile='unloaded', require_task_state=False,
+                control_lease_topic='', control_lease_timeout=.75,
                 arrival_hold_seconds=.5, stop_linear_tolerance=.02,
                 stop_angular_tolerance=.03).items():
             self.declare_parameter(name,value)
@@ -40,7 +42,12 @@ class FollowerNode(Node):
         if self.p('footprint_profile') not in ('unloaded','loaded'):
             raise ValueError('Unknown footprint_profile')
         self.add_on_set_parameters_callback(startup_only_parameters(
-            ('footprint_profile','require_task_state')))
+            ('footprint_profile','require_task_state','control_lease_topic','control_lease_timeout')))
+        if not math.isfinite(self.p('control_lease_timeout')) or self.p('control_lease_timeout')<=0:
+            raise ValueError('control_lease_timeout must be finite and positive')
+        self.lease_time=-math.inf;self.lease_stamp_ns=0;self.lease_enabled=False
+        if self.p('control_lease_topic'):
+            self.create_subscription(String,self.p('control_lease_topic'),self.lease_cb,10)
         durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(Path,self.p('path_topic'),self.path_cb,durable)
         self.create_subscription(Odometry,self.p('odom_topic'),self.odom_cb,qos_profile_sensor_data)
@@ -93,7 +100,7 @@ class FollowerNode(Node):
         if msg.data not in NAVIGATION_STATES:
             if self.owns_control:
                 self.release_control('task_aborted' if msg.data=='TIMEOUT' else 'control_released')
-        elif msg.data=='TRANSPORT' and self.p('footprint_profile')!='loaded':
+        elif msg.data in LOADED_STATES and self.p('footprint_profile')!='loaded':
             self.release_control('loaded_profile_required')
         elif previous in NAVIGATION_STATES and previous!=msg.data:
             # A new leg cannot inherit the old leg's path or motion ownership.
@@ -113,12 +120,15 @@ class FollowerNode(Node):
                 response.success=False
                 response.message='Cannot acquire navigation control while task state is '+self.task_state
                 return response
-            if self.task_state=='TRANSPORT' and self.p('footprint_profile')!='loaded':
+            if self.task_state in LOADED_STATES and self.p('footprint_profile')!='loaded':
                 response.success=False
                 response.message='TRANSPORT requires a stopped/released relaunch with footprint_profile:=loaded'
                 return response
+            if not self.lease_valid():
+                response.success=False;response.message='Fresh transport control lease required'
+                return response
             if not self.owns_control:
-                if self.p('require_task_state') or self.task_state=='TRANSPORT':
+                if self.p('require_task_state') or self.task_state in LOADED_STATES:
                     if (self.pose is None or time.monotonic()-self.motion_time>self.p('pose_timeout')
                             or not self.acquisition_stationary):
                         response.success=False
@@ -133,6 +143,24 @@ class FollowerNode(Node):
             response.success=True
             response.message='Follower owns control; docking must already be stopped; waiting for fresh path'
         return response
+
+    def lease_cb(self,msg):
+        try:
+            value=json.loads(msg.data);stamp=value['stamp_ns']
+            age=(self.get_clock().now().nanoseconds-stamp)/1e9
+            valid=(isinstance(stamp,int) and not isinstance(stamp,bool) and stamp>self.lease_stamp_ns
+                   and 0<=age<=self.p('control_lease_timeout')
+                   and value.get('enabled') is True)
+        except (ValueError,KeyError,TypeError):
+            valid=False
+        self.lease_enabled=valid
+        self.lease_time=time.monotonic()
+        if valid:self.lease_stamp_ns=stamp
+        if not valid and self.owns_control:self.release_control('control_lease_expired')
+
+    def lease_valid(self):
+        return (not self.p('control_lease_topic') or
+                (self.lease_enabled and time.monotonic()-self.lease_time<=self.p('control_lease_timeout')))
 
     def path_cb(self,msg):
         points=[(p.pose.position.x,p.pose.position.y) for p in msg.poses]
@@ -192,6 +220,8 @@ class FollowerNode(Node):
     def tick(self):
         if not self.owns_control:
             return
+        if not self.lease_valid():
+            self.release_control('control_lease_expired');return
         if self.task_state is None and self.p('require_task_state'):
             self.release_control('waiting_for_task_state');return
         now=time.monotonic()

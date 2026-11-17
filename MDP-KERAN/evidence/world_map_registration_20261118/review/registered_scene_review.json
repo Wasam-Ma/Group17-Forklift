@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "session_id": "c1c412c77aa54bff85b2d260da612537",
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "c1c412c77aa54bff85b2d260da612537",
+    "map_from_world": [
+      3.0013102041219395,
+      3.0059360232116425,
+      0.0012618588678241836
+    ],
+    "samples": 3,
+    "baseline_m": 0.5740641017441986,
+    "errors": [
+      {
+        "xy_m": 0.005534078201560931,
+        "yaw_rad": 0.0012618588678241832
+      },
+      {
+        "xy_m": 0.00757984176402065,
+        "yaw_rad": 0.0006341711804106163
+      },
+      {
+        "xy_m": 0.002681885706404687,
+        "yaw_rad": 0.0006276874362648559
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "source_map_sha256": "0d2001b94157a8ba41870e8523a113e168c9f0d071ee171d8ccfc1241ea9b6f6",
+  "shape": [
+    204,
+    204
+  ],
+  "unknown_fraction": 0.10825163398692811,
+  "peer_carried_pose_source": "unsynchronized_historical_stopped_reference",
+  "current_session_carried_pose_measured": false,
+  "loaded_geometry_reference": {
+    "carried_in_base_xy_yaw": [
+      0.751442,
+      -0.004045,
+      -0.002721
+    ],
+    "physical_radius_m": 1.1256783853637793,
+    "engineering_allowance_m": 0.1,
+    "required_robot_radius_m": 1.23,
+    "measurement_accuracy_verified": false
+  },
+  "vehicle_placement_world": [
+    2.24854977534541,
+    3.002000313866813,
+    0.0027210000000000003
+  ],
+  "vehicle_placement_map": [
+    5.246070089586424,
+    6.010771298775316,
+    0.003982858867824184
+  ],
+  "B_endpoint": {
+    "clear": false,
+    "outside_map": false,
+    "blockers": {
+      "unknown": 530
+    }
+  },
+  "B_reference_physical_envelope": {
+    "clear": true,
+    "margin_m": 1.23,
+    "clearance_lower_bounds_m": {
+      "0": 1.85462050586728,
+      "1": 2.75145022465459,
+      "2": 1.9979996861331868,
+      "3": 7.24854977534541,
+      "4": 8.002000313866812
+    },
+    "blockers": [],
+    "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+  },
+  "conditional_routes": {
+    "unloaded_preapproach": {
+      "status": "success",
+      "clear": true,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.206776697930815,
+      "pooling_factor": 5,
+      "continuous_map_sweep": {
+        "clear": true,
+        "margin_m": 1.03,
+        "continuous_envelope_pieces": 4,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 1.8608123149630706,
+          "occupied": 1.3722988439286357,
+          "uncertain": null,
+          "boundary": 1.572298846908868
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "path_map": [
+        [
+          -0.5712848953172043,
+          -0.008945186777019536
+        ],
+        [
+          -0.5185837180116852,
+          0.04590124545484908
+        ],
+        [
+          -0.26858371428639494,
+          0.04590124545484908
+        ],
+        [
+          -0.018583710561104638,
+          0.04590124545484908
+        ],
+        [
+          0.005098168152177776,
+          0.0021528360441780414
+        ]
+      ]
+    },
+    "loaded_after_pickup_to_B": {
+      "status": "invalid_goal",
+      "clear": false,
+      "robot_radius_m": 1.23,
+      "effective_planning_radius_m": 1.406776697930815,
+      "pooling_factor": 5
+    }
+  },
+  "parking": {
+    "status": "reserved_world_pose_route_blocked",
+    "pose_world": [
+      1.0,
+      3.0,
+      3.141592653589793
+    ],
+    "pose_map": [
+      3.9975238323792923,
+      6.007195493313207,
+      -3.140330794721969
+    ],
+    "route": {
+      "status": "invalid_start",
+      "clear": false,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.206776697930815,
+      "pooling_factor": 5
+    },
+    "endpoint_clear": false,
+    "authorizes_motion": false,
+    "parking_execution_enabled": false,
+    "requires_confirmed_placement_lowering_and_complete_withdrawal": true
+  },
+  "pickup_pallet_removed_assumption_for_loaded_preview": true,
+  "used_as_runtime_transport_plan": false,
+  "authorizes_motion": false,
+  "navigation_and_loaded_physics_accepted": false
+}
