@@ -65,8 +65,8 @@
   "lift_effort_n": 1500,
   "camera_pitch_rad": 0.0,
   "camera_horizontal_fov_rad": 1.2217304764,
-  "camera_width": 320,
-  "camera_height": 240,
+  "camera_width": 640,
+  "camera_height": 480,
   "camera_rate_hz": 10,
   "pallet_marker": {
     "dictionary": "DICT_4X4_50",

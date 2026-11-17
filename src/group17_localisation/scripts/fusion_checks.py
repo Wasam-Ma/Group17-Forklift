@@ -248,6 +248,9 @@ class FusionGate:
         if (ros_ns - stamp_ns > self.timeout * 1e9 or
                 stamp_ns - ros_ns > self.FUTURE_TOLERANCE_NS):
             self.reject(name, 'stale_or_future_stamp')
+            if self.first_fault is not None and 'rejected_packet' not in self.first_fault:
+                self.first_fault['rejected_packet'] = {'source': name, 'stamp_ns': stamp_ns,
+                    'observed_ros_ns': ros_ns, 'age_s': (ros_ns-stamp_ns)/1e9}
             return False
         if stamp_ns <= self._last_stamps.get(name, 0):
             return False
@@ -277,3 +280,36 @@ class FusionGate:
         self.state = 'WARMING'
         self.reason = 'warming_up_fresh_sources'
         return False
+
+
+class ClockArrivalQueue:
+    """Hold near-future packets without changing stamps or refreshing health.
+
+    Bounds are transport accommodation, not measurement freshness thresholds.
+    Existing FusionGate and SensorInputGuard still check released packets.
+    """
+    def __init__(self):
+        self.items = []
+
+    def offer(self, source, message, stamp, ros, wall):
+        lead = (stamp-ros)/1e9
+        if ros <= 0 or lead <= 0.05:
+            return 'direct'
+        if lead > 0.15:
+            return 'future_stamp_exceeds_queue_bound'
+        if len(self.items) >= 64:
+            return 'clock_arrival_queue_overflow'
+        self.items.append((source,message,stamp,wall))
+        return 'queued'
+
+    def drain(self, ros, wall):
+        released, rejected, pending = [], [], []
+        for source,message,stamp,received in self.items:
+            if wall-received > 0.20:
+                rejected.append((source,stamp,'clock_catchup_timeout'))
+            elif stamp <= ros:
+                released.append((source,message))
+            else:
+                pending.append((source,message,stamp,received))
+        self.items = pending
+        return released,rejected

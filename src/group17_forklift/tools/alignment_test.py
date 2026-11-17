@@ -4,6 +4,7 @@ import json
 import math
 import time
 import uuid
+from collections import deque
 import rclpy
 from rclpy.node import Node
 from rclpy.clock import Clock, ClockType
@@ -13,7 +14,7 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Bool, String
 from std_srvs.srv import SetBool
-from vision_core import DockConfig, Docking, quaternion_yaw
+from vision_core import DockConfig, Docking, quaternion_yaw, DockObservationFilter, interpolate_odometry
 
 
 def valid_covariance(values, required_indices):
@@ -43,6 +44,13 @@ class Alignment(Node):
         self.fusion_reason = 'waiting_for_fusion_status'
         self.lift,self.lift_time = None,-math.inf
         self.observation,self.vision_time,self.visible = None,-math.inf,False
+        self.odom_history = deque(maxlen=500)
+        self.pending_poses = deque(maxlen=8)
+        self.observation_filter = DockObservationFilter()
+        self.raw_observation = None
+        self.last_pose_stamp = -math.inf
+        self.yaw_rate = 0.0
+        self.last_command = (0.0,0.0)
         self.run_id = ''
         self.arming = False
         self.release_ready_at = None
@@ -131,6 +139,8 @@ class Alignment(Node):
             self.odom_stamp = stamp
             self.odom_stamp_ns = stamp_ns
             self.odom_fault = ''
+            self.yaw_rate = float(angular.z)
+            self.odom_history.append((stamp, values))
         else:self.reject_odom('odometry_pose_invalid')
 
     def on_joints(self,msg):
@@ -154,13 +164,33 @@ class Alignment(Node):
         try:yaw = quaternion_yaw((q.x,q.y,q.z,q.w))
         except ValueError:return
         obs = (float(p.x),float(p.y),yaw,stamp)
-        if all(math.isfinite(x) for x in obs):
-            self.observation,self.vision_time = obs,time.monotonic()
+        if all(math.isfinite(x) for x in obs) and stamp > self.last_pose_stamp:
+            self.last_pose_stamp = stamp
+            self.raw_observation = obs
+            self.pending_poses.append((obs,time.monotonic()))
+
+    def update_observation(self, now, ros_now):
+        while self.pending_poses:
+            obs, received = self.pending_poses[0]
+            if now-received > self.p('input_timeout') or ros_now-obs[3] > self.p('input_timeout'):
+                self.pending_poses.popleft();continue
+            image_odom = interpolate_odometry(self.odom_history,obs[3])
+            if image_odom is None:
+                # A future image can wait for its bracketing odometry sample.
+                if self.odom_history and obs[3] < self.odom_history[0][0]:
+                    self.pending_poses.popleft();continue
+                break
+            self.pending_poses.popleft()
+            if self.observation_filter.update(obs,image_odom):
+                self.vision_time = received
+        if self.odom is not None:
+            self.observation = self.observation_filter.in_base(self.odom)
 
     def send(self,v,w):
         msg = TwistStamped();msg.header.stamp=self.get_clock().now().to_msg();msg.header.frame_id='base_footprint'
         msg.twist.linear.x,msg.twist.angular.z = float(v),float(w)
         self.pub.publish(msg)
+        self.last_command = (float(v),float(w))
 
     def begin(self):
         self.arming = False
@@ -177,6 +207,10 @@ class Alignment(Node):
         self.core.start(now,self.odom)
         # Require an observation received after activation, not retained poses.
         self.observation,self.vision_time,self.visible = None,now,False
+        self.observation_filter = DockObservationFilter()
+        self.pending_poses.clear()
+        self.last_pose_stamp = -math.inf
+        self.raw_observation = None
         self.last_clock,self.clock_seen = self.get_clock().now().nanoseconds,now
         self.stop_sent = False
 
@@ -237,7 +271,8 @@ class Alignment(Node):
         # Visibility heartbeat must agree with a fresh pose. A frozen True alone
         # can never keep motion alive.
         odom_age=max(now-self.odom_time,self.get_clock().now().nanoseconds/1e9-self.odom_stamp)
-        command=self.core.step(now,self.odom or (0.0,0.0,0.0),odom_age,self.observation,self.visible,now-self.vision_time)
+        self.update_observation(now,clock/1e9)
+        command=self.core.step(now,self.odom or (0.0,0.0,0.0),odom_age,self.observation,self.visible,now-self.vision_time,self.yaw_rate)
         if command is not None and self.owns_control:
             if self.core.state!='DONE' or not self.stop_sent:self.send(*command)
             if self.core.state=='DONE':self.stop_sent=True;self.owns_control=False
@@ -246,7 +281,12 @@ class Alignment(Node):
         state='RELEASING_NAVIGATION' if self.arming else self.core.state
         self.status_pub.publish(String(data=json.dumps({'run_id':self.run_id,'state':state,'reason':self.core.reason,'aligned':self.core.aligned,'inserted':self.core.inserted,
             'odometry_topic':self.p('odom_topic'),'odometry_frame':self.p('odom_frame'),'odometry_fault':self.odom_fault,
-            'fusion_health_problem':self.fusion_problem(now)})))
+            'fusion_health_problem':self.fusion_problem(now),
+            'control':dict(self.core.telemetry,command_v=self.last_command[0],command_w=self.last_command[1]),
+            'raw_entry_pose':self.raw_observation,'filtered_entry_pose':self.observation,
+            'vision_wall_age':min(999.,now-self.vision_time),
+            'handover_gap_target':self.core.c.handover_gap,
+            'repair_version':'docking-repair-20261117-r3-25cm'})))
 
 
 def main(args=None):

@@ -1,5 +1,11 @@
 # Group 17 Forklift — Lyrical / Jetty integration
 
+Latest: [17 November docking R3 and successful Lyrical insertion run](docs/DOCKING_R3.md).
+Insertion completes from bounded wheel/IMU fused travel after the 25 cm visual
+handover; full-marker visibility is not required during INSERT. The full
+autonomous A-to-B mission and automatic pickup verification remain pending.
+
+
 Integration workspace for **Ubuntu 26.04 / ROS 2 Lyrical / Gazebo Jetty (Sim 10)**.
 This branch assembles the available modules; it is not a completed autonomous mission.
 For Ubuntu 24.04 / Jazzy / Harmonic use `integration/jazzy-harmonic`.
