@@ -24,8 +24,6 @@ def generate_launch_description():
                           'odom_topic':p('odom_topic'),'odom_frame':p('odom_frame'),
                           'require_fusion_health':p('require_fusion_health'),
                           'fusion_wall_timeout':p('fusion_wall_timeout')}]),
-        Node(package='group17_forklift',executable='pickup_verifier.py',name='pickup_verifier',output='screen',
-             parameters=[{'use_sim_time':p('use_sim_time'),'odom_topic':p('odom_topic'),
-                          'odom_frame':p('odom_frame'),'require_fusion_health':p('require_fusion_health'),
-                          'fusion_wall_timeout':p('fusion_wall_timeout')}]),
+        Node(package='group17_forklift',executable='lift_completion.py',name='lift_completion',output='screen',
+             parameters=[{'use_sim_time':p('use_sim_time')}]),
     ])

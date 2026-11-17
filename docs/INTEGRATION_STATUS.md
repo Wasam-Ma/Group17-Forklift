@@ -1,3 +1,7 @@
+## Lift completion contract (17 November update)
+
+The default post-insertion result is now `LIFTED`, confirmed by the existing lift-joint feedback after a lift command. It no longer requires a fully visible marker or `/task/pickup_ok`. `/task/lifted` and `/lift/status` report action completion, not independent pallet-retention verification. See [LIFT_COMPLETION.md](LIFT_COMPLETION.md) for the current contract; this supersedes older visual pickup-gate descriptions below.
+
 # Integration status — 16 November 2026
 
 This is an assembled development baseline, not a successful full mission.
