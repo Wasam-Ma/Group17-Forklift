@@ -1,0 +1,121 @@
+{
+  "scene": "large_room_10x10",
+  "survey_session": "40083352cda34aa1a39553a78021acbc",
+  "restored_and_reverified_session": "84db976b575a4b3780fbcbe5c9fdc978",
+  "source_map_sha256": "30a5a1455e1f12fc106fc7529f2e4133cd61fc5535491d8733772f72bdce9e6e",
+  "actual_slam_toolbox_version": "2.8.5",
+  "actual_ros": "Jazzy",
+  "actual_gazebo": "Harmonic",
+  "observed_B_coverage_passed": true,
+  "serialized_graph_reloaded_successfully": true,
+  "map_export_roundtrip_digest_matched": true,
+  "unloaded_B_navigation_passed": true,
+  "unloaded_B_navigation": {
+    "actual_load": "unloaded",
+    "algorithm": "mdp",
+    "independent_planner_follower_processes": true,
+    "goal_capture_ratio": 0.2,
+    "start_world": [
+      -2.9999836428599598,
+      -0.023833567923070367,
+      1.5707915226125784
+    ],
+    "goal_world": [
+      2.24854977534541,
+      3.002000313866813,
+      0.0027210000000000003
+    ],
+    "goal_map": [
+      5.268594069138085,
+      5.986065501434936,
+      0.0018981361628108342
+    ],
+    "final_world": [
+      2.201651151176216,
+      3.011268976749411,
+      0.09913330097042788
+    ],
+    "final_map": [
+      5.243071937484192,
+      6.001055159666923,
+      0.08604043766743977
+    ],
+    "position_error_world_m": 0.04780574296666177,
+    "yaw_error_world_rad": 0.09641230097042788,
+    "position_error_map_m": 0.02959846377889248,
+    "yaw_error_map_rad": 0.08414230150462894,
+    "last_command_zero": true,
+    "post_release_velocity_messages": 0,
+    "stopped_and_released": true,
+    "planned_radius_m": 1.23,
+    "path_map": [
+      [
+        0.022767799548207877,
+        2.9744726330922147
+      ],
+      [
+        4.993384297541795,
+        6.243673214446983
+      ],
+      [
+        5.268594069138085,
+        5.986065501434936
+      ]
+    ],
+    "physical_path": {
+      "clear": true,
+      "margin_m": 1.23,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 2.7514502246545898,
+        "side_wall/side_wall_collision": 1.7406185204779883,
+        "rear_wall/rear_wall_collision": 2.0052034123267912,
+        "back_wall/back_wall_collision": 4.986091864859879,
+        "low_box/low_box_collision": 1.6936679753830883,
+        "pickup_pallet": 2.870085308519123
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "continuous_map_path": {
+      "clear": true,
+      "margin_m": 1.23,
+      "continuous_envelope_pieces": 2,
+      "maximum_interpolation_padding_m": 0.0,
+      "clearance_lower_bounds_m": {
+        "unknown": 1.8750000279396772,
+        "occupied": 1.6649530367435745,
+        "uncertain": null,
+        "boundary": 1.9250000286847353
+      },
+      "blocked_cells": [],
+      "outside_map": false
+    },
+    "wall_seconds": 200.80339681399892,
+    "loaded_physics_accepted": false,
+    "passed": true
+  },
+  "pose_pairs_baseline_m": 7.949372894094399,
+  "pose_pairs_maximum_residual_m": 0.03359390913870231,
+  "hypothetical_pallet_world_from_reference_offset": [
+    2.949804146963336,
+    3.0816148101992864,
+    0.09641230097042788
+  ],
+  "hypothetical_pallet_error_m": 0.09581545233386894,
+  "hypothetical_pallet_is_not_a_current_load_observation": true,
+  "loaded_navigation_accepted": false,
+  "parking_execution_enabled": false,
+  "authorizes_motion": false,
+  "unknown_fraction": 0.020790906938195595,
+  "sha256": {
+    "registration.json": "f5a148ed8661869aa80e3f3dda7e22acc29acd594b7999229c05e34409ec92ba",
+    "registration_bundle.json": "1f7db2942d9249e40ce31e715898119f0ede7f27df17536dd4f8591a527f3b39",
+    "forklift_covered.data": "05101db37874532e2da17c4e58309e487a05be4bbbcc3b1bd8d4e4636d3c5c6d",
+    "forklift_covered.posegraph": "296762c1eaa47d751e528153591232f5b8853ee88442b6e1c4e9e63e3af39e47",
+    "forklift_covered.yaml": "38cccb4d5283f5e6549904743ad37039433f0b3aaaabf74eeda08e427580ccb2",
+    "forklift_covered.pgm": "2ad99860becc013264771fce694bafb0ecfb518eab076be6f98145e499b78c00",
+    "HANDOVER.md": "97558fe7fa443186f85d7f444cf94cd8905f365140cd01650a2eaaf780fa1c1d",
+    "capture.json": "4dee3a9d8eaca450f4344c4c6f758dfa8768479367751a3f44920f3e0357e62d",
+    "SHA256SUMS.txt": "34a985072d06d81ebaf838921f95258f198d34daa02ce06c14bd878f029fdcdc"
+  }
+}

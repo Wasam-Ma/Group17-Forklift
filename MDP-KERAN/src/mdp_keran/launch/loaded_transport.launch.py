@@ -27,9 +27,11 @@ def nodes(context):
                          'map_topic': '/mdp/transport/map', 'algorithm': LaunchConfiguration('algorithm')}]),
         Node(package='mdp_keran', executable='follower', output='screen',
              parameters=[config, common, {'footprint_profile': 'loaded', 'enabled': False,
+                         'goal_capture_ratio': 0.2,
                          'require_task_state': True, 'control_lease_topic': '/mdp/transport/lease'}]),
         Node(package='mdp_keran', executable='transport', output='screen',
-             parameters=[common, {'plan_file': path}])]
+             parameters=[common, {'plan_file': path,
+                         'mission_timeout': ParameterValue(LaunchConfiguration('mission_timeout'),value_type=float)}])]
 
 
 def generate_launch_description():
@@ -38,4 +40,5 @@ def generate_launch_description():
         DeclareLaunchArgument('plan_file', default_value='', description='Current run and map-bound input JSON; empty remains inactive'),
         DeclareLaunchArgument('robot_radius', default_value=''),
         DeclareLaunchArgument('algorithm', default_value='mdp', choices=['mdp', 'astar']),
+        DeclareLaunchArgument('mission_timeout', default_value='180.0', description='Wall-clock mission budget; choose from measured route and VM timing'),
         OpaqueFunction(function=nodes)])

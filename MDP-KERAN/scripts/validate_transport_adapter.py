@@ -50,7 +50,7 @@ def main():
     plan=make_plan(inputs);path=options.output/'synthetic_plan_inputs.json';path.write_text(json.dumps(inputs,indent=2)+'\n')
     planner=PlannerNode(parameters(algorithm='astar',footprint_profile='loaded',robot_radius=1.16,
                                    map_topic='/mdp/transport/map',replan_period=.2))
-    follower=FollowerNode(parameters(footprint_profile='loaded',enabled=False,require_task_state=True,
+    follower=FollowerNode(parameters(footprint_profile='loaded',enabled=False,require_task_state=True,goal_capture_ratio=.2,
                                      control_lease_topic='/mdp/transport/lease'))
     adapter=TransportNode(parameters(plan_file=str(path)))
     durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)

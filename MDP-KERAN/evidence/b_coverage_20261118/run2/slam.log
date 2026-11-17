@@ -1,0 +1,68 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/ros-log/2026-11-18-03-25-10-155906-ir-PC-42
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [covariance_adapter.py-1]: process started with pid [57]
+[INFO] [ekf_node-2]: process started with pid [58]
+[INFO] [async_slam_toolbox_node-3]: process started with pid [59]
+[ekf_node-2] [INFO] [1794943510.557459185] [ekf_filter_node]: Waiting for clock to start...
+[async_slam_toolbox_node-3] [INFO] [1794943510.565570706] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-3] [INFO] [1794943510.685255771] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-3] [INFO] [1794943510.705984291] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-3] [INFO] [1794943510.720272112] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-3] [INFO] [1794943510.805230022] [slam_toolbox]: Activating
+[covariance_adapter.py-1] [INFO] [1794943511.285124580] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794943515.173875285] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794943515.220106644] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794943516.021146171] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[async_slam_toolbox_node-3] [INFO] [1794943520.568093004] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 2.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[covariance_adapter.py-1] [INFO] [1794943521.070532912] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[async_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[covariance_adapter.py-1] [INFO] [1794943521.625795338] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[covariance_adapter.py-1] [INFO] [1794943749.730092820] [covariance_adapter]: Fusion FAULT: filter: source_timeout
+[covariance_adapter.py-1] [INFO] [1794943749.730833893] [covariance_adapter]: Fusion first fault timing: {"source": "filter", "reason": "source_timeout", "timeout_s": 0.35, "ros_timeout_s": 0.35, "wall_timeout_s": 0.75, "last_observed_ros_ns": 121161000000, "last_observed_wall_monotonic_s": 5461.486710603, "sources": {"wheel": {"seen": true, "stamp_ns": 121159000000, "wall_age_s": 0.12229736700010108, "ros_age_s": 0.002, "wall_timeout": false, "ros_timeout": false, "future_stamp": false}, "imu": {"seen": true, "stamp_ns": 121160000000, "wall_age_s": 0.12460145199929684, "ros_age_s": 0.001, "wall_timeout": false, "ros_timeout": false, "future_stamp": false}, "filter": {"seen": true, "stamp_ns": 121130000000, "wall_age_s": 0.7882578629996715, "ros_age_s": 0.031, "wall_timeout": true, "ros_timeout": false, "future_stamp": false}}}
+[async_slam_toolbox_node-3] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-3] W20261118 03:31:46.256404    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:47.917826    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:50.792078    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:53.726538    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:54.942422    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:55.835075    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:56.686357    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:57.802202    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:58.904863    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:31:59.914403    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] Save To File /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/covered-checkpoint/forklift.posegraph 
+[async_slam_toolbox_node-3] Mapper <- Module
+[async_slam_toolbox_node-3] Mapper <- m_pSequentialScanMatcher
+[async_slam_toolbox_node-3] Mapper <- m_pGraph
+[async_slam_toolbox_node-3] MapperGraph <- Graph; Graph <- m_Edges; Graph <- m_Vertices
+[async_slam_toolbox_node-3] MapperGraph <- m_pMapper; MapperGraph <- m_pLoopScanMatcher; MapperGraph <- m_pTraversal
+[async_slam_toolbox_node-3] Mapper <- m_pMapperSensorManager
+[async_slam_toolbox_node-3] MapperSensorManager <- m_ScanManagers; MapperSensorManager <- m_Scans
+[async_slam_toolbox_node-3] Mapper <- m_Listeners
+[async_slam_toolbox_node-3] **Finished serializing Mapper**
+[async_slam_toolbox_node-3] Save To File
+[async_slam_toolbox_node-3] **Serializing Dataset**
+[async_slam_toolbox_node-3] Dataset <- m_SensorNameLookup
+[async_slam_toolbox_node-3] Dataset <- m_Data
+[async_slam_toolbox_node-3] Dataset <- m_Lasers
+[async_slam_toolbox_node-3] Dataset <- m_pDatasetInfo
+[async_slam_toolbox_node-3] **Finished serializing Dataset**
+[async_slam_toolbox_node-3] W20261118 03:38:38.051506    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:39.320585    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:40.393386    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:41.523703    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:43.318760    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:47.649098    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:48.541935    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:49.560619    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:50.657832    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-3] W20261118 03:38:51.704602    59 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-3]: sending signal 'SIGINT' to process[async_slam_toolbox_node-3]
+[INFO] [ekf_node-2]: process has finished cleanly [pid 58]
+[INFO] [async_slam_toolbox_node-3]: process has finished cleanly [pid 59]
+[INFO] [covariance_adapter.py-1]: process has finished cleanly [pid 57]
+[ekf_node-2] [INFO] [1794944382.082243614] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] [INFO] [1794944382.084793424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "session_id": "d26f7eba963845ea8b8d37ba385f42c7",
+  "source_map_sha256": "a80ef0098cf4660bd723c92a49cf3d464fc0184d9d5e16a6a417855c193545e5",
+  "frame_pairs": [
+    {
+      "session_id": "d26f7eba963845ea8b8d37ba385f42c7",
+      "world": [
+        -2.9999999999999996,
+        -3.0,
+        -2.241784621572771e-19
+      ],
+      "map": [
+        0.0004167045625944471,
+        -0.008823521110419398,
+        0.0009358938146263976
+      ],
+      "world_stamp_ns": 2902000000,
+      "map_stamp_ns": 2902000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    },
+    {
+      "session_id": "d26f7eba963845ea8b8d37ba385f42c7",
+      "world": [
+        -3.000301223921999,
+        -2.3283020229183204,
+        1.56025457133599
+      ],
+      "map": [
+        0.018240303325165817,
+        0.6549842178886499,
+        1.5580460569659917
+      ],
+      "world_stamp_ns": 32638000000,
+      "map_stamp_ns": 32638000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    },
+    {
+      "session_id": "d26f7eba963845ea8b8d37ba385f42c7",
+      "world": [
+        -2.9999829592199623,
+        -1.6244279812603746,
+        1.5714936203177527
+      ],
+      "map": [
+        0.020154716759843934,
+        1.366233659164919,
+        1.5688004801570437
+      ],
+      "world_stamp_ns": 42108000000,
+      "map_stamp_ns": 42108000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "d26f7eba963845ea8b8d37ba385f42c7",
+    "map_from_world": [
+      3.0152618692261175,
+      2.9844045301111657,
+      -0.0013219206961707333
+    ],
+    "samples": 3,
+    "baseline_m": 1.3755720188451772,
+    "errors": [
+      {
+        "xy_m": 0.011237368583862681,
+        "yaw_rad": 0.002257814510797131
+      },
+      {
+        "xy_m": 0.008139817705293265,
+        "yaw_rad": 0.0008865936738275959
+      },
+      {
+        "xy_m": 0.007384578778483966,
+        "yaw_rad": 0.0013712194645383313
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "sampling": "three_stationary_positions_exact_time_tf",
+  "authorizes_motion": false
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+    "map_from_world": [
+      3.013727234330792,
+      2.994154683921317,
+      -0.0038903348863239292
+    ],
+    "samples": 4,
+    "baseline_m": 7.949372894094399,
+    "errors": [
+      {
+        "xy_m": 0.013504407933328659,
+        "yaw_rad": 0.003081228700950327
+      },
+      {
+        "xy_m": 0.03359390913870231,
+        "yaw_rad": 0.0028139320064597406
+      },
+      {
+        "xy_m": 0.030788525735263826,
+        "yaw_rad": 0.0033072524395760805
+      },
+      {
+        "xy_m": 0.016542559835832544,
+        "yaw_rad": 0.00920252841666419
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "source_map_sha256": "30a5a1455e1f12fc106fc7529f2e4133cd61fc5535491d8733772f72bdce9e6e",
+  "shape": [
+    205,
+    206
+  ],
+  "unknown_fraction": 0.020790906938195595,
+  "peer_carried_pose_source": "unsynchronized_historical_stopped_reference",
+  "current_session_carried_pose_measured": false,
+  "loaded_geometry_reference": {
+    "carried_in_base_xy_yaw": [
+      0.751442,
+      -0.004045,
+      -0.002721
+    ],
+    "physical_radius_m": 1.1256783853637793,
+    "engineering_allowance_m": 0.1,
+    "required_robot_radius_m": 1.23,
+    "measurement_accuracy_verified": false
+  },
+  "vehicle_placement_world": [
+    2.24854977534541,
+    3.002000313866813,
+    0.0027210000000000003
+  ],
+  "vehicle_placement_map": [
+    5.273938751218953,
+    5.987384691052151,
+    -0.001169334886323929
+  ],
+  "B_endpoint": {
+    "clear": true,
+    "outside_map": false,
+    "blockers": {}
+  },
+  "B_reference_physical_envelope": {
+    "clear": true,
+    "margin_m": 1.23,
+    "clearance_lower_bounds_m": {
+      "0": 1.85462050586728,
+      "1": 2.75145022465459,
+      "2": 1.9979996861331868,
+      "3": 7.24854977534541,
+      "4": 8.002000313866812
+    },
+    "blockers": [],
+    "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+  },
+  "conditional_routes": {
+    "unloaded_preapproach": {
+      "status": "invalid_goal",
+      "clear": false,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.206776697930815,
+      "pooling_factor": 5
+    },
+    "loaded_after_pickup_to_B": {
+      "status": "success",
+      "clear": true,
+      "robot_radius_m": 1.23,
+      "effective_planning_radius_m": 1.406776697930815,
+      "pooling_factor": 5,
+      "continuous_map_sweep": {
+        "clear": true,
+        "margin_m": 1.23,
+        "continuous_envelope_pieces": 31,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 2.1250000316649675,
+          "occupied": 1.777990465163577,
+          "uncertain": null,
+          "boundary": 2.1250000316649675
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "path_map": [
+        [
+          0.8006304754573652,
+          0.0047420416869986826
+        ],
+        [
+          0.7630902079429287,
+          -0.0024155123571345527
+        ],
+        [
+          1.013090211668219,
+          0.24758449136815575
+        ],
+        [
+          1.2630902153935093,
+          0.49758449509344604
+        ],
+        [
+          1.5130902191187996,
+          0.7475844988187363
+        ],
+        [
+          1.76309022284409,
+          0.9975845025440266
+        ],
+        [
+          2.01309022656938,
+          1.247584506269317
+        ],
+        [
+          2.01309022656938,
+          1.4975845099946072
+        ],
+        [
+          2.01309022656938,
+          1.7475845137198975
+        ],
+        [
+          2.01309022656938,
+          1.9975845174451878
+        ],
+        [
+          2.01309022656938,
+          2.247584521170478
+        ],
+        [
+          2.01309022656938,
+          2.4975845248957684
+        ],
+        [
+          2.01309022656938,
+          2.7475845286210587
+        ],
+        [
+          2.2630902302946705,
+          2.997584532346349
+        ],
+        [
+          2.2630902302946705,
+          3.2475845360716393
+        ],
+        [
+          2.2630902302946705,
+          3.4975845397969296
+        ],
+        [
+          2.513090234019961,
+          3.74758454352222
+        ],
+        [
+          2.763090237745251,
+          3.9975845472475102
+        ],
+        [
+          3.0130902414705414,
+          4.2475845509728005
+        ],
+        [
+          3.0130902414705414,
+          4.497584554698091
+        ],
+        [
+          3.0130902414705414,
+          4.747584558423381
+        ],
+        [
+          3.2630902451958317,
+          4.997584562148671
+        ],
+        [
+          3.2630902451958317,
+          5.247584565873962
+        ],
+        [
+          3.513090248921122,
+          5.497584569599252
+        ],
+        [
+          3.7630902526464123,
+          5.747584573324542
+        ],
+        [
+          4.013090256371703,
+          5.747584573324542
+        ],
+        [
+          4.263090260096993,
+          5.997584577049833
+        ],
+        [
+          4.513090263822283,
+          5.997584577049833
+        ],
+        [
+          4.7630902675475735,
+          5.997584577049833
+        ],
+        [
+          5.013090271272864,
+          5.997584577049833
+        ],
+        [
+          5.263090274998154,
+          5.997584577049833
+        ],
+        [
+          5.273938751218953,
+          5.987384691052151
+        ]
+      ]
+    }
+  },
+  "parking": {
+    "status": "conditional_candidate",
+    "pose_world": [
+      1.0,
+      3.0,
+      3.141592653589793
+    ],
+    "pose_map": [
+      4.02539064220703,
+      5.990241656818505,
+      3.1377023187034694
+    ],
+    "route": {
+      "status": "success",
+      "clear": true,
+      "robot_radius_m": 1.03,
+      "effective_planning_radius_m": 1.206776697930815,
+      "pooling_factor": 5,
+      "continuous_map_sweep": {
+        "clear": true,
+        "margin_m": 1.03,
+        "continuous_envelope_pieces": 3,
+        "maximum_interpolation_padding_m": 0.0,
+        "clearance_lower_bounds_m": {
+          "unknown": 2.1250000316649675,
+          "occupied": 1.4141508464402346,
+          "uncertain": null,
+          "boundary": 2.1750000324100256
+        },
+        "blocked_cells": [],
+        "outside_map": false
+      },
+      "path_map": [
+        [
+          4.273939434890913,
+          5.988554025671995
+        ],
+        [
+          4.263090260096993,
+          5.997584577049833
+        ],
+        [
+          4.013090256371703,
+          5.997584577049833
+        ],
+        [
+          4.02539064220703,
+          5.990241656818505
+        ]
+      ]
+    },
+    "endpoint_clear": true,
+    "authorizes_motion": false,
+    "parking_execution_enabled": false,
+    "requires_confirmed_placement_lowering_and_complete_withdrawal": true
+  },
+  "pickup_pallet_removed_assumption_for_loaded_preview": true,
+  "used_as_runtime_transport_plan": false,
+  "authorizes_motion": false,
+  "navigation_and_loaded_physics_accepted": false
+}

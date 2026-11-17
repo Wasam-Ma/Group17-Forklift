@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/ros-log/2026-11-18-03-22-56-899073-ir-PC-43
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [covariance_adapter.py-1]: process started with pid [58]
+[INFO] [ekf_node-2]: process started with pid [59]
+[INFO] [async_slam_toolbox_node-3]: process started with pid [60]
+[ekf_node-2] [INFO] [1794943377.288025272] [ekf_filter_node]: Waiting for clock to start...
+[async_slam_toolbox_node-3] [INFO] [1794943377.310220702] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-3] [INFO] [1794943377.423240905] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-3] [INFO] [1794943377.439139486] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-3] [INFO] [1794943377.444508476] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-3] [INFO] [1794943377.552343532] [slam_toolbox]: Activating
+[covariance_adapter.py-1] [INFO] [1794943378.048995339] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794943382.183081806] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794943382.232443560] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794943382.985012200] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794943383.481994036] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794943383.532626724] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[covariance_adapter.py-1] [INFO] [1794943386.337335049] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[async_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[covariance_adapter.py-1] [INFO] [1794943386.833776622] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-3]: sending signal 'SIGINT' to process[async_slam_toolbox_node-3]
+[INFO] [ekf_node-2]: sending signal 'SIGINT' to process[ekf_node-2]
+[INFO] [covariance_adapter.py-1]: sending signal 'SIGINT' to process[covariance_adapter.py-1]
+[ekf_node-2] [INFO] [1794943467.670609861] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] [INFO] [1794943467.670988690] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar
+[ERROR] [ekf_node-2]: process has died [pid 59, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/share/group17_localisation/config/ekf.yaml --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/launch_params_afwtghzr -r odometry/filtered:=/localisation/ekf_prediction'].
+[ERROR] [async_slam_toolbox_node-3]: process has died [pid 60, exit code -2, cmd '/opt/ros/jazzy/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/share/group17_localisation/config/slam.yaml --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/launch_params_0kgzvte2'].
+[ERROR] [covariance_adapter.py-1]: process has died [pid 58, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/lib/group17_localisation/covariance_adapter.py --ros-args -r __node:=covariance_adapter --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/launch_params_5izg8pfl'].

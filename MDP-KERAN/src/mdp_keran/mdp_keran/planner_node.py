@@ -20,6 +20,7 @@ from .candidate_selection import ApproachConfig, DockingCapture, select_approach
 from .navigation_contract import startup_only_parameters
 from .scene_goal_delivery import source_map_digest, default_profiles
 from .geometry import select_radius
+from .path_smoothing import known_line_of_sight, safe_waypoints
 
 
 class PlannerNode(Node):
@@ -99,6 +100,7 @@ class PlannerNode(Node):
         self.map_error = None
         self.pose_received = self.map_received = 0.0
         self.dirty = True
+        self.tracking_waypoints = None
         self.last_status = None
         self.create_timer(self.p('replan_period'), self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
@@ -116,6 +118,7 @@ class PlannerNode(Node):
 
     def invalidate(self, reason):
         self.result = None
+        self.tracking_waypoints = None
         self.dirty = True
         msg = Path()
         msg.header.frame_id = self.frame
@@ -205,11 +208,20 @@ class PlannerNode(Node):
         except Exception as error:
             self.invalidate('input_or_tf_error: '+str(error))
             return
-        if self.result is not None and start_cell not in self.result.path:
-            self.invalidate('planning: off path')
+        start_xy=(pose.pose.position.x,pose.pose.position.y)
+        if self.tracking_waypoints is not None:
+            final_target=self.tracking_waypoints[-1]
+            if known_line_of_sight(self.grid,self.engine.blocked,start_xy,final_target):
+                # This is the only off-policy shortcut retained without a new
+                # solve: a checked direct connection to the FINAL goal. An
+                # accessible old/past waypoint cannot excuse a blocked goal.
+                self.tracking_waypoints=[final_target]
+            elif start_cell not in self.result.path:
+                self.invalidate('planning: off path without clear goal connector')
         if approach and self.result is None and self.selection_start_cell != start_cell:
             self.dirty = True
         if self.dirty:
+            self.tracking_waypoints = None
             if approach:
                 start = (pose.pose.position.x, pose.pose.position.y, yaw(pose.pose.orientation))
                 anchor = (target.pose.position.x, target.pose.position.y, yaw(target.pose.orientation))
@@ -260,11 +272,20 @@ class PlannerNode(Node):
             goal = self.goal
         path = Path()
         path.header.frame_id, path.header.stamp = self.frame, self.get_clock().now().to_msg()
-        waypoints=list(self.result.waypoints)
         exact_goal=(goal.pose.position.x,goal.pose.position.y)
-        if math.dist(waypoints[-1],exact_goal)>1e-9:
-            # Extra half-cell-diagonal inflation covers this within-cell segment.
-            waypoints.append(exact_goal)
+        if self.tracking_waypoints is None:
+            points=list(self.result.waypoints)
+            if not points or math.dist(points[-1],exact_goal)>1e-9:
+                points.append(exact_goal)
+            try:
+                # Cache collision-checked targets, not a changing snapped start
+                # centre. A checked direct-to-goal shortcut remains stable as
+                # the vehicle crosses cells; blocked shortcuts force replanning.
+                self.tracking_waypoints=safe_waypoints(self.grid,self.engine.blocked,start_xy,points)
+            except ValueError as error:
+                self.invalidate('blocked_continuous_route: '+str(error))
+                return
+        waypoints=self.tracking_waypoints
         for i, (x,y) in enumerate(waypoints):
             point = PoseStamped()
             point.header = path.header

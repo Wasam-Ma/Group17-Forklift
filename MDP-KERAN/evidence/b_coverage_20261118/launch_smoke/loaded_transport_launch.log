@@ -1,0 +1,54 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/local_integration/ros-log/2026-11-18-04-23-26-367675-ir-PC-59
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [planner-1]: process started with pid [64]
+[INFO] [follower-2]: process started with pid [65]
+[INFO] [transport-3]: process started with pid [66]
+[follower-2] [INFO] [1794947007.173839186] [mdp_follower]: disabled
+[planner-1] [INFO] [1794947007.625361485] [mdp_planner]: waiting_for_map
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [transport-3]: sending signal 'SIGINT' to process[transport-3]
+[INFO] [follower-2]: sending signal 'SIGINT' to process[follower-2]
+[INFO] [planner-1]: sending signal 'SIGINT' to process[planner-1]
+[transport-3] Traceback (most recent call last):
+[transport-3]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/transport", line 33, in <module>
+[follower-2] Traceback (most recent call last):
+[transport-3]     sys.exit(load_entry_point('mdp-keran==0.1.0', 'console_scripts', 'transport')())
+[transport-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[transport-3]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/transport_node.py", line 339, in main
+[transport-3]     node.close(); node.destroy_node()
+[transport-3]                   ^^^^^^^^^^^^^^^^^^^
+[transport-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[follower-2]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/follower", line 33, in <module>
+[follower-2]     sys.exit(load_entry_point('mdp-keran==0.1.0', 'console_scripts', 'follower')())
+[follower-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[follower-2]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/follower_node.py", line 284, in main
+[follower-2]     node.destroy_node()
+[follower-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[transport-3]     self.destroy_publisher(self._publishers[0])
+[transport-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[follower-2]     self.destroy_publisher(self._publishers[0])
+[follower-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[transport-3]     publisher.destroy()
+[transport-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[transport-3]     self.__publisher.destroy_when_not_in_use()
+[transport-3] KeyboardInterrupt
+[follower-2]     publisher.destroy()
+[follower-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[follower-2]     self.__publisher.destroy_when_not_in_use()
+[follower-2] KeyboardInterrupt
+[planner-1] Traceback (most recent call last):
+[planner-1]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/planner", line 33, in <module>
+[planner-1]     sys.exit(load_entry_point('mdp-keran==0.1.0', 'console_scripts', 'planner')())
+[planner-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[planner-1]   File "/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/python3.12/site-packages/mdp_keran/planner_node.py", line 312, in main
+[planner-1]     node.destroy_node()
+[planner-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[planner-1]     self.destroy_publisher(self._publishers[0])
+[planner-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[planner-1]     publisher.destroy()
+[planner-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[planner-1]     self.__publisher.destroy_when_not_in_use()
+[planner-1] KeyboardInterrupt
+[ERROR] [planner-1]: process has died [pid 64, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/planner --ros-args --params-file /home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/share/mdp_keran/config/planner.yaml --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_wd8p3ynt --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_59jdf68z'].
+[ERROR] [transport-3]: process has died [pid 66, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/transport --ros-args --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_39ybev14 --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_wknnmj0m'].
+[ERROR] [follower-2]: process has died [pid 65, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/lib/mdp_keran/follower --ros-args --params-file /home/ir/桌面/MDP-KERAN/local_integration/install/mdp_keran/share/mdp_keran/config/planner.yaml --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_3m2dgo5j --params-file /home/ir/桌面/MDP-KERAN/local_integration/tmp/launch_params_2dvap02y'].

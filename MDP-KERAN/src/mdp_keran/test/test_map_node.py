@@ -99,3 +99,61 @@ def test_zero_map_quaternion_is_invalid(planner):
     msg=make_map();msg.info.origin.orientation.w=0.
     planner.map_cb(msg)
     assert planner.engine is None and planner.map_error.startswith('invalid_map:')
+
+
+def test_replanning_does_not_send_vehicle_back_to_its_current_cell_centre(planner):
+    from geometry_msgs.msg import PoseStamped
+    from rclpy.parameter import Parameter
+    from test_follower_handoff import Recorder
+    planner.set_parameters([Parameter('algorithm',value='astar')])
+    planner.path_pub=Recorder();planner.map_cb(make_map())
+    def pose(x,y):
+        p=PoseStamped();p.header.frame_id='map';p.pose.orientation.w=1.
+        p.pose.position.x,p.pose.position.y=x,y
+        return p
+    planner.pose_cb(pose(.09,.09));planner.goal_cb(pose(1.25,.09));planner.tick()
+    route=list(planner.result.path)
+    assert len(route)>3
+    current=route[2];centre=planner.grid.cell_to_world(current)
+    # Both a retained plan and a fresh solve must continue forward on this
+    # straight clear route, without chasing a snapped centre behind the robot.
+    for force_replan in (False,True):
+        planner.pose_cb(pose(centre[0]+.035,centre[1]))
+        if force_replan:planner.dirty=True
+        planner.tick()
+        emitted=planner.path_pub.messages[-1]
+        first=emitted.poses[0].pose.position
+        assert first.x>centre[0]+.035
+        assert emitted.poses[-1].pose.position.x==1.25
+
+
+def test_goal_in_current_cell_still_publishes_exact_final_pose(planner):
+    from geometry_msgs.msg import PoseStamped
+    from test_follower_handoff import Recorder
+    planner.path_pub=Recorder();planner.map_cb(make_map())
+    p=PoseStamped();p.header.frame_id='map';p.pose.orientation.w=1.
+    p.pose.position.x,p.pose.position.y=.01,.02
+    planner.pose_cb(p);planner.goal_cb(p);planner.tick()
+    poses=planner.path_pub.messages[-1].poses
+    assert len(poses)==1
+    assert (poses[0].pose.position.x,poses[0].pose.position.y)==(.01,.02)
+
+
+def test_clear_shortcut_cell_does_not_invalidate_retained_route(planner):
+    from geometry_msgs.msg import PoseStamped
+    from rclpy.parameter import Parameter
+    from test_follower_handoff import Recorder
+    planner.set_parameters([Parameter('algorithm',value='astar')])
+    planner.path_pub=Recorder();planner.map_cb(make_map())
+    def at(x,y):
+        p=PoseStamped();p.header.frame_id='map';p.pose.orientation.w=1.
+        p.pose.position.x,p.pose.position.y=x,y
+        return p
+    planner.pose_cb(at(0.,0.));planner.goal_cb(at(1.25,.9));planner.tick()
+    solved=planner.result;targets=list(planner.tracking_waypoints)
+    free=next(cell for cell in planner.engine.states if cell not in solved.path and
+              abs(planner.grid.cell_to_world(cell)[0]-.5)<.2 and
+              abs(planner.grid.cell_to_world(cell)[1]-.5)<.2)
+    planner.pose_cb(at(*planner.grid.cell_to_world(free)));planner.tick()
+    assert planner.result is solved and planner.last_status=='success'
+    assert planner.tracking_waypoints==targets

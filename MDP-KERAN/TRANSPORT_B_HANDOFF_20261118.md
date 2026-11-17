@@ -1,5 +1,7 @@
 # Loaded navigation to B — 18 November 2026
 
+Latest actual coverage/empty-fork result: [B_COVERAGE_READINESS_20261118.md](B_COVERAGE_READINESS_20261118.md). The new map clears B and an actual unloaded MDP arrival passed. Loaded transport remains a separate acceptance task, including current payload, live map revisions and a measured mission-time budget.
+
 This Keran navigation update is based on published `mdp@b08de5a`. It consumes the team's new `/task/transport_request`, calculates the vehicle-base placement goal, and stops/releases navigation on arrival. Only Keran's package and supporting files were changed. Teammate snapshots were downloaded read-only. The subsequent [world/map registration work](WORLD_MAP_REGISTRATION_20261118.md) ran an isolated empty-fork Gazebo/SLAM session and passed local registration. Loaded transport remains untested in physics; the adapter evidence below uses a numerical ROS plant.
 
 ## Reviewed sources and scene
@@ -25,7 +27,7 @@ This includes the carried pallet's yaw and lateral offset. The runtime goal is t
 
 The derived navigation map conservatively adds the confirmed scene's low box at world `(2,1)` and room walls. Original SLAM cells/files are unchanged. Parking assessment additionally inserts the placed pallet as an obstacle. Unknown cells remain blocked.
 
-## Current map result
+## Historical saved team-map result
 
 The saved map is 205×206 cells at 0.05 m/cell, with **13.784% unknown cells**. The handover's two world/map observations were sequential, have no synchronized timestamps, and are separated by only **0.0911 m**. They do not satisfy the runtime registration checks: at least two synchronized, timestamped physical positions, a baseline ≥0.20 m, one identified session and a matching map digest. Passing those local checks would still not certify full-room localisation accuracy.
 

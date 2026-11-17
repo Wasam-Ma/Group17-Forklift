@@ -1,0 +1,11 @@
+{
+  "parent_mdp": "be42648a92256785b4cbce6b4275eba51bc60040",
+  "integration": "079af3b4ad44fea90a55fa36de27b8b0cd28a7b7",
+  "slam": "1c03739956efe04b23027684a2cdfb2f4f830de0",
+  "production_files_unchanged_since_261_source_232_installed_tests": true,
+  "files_checked": 41,
+  "harness_sha256": "b23f02974957fdbcf824d67d4075495e1473c1b5dea7310886adb102709fd1b3",
+  "purpose": "Observed empty-fork coverage and separate autonomous MDP B arrival; no loaded physics claim",
+  "domain": 208,
+  "peer_load_source": "historical unsynchronized reference"
+}

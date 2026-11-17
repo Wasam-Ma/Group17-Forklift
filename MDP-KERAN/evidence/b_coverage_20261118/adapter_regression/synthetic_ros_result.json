@@ -1,0 +1,29 @@
+{
+  "scope": "isolated synthetic ROS interface transaction; no Gazebo or vehicle",
+  "ros_domain_id": 202,
+  "planner_algorithm": "astar",
+  "actual_transport_topic_consumed": true,
+  "actual_ros_control_services_used": true,
+  "loaded_profile": true,
+  "position_error_m": 0.02491697530943385,
+  "heading_error_rad": 0.09426785696907854,
+  "stationary_and_released": true,
+  "post_release_velocity_publications": 0,
+  "final_adapter_status": {
+    "state": "ARRIVED_RELEASED",
+    "reason": "",
+    "run_id": "SYNTHETIC_ONLY",
+    "request_run_id": "SYNTHETIC_ONLY",
+    "plan_id": "71296372b62e3384d92c307ce436d82103f1e4b1133d7911c4a38b672399df22",
+    "vehicle_goal_map": [
+      2.3260870000000002,
+      3.0,
+      0.0
+    ],
+    "arrived_and_released": true,
+    "placement_completed": false,
+    "parking_execution_enabled": false,
+    "requires_operator_load_confirmation": true
+  },
+  "loaded_physics_accepted": false
+}

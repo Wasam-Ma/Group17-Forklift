@@ -1,5 +1,7 @@
 # World/map registration and transport handoff — 18 November 2026
 
+Later coverage and actual B arrival: [B_COVERAGE_READINESS_20261118.md](B_COVERAGE_READINESS_20261118.md). The 530-cell B rejection below belongs to the earlier map/session and is preserved as historical evidence. The later observed map clears that region.
+
 Keran's local Gazebo test now provides **three stationary, exact-time world/map pose pairs** for a newly created 10×10 SLAM session. The local registration passed. This closes the registration-tooling task and supplies reproducible physics evidence. It does not register Sushma's old saved map, establish full-room localisation accuracy, or accept loaded transport.
 
 ## Actual result

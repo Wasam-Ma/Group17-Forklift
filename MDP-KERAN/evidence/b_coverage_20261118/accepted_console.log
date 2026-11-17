@@ -1,0 +1,116 @@
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [-2.9999999999999996, -3.0, -2.241784621572771e-19], "map": [-0.009972645951588005, -0.00024489740899444703, -0.0008091061853736028], "world_stamp_ns": 3404000000, "map_stamp_ns": 3404000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+Pinned new 10x10 scene and actual SLAM stationary; empty forks
+Diagnostic complete: rotate (-2.9931941880577786, -2.998369913291707, 0.2819707437619504)
+Diagnostic complete: rotate (-2.9778409009833577, -2.9952394080937523, 0.5641047803792919)
+Diagnostic complete: rotate (-2.9897337447723125, -3.005980198989528, 0.8459936929261205)
+Diagnostic complete: rotate (-3.0013001824279733, -3.023473735282922, 1.1270252575270487)
+Diagnostic complete: rotate (-3.0075673091783877, -3.043544555290192, 1.4089220344816507)
+Diagnostic complete: rotate (-3.008522581251761, -3.0541457821025877, 1.5516569266814113)
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [-3.0003059283252926, -2.3285279182331053, 1.5601726603079717], "map": [0.026857840859628213, 0.6523458744159758, 1.5590962574281075], "world_stamp_ns": 33199000000, "map_stamp_ns": 33199000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+SURVEY STOP: (-3.0003059283252926, -2.3285279182331053, 1.5601726603079717)
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [-2.999983510782108, -1.6238172133065008, 1.5714883808987026], "map": [0.029672478333729903, 1.360711953641894, 1.5709052984519547], "world_stamp_ns": 42770000000, "map_stamp_ns": 42770000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+SURVEY STOP: (-2.999983510782108, -1.6238172133065008, 1.5714883808987026)
+COVERAGE: {"endpoint": {"clear": true, "outside_map": false, "blocker_counts": {}}, "loaded_route": "success", "route_clear": true, "parking_endpoint_clear": true}
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [-2.999983510782108, -1.6238172133065008, 1.5714883808987026], "map": [0.029672478333729903, 1.360711953641894, 1.5709052984519547], "world_stamp_ns": 44534000000, "map_stamp_ns": 44534000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+SURVEY STOP: (-2.9999836428599598, -0.023833567923070367, 1.5707915226125784)
+AUTONOMOUS B: {"actual_load": "unloaded", "algorithm": "mdp", "independent_planner_follower_processes": true, "goal_capture_ratio": 0.2, "start_world": [-2.9999836428599598, -0.023833567923070367, 1.5707915226125784], "goal_world": [2.24854977534541, 3.002000313866813, 0.0027210000000000003], "goal_map": [5.268594069138085, 5.986065501434936, 0.0018981361628108342], "final_world": [2.201651151176216, 3.011268976749411, 0.09913330097042788], "final_map": [5.243071937484192, 6.001055159666923, 0.08604043766743977], "position_error_world_m": 0.04780574296666177, "yaw_error_world_rad": 0.09641230097042788, "position_error_map_m": 0.02959846377889248, "yaw_error_map_rad": 0.08414230150462894, "last_command_zero": true, "post_release_velocity_messages": 0, "stopped_and_released": true, "planned_radius_m": 1.23, "wall_seconds": 200.80339681399892, "loaded_physics_accepted": false, "passed": true}
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [2.201651151176216, 3.011268976749411, 0.09913330097042788], "map": [5.243071937484192, 6.001055159666923, 0.08604043766743977], "world_stamp_ns": 151710000000, "map_stamp_ns": 151710000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+Exact-time stationary sample: {"session_id": "84db976b575a4b3780fbcbe5c9fdc978", "world": [2.201651151176216, 3.011268976749411, 0.09913330097042788], "map": [5.243071937484192, 6.001055159666923, 0.08604043766743977], "world_stamp_ns": 151804000000, "map_stamp_ns": 151804000000, "synchronization": "tf_lookup_at_gazebo_stamp", "stationary_verified": true}
+COVERAGE: {"endpoint": {"clear": true, "outside_map": false, "blocker_counts": {}}, "loaded_route": "success", "route_clear": true, "parking_endpoint_clear": true}
+{
+  "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+  "error": null,
+  "passed": true,
+  "actual_gazebo": true,
+  "empty_forks": true,
+  "teleported_vehicle": false,
+  "unknown_cells_manually_freed": 0,
+  "assisted_survey_not_autonomous_exploration": true,
+  "autonomous_B_navigation": {
+    "actual_load": "unloaded",
+    "algorithm": "mdp",
+    "independent_planner_follower_processes": true,
+    "goal_capture_ratio": 0.2,
+    "start_world": [
+      -2.9999836428599598,
+      -0.023833567923070367,
+      1.5707915226125784
+    ],
+    "goal_world": [
+      2.24854977534541,
+      3.002000313866813,
+      0.0027210000000000003
+    ],
+    "goal_map": [
+      5.268594069138085,
+      5.986065501434936,
+      0.0018981361628108342
+    ],
+    "final_world": [
+      2.201651151176216,
+      3.011268976749411,
+      0.09913330097042788
+    ],
+    "final_map": [
+      5.243071937484192,
+      6.001055159666923,
+      0.08604043766743977
+    ],
+    "position_error_world_m": 0.04780574296666177,
+    "yaw_error_world_rad": 0.09641230097042788,
+    "position_error_map_m": 0.02959846377889248,
+    "yaw_error_map_rad": 0.08414230150462894,
+    "last_command_zero": true,
+    "post_release_velocity_messages": 0,
+    "stopped_and_released": true,
+    "planned_radius_m": 1.23,
+    "path_map": [
+      [
+        0.022767799548207877,
+        2.9744726330922147
+      ],
+      [
+        4.993384297541795,
+        6.243673214446983
+      ],
+      [
+        5.268594069138085,
+        5.986065501434936
+      ]
+    ],
+    "physical_path": {
+      "clear": true,
+      "margin_m": 1.23,
+      "clearance_lower_bounds_m": {
+        "front_wall/front_wall_collision": 2.7514502246545898,
+        "side_wall/side_wall_collision": 1.7406185204779883,
+        "rear_wall/rear_wall_collision": 2.0052034123267912,
+        "back_wall/back_wall_collision": 4.986091864859879,
+        "low_box/low_box_collision": 1.6936679753830883,
+        "pickup_pallet": 2.870085308519123
+      },
+      "blockers": [],
+      "scope": "conditional reference fixture; not a measured live scene or 3D fork test"
+    },
+    "continuous_map_path": {
+      "clear": true,
+      "margin_m": 1.23,
+      "continuous_envelope_pieces": 2,
+      "maximum_interpolation_padding_m": 0.0,
+      "clearance_lower_bounds_m": {
+        "unknown": 1.8750000279396772,
+        "occupied": 1.6649530367435745,
+        "uncertain": null,
+        "boundary": 1.9250000286847353
+      },
+      "blocked_cells": [],
+      "outside_map": false
+    },
+    "wall_seconds": 200.80339681399892,
+    "loaded_physics_accepted": false,
+    "passed": true
+  },
+  "loaded_navigation_accepted": false,
+  "parking_execution_enabled": false,
+  "scene_sha256": "c64dc1bf0a96368eef37749d6fbe4a1e8c291c069b228f5e80df90e26617b760"
+}

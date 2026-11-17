@@ -1,0 +1,20 @@
+{
+  "installed_launch_started": true,
+  "profile": "loaded",
+  "enabled": false,
+  "plan_file_empty_remains_inactive": true,
+  "lease_required": true,
+  "values": {
+    "/mdp_planner:footprint_profile": "String value is: loaded",
+    "/mdp_planner:robot_radius": "Double value is: 1.16",
+    "/mdp_planner:map_topic": "String value is: /mdp/transport/map",
+    "/mdp_follower:footprint_profile": "String value is: loaded",
+    "/mdp_follower:enabled": "Boolean value is: False",
+    "/mdp_follower:require_task_state": "Boolean value is: True",
+    "/mdp_follower:control_lease_topic": "String value is: /mdp/transport/lease",
+    "/mdp_follower:goal_capture_ratio": "Double value is: 0.2",
+    "/mdp_transport:mission_timeout": "Double value is: 180.0"
+  },
+  "installed_cli_help_passed": true,
+  "no_simulator_or_vehicle_started": true
+}

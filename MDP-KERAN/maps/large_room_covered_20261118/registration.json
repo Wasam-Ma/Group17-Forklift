@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+  "source_map_sha256": "30a5a1455e1f12fc106fc7529f2e4133cd61fc5535491d8733772f72bdce9e6e",
+  "frame_pairs": [
+    {
+      "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+      "world": [
+        -2.9999999999999996,
+        -3.0,
+        -2.241784621572771e-19
+      ],
+      "map": [
+        -0.009972645951588005,
+        -0.00024489740899444703,
+        -0.0008091061853736028
+      ],
+      "world_stamp_ns": 3404000000,
+      "map_stamp_ns": 3404000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    },
+    {
+      "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+      "world": [
+        -3.0003059283252926,
+        -2.3285279182331053,
+        1.5601726603079717
+      ],
+      "map": [
+        0.026857840859628213,
+        0.6523458744159758,
+        1.5590962574281075
+      ],
+      "world_stamp_ns": 33199000000,
+      "map_stamp_ns": 33199000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    },
+    {
+      "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+      "world": [
+        -2.999983510782108,
+        -1.6238172133065008,
+        1.5714883808987026
+      ],
+      "map": [
+        0.029672478333729903,
+        1.360711953641894,
+        1.5709052984519547
+      ],
+      "world_stamp_ns": 44534000000,
+      "map_stamp_ns": 44534000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    },
+    {
+      "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+      "world": [
+        2.201651151176216,
+        3.011268976749411,
+        0.09913330097042788
+      ],
+      "map": [
+        5.243071937484192,
+        6.001055159666923,
+        0.08604043766743977
+      ],
+      "world_stamp_ns": 151804000000,
+      "map_stamp_ns": 151804000000,
+      "synchronization": "tf_lookup_at_gazebo_stamp",
+      "stationary_verified": true
+    }
+  ],
+  "calibration": {
+    "status": "verified_local_two_position_samples",
+    "session_id": "84db976b575a4b3780fbcbe5c9fdc978",
+    "map_from_world": [
+      3.013727234330792,
+      2.994154683921317,
+      -0.0038903348863239292
+    ],
+    "samples": 4,
+    "baseline_m": 7.949372894094399,
+    "errors": [
+      {
+        "xy_m": 0.013504407933328659,
+        "yaw_rad": 0.003081228700950327
+      },
+      {
+        "xy_m": 0.03359390913870231,
+        "yaw_rad": 0.0028139320064597406
+      },
+      {
+        "xy_m": 0.030788525735263826,
+        "yaw_rad": 0.0033072524395760805
+      },
+      {
+        "xy_m": 0.016542559835832544,
+        "yaw_rad": 0.00920252841666419
+      }
+    ],
+    "global_localization_accuracy_verified": false,
+    "authorizes_motion": false
+  },
+  "sampling": "three_stationary_positions_exact_time_tf",
+  "authorizes_motion": false
+}

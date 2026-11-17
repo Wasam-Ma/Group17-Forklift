@@ -24,7 +24,8 @@ def main():
             for node,param,expected in [('/mdp_planner','footprint_profile','loaded'),
                 ('/mdp_planner','robot_radius','1.16'),('/mdp_planner','map_topic','/mdp/transport/map'),
                 ('/mdp_follower','footprint_profile','loaded'),('/mdp_follower','enabled','False'),
-                ('/mdp_follower','require_task_state','True'),('/mdp_follower','control_lease_topic','/mdp/transport/lease')]:
+                ('/mdp_follower','require_task_state','True'),('/mdp_follower','control_lease_topic','/mdp/transport/lease'),
+                ('/mdp_follower','goal_capture_ratio','0.2'),('/mdp_transport','mission_timeout','180.0')]:
                 result=subprocess.run(['ros2','param','get',node,param],capture_output=True,text=True,timeout=10.)
                 assert result.returncode==0 and expected in result.stdout,(node,param,result.stdout,result.stderr)
                 values[node+':'+param]=result.stdout.strip()
@@ -35,7 +36,7 @@ def main():
         finally:
             if process.poll() is None:os.killpg(process.pid,signal.SIGINT)
             process.wait(timeout=15.)
-    for executable in ('transport_plan','capture_transport_map','confirm_transport'):
+    for executable in ('transport_plan','capture_transport_map','confirm_transport','record_registration'):
         result=subprocess.run(['ros2','run','mdp_keran',executable,'--help'],capture_output=True,text=True,timeout=10.)
         assert result.returncode==0 and 'usage:' in result.stdout
     report=dict(installed_launch_started=True,profile='loaded',enabled=False,

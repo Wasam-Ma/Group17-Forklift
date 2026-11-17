@@ -1,0 +1,33 @@
+....F................................................................... [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_______ test_real_tf_numeric_types_can_be_serialized_in_candidate_status _______
+
+node = <mdp_keran.planner_node.PlannerNode object at 0x703f173fd640>
+
+    def test_real_tf_numeric_types_can_be_serialized_in_candidate_status(node):
+        import json
+        from geometry_msgs.msg import TransformStamped
+        transform=TransformStamped()
+        transform.header.frame_id='map';transform.child_frame_id='odom'
+        transform.transform.translation.x=.1;transform.transform.translation.y=.05
+        transform.transform.rotation.z=math.sin(.1/2);transform.transform.rotation.w=math.cos(.1/2)
+        node.buffer.set_transform_static(transform,'candidate-regression')
+        node.map_cb(map_message());node.pose_cb(pose(-.1,0,frame='odom'))
+        node.approach_cb(pose(2,0));node.tick()
+>       assert node.last_status=='success'
+E       AssertionError: assert 'stale_pose_after_planning' == 'success'
+E         - success
+E         + stale_pose_after_planning
+
+src/mdp_keran/test/test_approach_node.py:93: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO] [1794945505.543908316] [mdp_planner]: planning: map changed
+[INFO] [1794945505.575656958] [mdp_planner]: Map 80x80 -> 80x80, factor=1, resolution=0.100m, inflation=1.151m
+[INFO] [1794945505.576340472] [mdp_planner]: planning: approach target changed
+[INFO] [1794945506.583238676] [mdp_planner]: stale_pose_after_planning
+=========================== short test summary info ============================
+FAILED src/mdp_keran/test/test_approach_node.py::test_real_tf_numeric_types_can_be_serialized_in_candidate_status
+1 failed, 233 passed in 86.45s (0:01:26)

@@ -1,0 +1,166 @@
+[INFO] [1794946470.450977125] [mdp_planner]: planning: map changed
+[INFO] [1794946470.902795707] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946470.904484472] [mdp_planner]: stale_pose
+[INFO] [1794946471.302465134] [mdp_planner]: waiting_for_goal
+[INFO] [1794946471.371156929] [mdp_planner]: planning: goal changed
+[INFO] [1794946472.419856101] [mdp_planner]: success
+[INFO] [1794946481.299518548] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946481.946148994] [mdp_planner]: success
+[INFO] [1794946483.300324404] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946484.002688650] [mdp_planner]: success
+[INFO] [1794946485.783071836] [mdp_planner]: planning: map changed
+[INFO] [1794946486.337250461] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946486.717679325] [mdp_planner]: success
+[INFO] [1794946488.301760098] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946488.770900599] [mdp_planner]: success
+[INFO] [1794946490.681203601] [mdp_planner]: planning: map changed
+[INFO] [1794946491.330763167] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946492.089838312] [mdp_planner]: success
+[INFO] [1794946493.801631916] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946494.470451468] [mdp_planner]: success
+[INFO] [1794946495.300240192] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946495.729263778] [mdp_planner]: success
+[INFO] [1794946495.739060564] [mdp_planner]: planning: map changed
+[INFO] [1794946496.147469377] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946496.456813839] [mdp_planner]: success
+[INFO] [1794946500.755115785] [mdp_planner]: planning: map changed
+[INFO] [1794946501.096027509] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946501.739494626] [mdp_planner]: success
+[INFO] [1794946502.800286114] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946503.358071899] [mdp_planner]: success
+[INFO] [1794946504.800777443] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946505.437948710] [mdp_planner]: success
+[INFO] [1794946505.815581583] [mdp_planner]: planning: map changed
+[INFO] [1794946506.298987137] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946506.837091108] [mdp_planner]: success
+[INFO] [1794946510.305686479] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946510.960601303] [mdp_planner]: success
+[INFO] [1794946510.973194232] [mdp_planner]: planning: map changed
+[INFO] [1794946511.483554284] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946512.154954030] [mdp_planner]: success
+[INFO] [1794946515.765110594] [mdp_planner]: planning: map changed
+[INFO] [1794946516.201209962] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946516.725779966] [mdp_planner]: success
+[INFO] [1794946517.803267474] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946518.751727706] [mdp_planner]: success
+[INFO] [1794946519.801266009] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946520.325260454] [mdp_planner]: success
+[INFO] [1794946520.779564689] [mdp_planner]: planning: map changed
+[INFO] [1794946521.266894929] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946521.901846325] [mdp_planner]: success
+[INFO] [1794946525.807293780] [mdp_planner]: planning: map changed
+[INFO] [1794946526.367347922] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946526.903998417] [mdp_planner]: success
+[INFO] [1794946527.804689481] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946528.506132244] [mdp_planner]: success
+[INFO] [1794946529.303657015] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946529.859003405] [mdp_planner]: success
+[INFO] [1794946530.783558978] [mdp_planner]: planning: map changed
+[INFO] [1794946531.511868293] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946532.330206500] [mdp_planner]: success
+[INFO] [1794946535.899379433] [mdp_planner]: planning: map changed
+[INFO] [1794946536.691206817] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946538.425293233] [mdp_planner]: success
+[INFO] [1794946539.301233236] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946539.675860031] [mdp_planner]: success
+[INFO] [1794946540.693122398] [mdp_planner]: planning: map changed
+[INFO] [1794946541.211961875] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946542.051676878] [mdp_planner]: success
+[INFO] [1794946544.309690232] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946545.275427708] [mdp_planner]: success
+[INFO] [1794946545.745605674] [mdp_planner]: planning: map changed
+[INFO] [1794946546.469776630] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946547.268162653] [mdp_planner]: success
+[INFO] [1794946550.305724725] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946550.857246155] [mdp_planner]: success
+[INFO] [1794946550.863658307] [mdp_planner]: planning: map changed
+[INFO] [1794946551.258292903] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946551.962334380] [mdp_planner]: success
+[INFO] [1794946555.725724307] [mdp_planner]: planning: map changed
+[INFO] [1794946556.335290013] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946557.253890310] [mdp_planner]: success
+[INFO] [1794946558.804766859] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946559.438036110] [mdp_planner]: success
+[INFO] [1794946560.813927358] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946561.803723470] [mdp_planner]: success
+[INFO] [1794946561.808111495] [mdp_planner]: stale_pose
+[INFO] [1794946561.811985142] [mdp_planner]: planning: map changed
+[INFO] [1794946562.359498479] [mdp_planner]: Map 206x206 -> 42x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946562.988076698] [mdp_planner]: success
+[INFO] [1794946565.849716753] [mdp_planner]: planning: map changed
+[INFO] [1794946566.418126331] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946567.282887651] [mdp_planner]: success
+[INFO] [1794946570.861635277] [mdp_planner]: planning: map changed
+[INFO] [1794946571.366226922] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946572.139624290] [mdp_planner]: success
+[INFO] [1794946572.799841010] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946573.964753279] [mdp_planner]: success
+[INFO] [1794946573.970053495] [mdp_planner]: stale_pose
+[INFO] [1794946575.093725601] [mdp_planner]: success
+[INFO] [1794946575.745958501] [mdp_planner]: planning: map changed
+[INFO] [1794946576.190462770] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946577.245190988] [mdp_planner]: success
+[INFO] [1794946577.803315037] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946578.684552296] [mdp_planner]: success
+[INFO] [1794946580.779205442] [mdp_planner]: planning: map changed
+[INFO] [1794946581.306384753] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946581.889908476] [mdp_planner]: success
+[INFO] [1794946585.299442856] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946585.813892346] [mdp_planner]: success
+[INFO] [1794946585.863474386] [mdp_planner]: planning: map changed
+[INFO] [1794946586.332398315] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946586.913182618] [mdp_planner]: success
+[INFO] [1794946589.802004987] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946590.356907076] [mdp_planner]: success
+[INFO] [1794946590.726194662] [mdp_planner]: planning: map changed
+[INFO] [1794946591.322360464] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946591.777866245] [mdp_planner]: success
+[INFO] [1794946594.804917590] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946595.500942235] [mdp_planner]: success
+[INFO] [1794946595.998105679] [mdp_planner]: planning: map changed
+[INFO] [1794946596.445556635] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946597.499199542] [mdp_planner]: success
+[INFO] [1794946600.965500893] [mdp_planner]: planning: map changed
+[INFO] [1794946601.854120702] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946602.585278638] [mdp_planner]: success
+[INFO] [1794946604.799098480] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946606.028164718] [mdp_planner]: success
+[INFO] [1794946606.030100248] [mdp_planner]: stale_pose
+[INFO] [1794946606.032586156] [mdp_planner]: planning: map changed
+[INFO] [1794946606.451072044] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946607.476398414] [mdp_planner]: success
+[INFO] [1794946607.481657831] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946608.175495370] [mdp_planner]: success
+[INFO] [1794946614.800609894] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946615.510377586] [mdp_planner]: success
+[INFO] [1794946620.301033655] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946621.002059716] [mdp_planner]: success
+[INFO] [1794946621.020362570] [mdp_planner]: planning: map changed
+[INFO] [1794946621.487097869] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946622.085521473] [mdp_planner]: success
+[INFO] [1794946622.805050732] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946623.327054369] [mdp_planner]: success
+[INFO] [1794946625.799390030] [mdp_planner]: planning: map changed
+[INFO] [1794946626.235660368] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946626.913889885] [mdp_planner]: success
+[INFO] [1794946629.805137953] [mdp_planner]: planning: off path without clear goal connector
+[INFO] [1794946630.241664602] [mdp_planner]: success
+[INFO] [1794946630.680365048] [mdp_planner]: planning: map changed
+[INFO] [1794946631.012722987] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946631.477176305] [mdp_planner]: success
+[INFO] [1794946640.662497901] [mdp_planner]: planning: map changed
+[INFO] [1794946641.177674556] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946641.915270157] [mdp_planner]: success
+[INFO] [1794946645.852092310] [mdp_planner]: planning: map changed
+[INFO] [1794946646.315233140] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946646.953953992] [mdp_planner]: success
+[INFO] [1794946655.682439663] [mdp_planner]: planning: map changed
+[INFO] [1794946656.110129938] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946656.892831102] [mdp_planner]: success
+[INFO] [1794946665.968690882] [mdp_planner]: planning: map changed
+[INFO] [1794946666.278616312] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946667.034169289] [mdp_planner]: success
+[INFO] [1794946670.763162654] [mdp_planner]: planning: map changed
+[INFO] [1794946671.290421606] [mdp_planner]: Map 205x206 -> 41x42, factor=5, resolution=0.250m, inflation=1.407m
+[INFO] [1794946671.908167077] [mdp_planner]: success
+[INFO] [1794946677.422989006] [mdp_planner]: planning: map changed

@@ -1,0 +1,202 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/ros-log/2026-11-18-03-55-23-776991-ir-PC-49
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Generated simulation files: /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn; scene: large_room (10 x 10 m clear interior; fresh map required)
+[INFO] [gazebo-1]: process started with pid [88]
+[INFO] [robot_state_publisher-2]: process started with pid [89]
+[INFO] [parameter_bridge-3]: process started with pid [93]
+[INFO] [parameter_bridge-4]: process started with pid [94]
+[INFO] [create-5]: process started with pid [95]
+[robot_state_publisher-2] [INFO] [1794945324.358546522] [robot_state_publisher]: Robot initialized
+[parameter_bridge-3] [INFO] [1794945324.573686865] [forklift_clock_bridge]: Creating GZ->ROS Bridge: [/world/forklift_world/clock (gz.msgs.Clock) -> /world/forklift_world/clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[gazebo-1] Error opening log file: /home/ir/.gz/auto_default.log
+[gazebo-1] [1;33m[Wrn] [Filesystem.cc:50] [0m[1;33mFailed common::[0m[1;33mcreateDirectories[0m[1;33m (ec: [0m[1;33mgeneric[0m[1;33m:[0m[1;33m30[0m[1;33m [0m[1;33mRead-only file system[0m[1;33m)[0m
+[gazebo-1] Error opening log file: /home/ir/.gz/sim/log/2026-11-18T03:55:24.609920572/server_console.log
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/world.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/forklift_world/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/forklift_world/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/forklift_world/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/forklift_world/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/forklift_world/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/forklift_world/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/forklift_world/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/forklift_world/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/forklift_world/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/forklift_world[0m[1;32m/control], [[0m[1;32m/world/forklift_world[0m[1;32m/control/state] and [[0m[1;32m/world/forklift_world[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[create-5] [INFO] [1794945325.096429668] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-5]: process has finished cleanly [pid 95]
+[INFO] [spawner-6]: process started with pid [193]
+[parameter_bridge-4] [INFO] [1794945325.489571410] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794945325.498649073] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794945325.504060298] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera1/image_raw (gz.msgs.Image) -> /camera1/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794945325.508581016] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera1/camera_info (gz.msgs.CameraInfo) -> /camera1/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794945325.514481473] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera2/image_raw (gz.msgs.Image) -> /camera2/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794945325.517508556] [forklift_sensor_bridge]: Creating GZ->ROS Bridge: [/camera2/camera_info (gz.msgs.CameraInfo) -> /camera2/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[spawner-6] [INFO] [1794945325.737910261] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mforklift_world[0m[1;32m] initialized with [[0m[1;32mphysics[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="lidar"]/lidar/noise[@type="gaussian"]:/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/forklift.urdf:L0]: XML Attribute[type] in element[noise] not defined in SDF.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="base_footprint"]/sensor[@name="camera1"]/gz_frame_id:/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="group17_forklift"]/link[@name="fork_carriage_link"]/sensor[@name="camera2"]/gz_frame_id:/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/forklift.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1794945326.852943557] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1794945326.874663539] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1794945326.874793785] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1794945326.887345974] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1794945326.887515173] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1794945327.043823302] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1794945327.046111103] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1794945327.051848682] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1794945327.051962236] [gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1794945327.051977235] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794945327.051986192] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052001480] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794945327.052016038] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052027209] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794945327.052032258] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052065220] [gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1794945327.052073095] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794945327.052078766] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052083575] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794945327.052088695] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052092332] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794945327.052095728] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052106779] [gz_ros_control]: Loading joint: fork_lift_joint
+[gazebo-1] [INFO] [1794945327.052111407] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794945327.052114724] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052119503] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794945327.052123430] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052127107] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794945327.052130854] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052142546] [gz_ros_control]: Loading joint: caster_swivel_joint
+[gazebo-1] [INFO] [1794945327.052148197] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794945327.052151593] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052155120] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794945327.052159418] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052162814] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794945327.052171731] [gz_ros_control]: Loading joint: caster_wheel_joint
+[gazebo-1] [INFO] [1794945327.052177051] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1794945327.052180417] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1794945327.052186779] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1794945327.052191048] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1794945327.052194314] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1794945327.052269706] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1794945327.052287299] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1794945327.052293160] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1794945327.052463992] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-1] [WARN] [1794945327.052497555] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1794945327.052607071] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1794945327.052994171] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-1] [INFO] [1794945327.053042402] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1794945327.053052962] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1794945327.053061728] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1794945327.053073610] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1794945327.053142540] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-1] [WARN] [1794945327.053274589] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1794945327.053284398] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [INFO] [1794945327.252120168] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1794945327.252208775] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1794945327.263306945] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-6] [INFO] [1794945327.309989199] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1794945327.398366348] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1794945327.398662737] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1794945327.423780100] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [WARN] [1794945328.925352631] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[gazebo-1] [INFO] [1794945329.894640263] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1794945329.911928406] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-6]: process has finished cleanly [pid 193]
+[INFO] [spawner-7]: process started with pid [255]
+[spawner-7] [INFO] [1794945331.271537921] [spawner_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1794945331.598457039] [spawner_drive_controller]: Setting controller param "params_file" to "['/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml']" for drive_controller
+[gazebo-1] [INFO] [1794945331.623824603] [controller_manager]: Loading controller : 'drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1794945331.623925503] [controller_manager]: Loading controller 'drive_controller'
+[gazebo-1] [INFO] [1794945331.649741693] [controller_manager]: Controller 'drive_controller' node arguments: --ros-args --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml -p use_sim_time:=true --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml --param use_sim_time:=true 
+[spawner-7] [INFO] [1794945331.807906116] [spawner_drive_controller]: Loaded drive_controller
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/forklift_world/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/forklift_world/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/forklift_world/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/forklift_world[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [INFO] [1794945331.822446912] [controller_manager]: Configuring controller: 'drive_controller'
+[gazebo-1] [INFO] [1794945331.890661373] [controller_manager]: Activating controllers: [ drive_controller ]
+[gazebo-1] [INFO] [1794945331.894622075] [controller_manager]: Successfully switched controllers!
+[spawner-7] [INFO] [1794945331.919546224] [spawner_drive_controller]: Configured and activated drive_controller
+[INFO] [spawner-7]: process has finished cleanly [pid 255]
+[INFO] [spawner-8]: process started with pid [270]
+[gazebo-1] [WARN] [1794945332.824879225] [drive_controller]: Velocity command timed out. Braking.
+[spawner-8] [INFO] [1794945333.850670135] [spawner_lift_controller]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [WARN] [1794945334.718497660] [drive_controller]: Velocity command timed out. Braking.
+[spawner-8] [INFO] [1794945336.697595764] [spawner_lift_controller]: Setting controller param "params_file" to "['/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml']" for lift_controller
+[gazebo-1] [INFO] [1794945336.727895240] [controller_manager]: Loading controller : 'lift_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-1] [INFO] [1794945336.727969690] [controller_manager]: Loading controller 'lift_controller'
+[gazebo-1] [INFO] [1794945336.747216584] [controller_manager]: Controller 'lift_controller' node arguments: --ros-args --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml -p use_sim_time:=true --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/controllers.yaml --param use_sim_time:=true 
+[spawner-8] [INFO] [1794945336.821622838] [spawner_lift_controller]: Loaded lift_controller
+[gazebo-1] [INFO] [1794945336.829263624] [controller_manager]: Configuring controller: 'lift_controller'
+[gazebo-1] [INFO] [1794945336.829499117] [lift_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1794945336.829547829] [lift_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1794945336.829583987] [lift_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1794945336.849617693] [lift_controller]: Action status changes will be monitored at 10.00 Hz.
+[gazebo-1] [INFO] [1794945336.885143926] [lift_controller]: Setting initial scaling factor to 1.000000
+[gazebo-1] [INFO] [1794945336.885183571] [lift_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-1] [INFO] [1794945336.914185983] [controller_manager]: Activating controllers: [ lift_controller ]
+[gazebo-1] [INFO] [1794945336.919407681] [controller_manager]: Successfully switched controllers!
+[spawner-8] [INFO] [1794945336.944985371] [spawner_lift_controller]: Configured and activated lift_controller
+[INFO] [spawner-8]: process has finished cleanly [pid 270]
+[gazebo-1] [WARN] [1794945412.467848379] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794945414.126938953] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794945579.658840898] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794945581.855113230] [drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1794945583.853018054] [drive_controller]: Velocity command timed out. Braking.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[parameter_bridge-4] [INFO] [1794945826.241263728] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1794945826.241949464] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1794945826.246453573] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] Failed to delete datawriter, at ./src/publisher.cpp:45 during '__function__'
+[parameter_bridge-3] [INFO] [1794945826.268214427] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1794945826.271349671] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1794945826.291066873] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 93]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 94]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 89]
+[gazebo-1] [INFO] [1794945826.666928631] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1794945826.667036274] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1794945826.671455524] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1794945826.671518523] [controller_manager.pal_statistics]: publish_async_failures_ 61
+[ERROR] [gazebo-1]: process has died [pid 88, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -r -v 3 -s '/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/group17_forklift_hykvrmyn/world.sdf' --force-version 8'].
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system

@@ -12,7 +12,7 @@ sys.path.insert(0,str(ROOT/'src/mdp_keran'))
 from mdp_keran.geometry import compose,inverse,transport_targets
 from mdp_keran.scene_goal_delivery import route_preview,measured_load_radius,default_profiles
 from mdp_keran.transport import registered_map,overlay_polygons,obstacle_polygons,parking_preview
-from mdp_keran.spatial_review import disk_contacts,scene_sweep
+from mdp_keran.spatial_review import disk_contacts,scene_sweep,polygon_at,rectangle
 
 
 def main():
@@ -32,6 +32,8 @@ def main():
                                withdrawal_distance=scene['withdrawal_reference_distance_m'])
     load=measured_load_radius(default_profiles(),carried,scene['pallet_size_xy_m'])
     combined=overlay_polygons(source,obstacle_polygons(scene,transform))
+    unloaded_map=overlay_polygons(combined,[polygon_at(rectangle(-.30,-.40,.60,.80),
+                    compose(transform,scene['pickup_pallet_world']))])
     goal=targets['map_candidates']['placement_base']
     after_pickup=compose(compose(transform,scene['pickup_pallet_world']),inverse(carried))
     approach=compose(transform,(-3.,-3.,0.))
@@ -49,7 +51,7 @@ def main():
         B_endpoint=dict(clear=contacts['clear'],outside_map=contacts['outside_map'],
                         blockers=dict(Counter(c['category'] for c in contacts['blocked_cells']))),
         B_reference_physical_envelope=endpoint_scene,
-        conditional_routes=dict(unloaded_preapproach=route_preview(combined,registration['frame_pairs'][-1]['map'],approach,1.03,'astar'),
+        conditional_routes=dict(unloaded_preapproach=route_preview(unloaded_map,registration['frame_pairs'][-1]['map'],approach,1.03,'astar'),
                                 loaded_after_pickup_to_B=route_preview(combined,after_pickup,goal,load['required_robot_radius_m'],'astar')),
         parking=parking_preview(source,transform,scene,carried),
         pickup_pallet_removed_assumption_for_loaded_preview=True,

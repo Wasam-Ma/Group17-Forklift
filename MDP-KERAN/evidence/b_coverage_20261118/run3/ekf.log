@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/ros-log/2026-11-18-03-43-05-250241-ir-PC-50
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [covariance_adapter.py-1]: process started with pid [58]
+[INFO] [ekf_node-2]: process started with pid [59]
+[ekf_node-2] [INFO] [1794944585.423104071] [ekf_filter_node]: Waiting for clock to start...
+[covariance_adapter.py-1] [INFO] [1794944586.163816107] [covariance_adapter]: Fusion WAITING: invalid_or_unstarted_clock
+[covariance_adapter.py-1] [INFO] [1794944590.248217511] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794944590.998417455] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_imu_filter
+[covariance_adapter.py-1] [INFO] [1794944591.098278090] [covariance_adapter]: Fusion WAITING: waiting_for_wheel_filter
+[covariance_adapter.py-1] [INFO] [1794944591.148391878] [covariance_adapter]: Fusion WAITING: waiting_for_wheel
+[covariance_adapter.py-1] [INFO] [1794944593.596912260] [covariance_adapter]: Fusion WARMING: warming_up_fresh_sources
+[covariance_adapter.py-1] [INFO] [1794944594.097937254] [covariance_adapter]: Fusion READY: fresh_wheel_imu_and_filter
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ekf_node-2] [INFO] [1794945123.510497144] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ekf_node-2]: sending signal 'SIGINT' to process[ekf_node-2]
+[INFO] [covariance_adapter.py-1]: sending signal 'SIGINT' to process[covariance_adapter.py-1]
+[covariance_adapter.py-1] Traceback (most recent call last):
+[covariance_adapter.py-1]   File "/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/lib/group17_localisation/covariance_adapter.py", line 204, in <module>
+[covariance_adapter.py-1]     main()
+[covariance_adapter.py-1]   File "/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/lib/group17_localisation/covariance_adapter.py", line 198, in main
+[covariance_adapter.py-1]     node.destroy_node()
+[covariance_adapter.py-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[covariance_adapter.py-1]     self.destroy_publisher(self._publishers[0])
+[covariance_adapter.py-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[covariance_adapter.py-1]     publisher.destroy()
+[covariance_adapter.py-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[covariance_adapter.py-1]     self.__publisher.destroy_when_not_in_use()
+[ekf_node-2] [INFO] [1794945123.539319244] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_adapter.py-1] KeyboardInterrupt
+[INFO] [ekf_node-2]: process has finished cleanly [pid 59]
+[ERROR] [covariance_adapter.py-1]: process has died [pid 58, exit code -2, cmd '/home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/install/group17_localisation/lib/group17_localisation/covariance_adapter.py --ros-args -r __node:=covariance_adapter --params-file /home/ir/桌面/MDP-KERAN/work/world-map-registration-20261118/tmp/launch_params_s68hyh0s'].
