@@ -20,6 +20,7 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
+            'pickup_handoff = group17_task_manager.pickup_handoff:main',
             'task_manager = group17_task_manager.task_manager:main',
         ],
     },
