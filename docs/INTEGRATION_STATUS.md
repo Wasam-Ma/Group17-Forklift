@@ -46,3 +46,12 @@ Historical test logs only support their original source versions and conditions.
 
 No full autonomous pickup or transfer, runtime port acceptance, or localisation
 accuracy is claimed by creating these branches.
+
+## 17 November: successful bounded docking insertion on the reference VM
+
+The user ran docking repair R3 on Ubuntu 26.04/Lyrical/Jetty: fusion READY,
+docking DONE, inserted true, followed by a manual lift reaching 0.100 m and
+user-reported success. See [the run scope and exact values](DOCKING_R3.md).
+This updates the earlier baseline notes, not the completion status of the full
+mission. Navigation arrival, automatic pickup verification, loaded transport
+and placement remain unaccepted. Jazzy/Harmonic runtime remains untested.

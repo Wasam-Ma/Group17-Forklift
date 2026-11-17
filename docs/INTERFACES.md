@@ -11,7 +11,7 @@ ROS lengths use metres and angles use radians. The robot frame uses +X forward, 
 | `/joint_states` | `sensor_msgs/msg/JointState` | Wheel, caster and lift feedback |
 | `/scan` | `sensor_msgs/msg/LaserScan` | `lidar_link`, 360 samples at 10 Hz, 0.08 to 15 m |
 | `/imu` | `sensor_msgs/msg/Imu` | `imu_link`, 100 Hz |
-| `/camera1/image_raw`, `/camera2/image_raw` | `sensor_msgs/msg/Image` | Corresponding optical frame, 320 × 240 RGB at 10 Hz |
+| `/camera1/image_raw`, `/camera2/image_raw` | `sensor_msgs/msg/Image` | Corresponding optical frame, 640 × 480 RGB at 10 Hz |
 | `/camera1/camera_info`, `/camera2/camera_info` | `sensor_msgs/msg/CameraInfo` | Match the corresponding image stream and optical frame |
 
 The camera, LiDAR and IMU bridge uses sensor-data QoS. Use a compatible Best Effort subscriber. Subscribe to the published CameraInfo for the intrinsics. Camera 1 is fixed to the chassis. Camera 2 moves with the fork carriage.
@@ -37,3 +37,9 @@ Use one publisher for each TF edge. The initial localisation experiments can pub
 - The launch generates the active controller and bridge parameters from `tools/model.py` and `config/robot_parameters.json`. It logs the generated files' location. The files under `config/` also include reference YAML for inspection.
 
 See the controller documentation for the command and feedback definitions. [ROS 2 Lyrical diff_drive_controller](https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html)
+
+## Docking insertion completion (17 November 2026)
+
+See [Docking R3](DOCKING_R3.md). After an accepted 25 cm visual handover,
+bounded fused-odometry travel completes INSERT and publishes `/task/insertion_ok`
+without requiring marker visibility. This is separate from `/task/pickup_ok`.

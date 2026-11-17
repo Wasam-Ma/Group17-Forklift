@@ -40,6 +40,8 @@ class AdapterTests(unittest.TestCase):
 
     def setUp(self):
         self.node = object.__new__(self.module.CovarianceAdapter)
+        self.node.clock_queue = self.module.ClockArrivalQueue()
+        self.node.clock_queue_fault = None
         self.node.gate = FusionGate(timeout=.35, warmup=.5)
         self.node.input_guard = SensorInputGuard(timeout=.35)
         self.node.clock_ns = 10*10**9

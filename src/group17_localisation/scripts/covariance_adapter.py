@@ -19,7 +19,7 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu
 from std_msgs.msg import String
 
-from fusion_checks import FusionGate, SensorInputGuard, checked_covariance
+from fusion_checks import FusionGate, SensorInputGuard, checked_covariance, ClockArrivalQueue
 
 
 def finite(values):
@@ -66,6 +66,8 @@ class CovarianceAdapter(Node):
                                wall_timeout=self.p('wall_timeout'))
         self.input_guard = SensorInputGuard(timeout=self.p('input_timeout'))
         self.previous_status = None
+        self.clock_queue = ClockArrivalQueue()
+        self.clock_queue_fault = None
         self.odom_pub = self.create_publisher(Odometry, '/localisation/odom', 10)
         self.imu_pub = self.create_publisher(Imu, '/localisation/imu', qos_profile_sensor_data)
         self.filtered_pub = self.create_publisher(Odometry, '/localisation/odometry/filtered', 10)
@@ -93,7 +95,17 @@ class CovarianceAdapter(Node):
         self.gate.observe(source, stamp_ns, wall, ros_ns)
         return self.input_guard.accept(source, stamp_ns, wall, ros_ns)
 
+    def defer_for_clock(self, source, message):
+        stamp = message.header.stamp.sec*10**9+message.header.stamp.nanosec
+        ros = self.get_clock().now().nanoseconds
+        result = self.clock_queue.offer(source,message,stamp,ros,time.monotonic())
+        if result not in ('direct','queued'):
+            self.clock_queue_fault = dict(source=source,stamp_ns=stamp,observed_ros_ns=ros,reason=result)
+            self.gate.reject(source,result)
+        return result != 'direct'
+
     def odom_callback(self, message):
+        if self.defer_for_clock('wheel',message):return
         try:
             if message.header.frame_id != 'odom' or message.child_frame_id != 'base_footprint':
                 raise ValueError('wheel_frame_mismatch')
@@ -110,6 +122,7 @@ class CovarianceAdapter(Node):
             self.odom_pub.publish(corrected)
 
     def imu_callback(self, message):
+        if self.defer_for_clock('imu',message):return
         try:
             if message.header.frame_id != 'imu_link':
                 raise ValueError('imu_frame_mismatch')
@@ -127,6 +140,7 @@ class CovarianceAdapter(Node):
             self.imu_pub.publish(corrected)
 
     def filtered_callback(self, message):
+        if self.defer_for_clock('filter',message):return
         try:
             if message.header.frame_id != 'docking_odom' or message.child_frame_id != 'base_footprint':
                 raise ValueError('filter_frame_mismatch')
@@ -144,6 +158,13 @@ class CovarianceAdapter(Node):
             self.filtered_pub.publish(message)
 
     def tick(self):
+        released,rejected = self.clock_queue.drain(self.get_clock().now().nanoseconds,time.monotonic())
+        for source,stamp,reason in rejected:
+            self.clock_queue_fault = dict(source=source,stamp_ns=stamp,
+                observed_ros_ns=self.get_clock().now().nanoseconds,reason=reason)
+            self.gate.reject(source,reason)
+        callbacks = {'wheel':self.odom_callback,'imu':self.imu_callback,'filter':self.filtered_callback}
+        for source,message in released:callbacks[source](message)
         ready = self.gate.ready(time.monotonic(), self.get_clock().now().nanoseconds)
         status = {
             'state': self.gate.state, 'reason': self.gate.reason, 'ready': ready,
@@ -151,6 +172,8 @@ class CovarianceAdapter(Node):
             'stamp_ns': self.get_clock().now().nanoseconds,
             'tf_publisher': False, 'scope': 'local_relative_docking_only',
             'first_fault': self.gate.first_fault,
+            'clock_queue_pending':len(self.clock_queue.items),
+            'clock_queue_fault':self.clock_queue_fault,
         }
         self.status_pub.publish(String(data=json.dumps(status)))
         key = (self.gate.state, self.gate.reason)

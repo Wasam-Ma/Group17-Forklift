@@ -1,6 +1,7 @@
 """Offline regression tests. ROS wrappers are not exercised against a live graph."""
 import ast
 from concurrent.futures import Future
+from collections import deque
 import importlib.util
 import json
 import math
@@ -41,12 +42,12 @@ class GeometryTests(unittest.TestCase):
 
 
 class DockingTests(unittest.TestCase):
-    def setUp(self):self.d=Docking();self.d.start(0,(0,0,0))
+    def setUp(self):self.d=Docking(DockConfig(handover_gap=.20));self.d.start(0,(0,0,0))
 
     def observation(self,stamp=1):return (1.10,0.0,0.0,stamp)
 
     def enter_insertion(self):
-        for i in range(5):self.d.step(.05*i,(0,0,0),0,self.observation(i+1),True,0)
+        for i in range(7):self.d.step(.05*i,(0,0,0),0,self.observation(i+1),True,0)
         self.assertEqual(self.d.state,'INSERT')
 
     def test_disabled_sends_no_commands(self):
@@ -85,8 +86,8 @@ class DockingTests(unittest.TestCase):
         self.assertIsNone(self.d.step(.5,(.699,0,0),0,None,False,10))
 
     def test_relative_insertion_is_invariant_to_private_odom_origin(self):
-        private=Docking();private.start(0,(2.0,-3.0,.4))
-        for i in range(5):
+        private=Docking(DockConfig(handover_gap=.20));private.start(0,(2.0,-3.0,.4))
+        for i in range(7):
             self.d.step(.05*i,(0,0,0),0,self.observation(i+1),True,0)
             private.step(.05*i,(2.0,-3.0,.4),0,self.observation(i+1),True,0)
         self.assertEqual(private.state,'INSERT')
@@ -112,7 +113,8 @@ class DockingTests(unittest.TestCase):
 
     def test_capture_range_actually_used(self):
         self.d.step(.1,(0,0,0),0,(1.95,0,0,1),True,0)
-        self.assertEqual(self.d.reason,'outside_docking_capture_limits')
+        self.d.step(.7,(0,0,0),0,(1.95,0,0,2),True,0)
+        self.assertTrue(self.d.reason.startswith('outside_docking_capture_limits'))
 
     def test_config_rejects_unsafe_depth_and_nonfinite(self):
         for c in [DockConfig(insertion_depth=.54),DockConfig(max_speed=float('nan')),DockConfig(stable_frames=1)]:
@@ -187,6 +189,10 @@ class AlignmentWrapperTests(unittest.TestCase):
 
     def node(self):
         n=object.__new__(self.module.Alignment)
+        n.odom_history=deque(maxlen=500);n.pending_poses=deque(maxlen=8)
+        from vision_core import DockObservationFilter
+        n.observation_filter=DockObservationFilter();n.raw_observation=None
+        n.last_pose_stamp=-math.inf;n.yaw_rate=0.;n.last_command=(0.,0.)
         n.core=Docking();n.arming=False;n.arm_epoch=0;n.release_ready_at=None
         n.owns_control=False;n.run_id='';n.pub=Mock();n.send=Mock()
         n.odom=None;n.odom_time=-math.inf;n.odom_stamp=0.0;n.odom_stamp_ns=0;n.odom_fault='waiting'
@@ -247,6 +253,10 @@ class FusedOdometryInputTests(unittest.TestCase):
 
     def alignment_node(self):
         n=object.__new__(self.alignment.Alignment)
+        n.odom_history=deque(maxlen=500);n.pending_poses=deque(maxlen=8)
+        from vision_core import DockObservationFilter
+        n.observation_filter=DockObservationFilter();n.raw_observation=None
+        n.last_pose_stamp=-math.inf;n.yaw_rate=0.;n.last_command=(0.,0.)
         n.odom=None;n.odom_time=-math.inf;n.odom_stamp=0.0;n.odom_stamp_ns=0;n.odom_fault='waiting'
         n.get_clock=lambda:types.SimpleNamespace(now=lambda:types.SimpleNamespace(nanoseconds=10**9))
         n.p=lambda k:{'input_timeout':0.5,'odom_frame':'docking_odom'}[k]
