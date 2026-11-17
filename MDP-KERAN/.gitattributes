@@ -1,0 +1,7 @@
+# Machine evidence stays available without obscuring navigation source diffs.
+evidence/** linguist-generated=true
+maps/**/capture.json linguist-generated=true
+maps/**/registration*.json linguist-generated=true
+maps/**/*.pgm linguist-generated=true
+maps/**/*.posegraph binary linguist-generated=true
+maps/**/*.data binary linguist-generated=true

@@ -1,5 +1,7 @@
 # Keran / Kieran — MDP navigation module
 
+Latest publication: [code, map files and build instructions](GITHUB_MDP_B_COVERAGE_20261118.md).
+
 Latest B coverage and actual empty-fork arrival: [B_COVERAGE_READINESS_20261118.md](B_COVERAGE_READINESS_20261118.md). Observed map coverage now clears B and the reference loaded route. One actual Gazebo MDP arrival passed: 4.78 cm / 5.52° world error, stopped/released, zero later velocity commands. New map and serialized SLAM files are in `maps/large_room_covered_20261118/`. The tested Planner uses collision-checked path simplification; loaded transport and pallet placement remain unaccepted. See the new publication receipt for code and files.
 
 Latest publication: [code, files and build instructions](GITHUB_MDP_TRANSPORT_REGISTRATION_20261118.md).
