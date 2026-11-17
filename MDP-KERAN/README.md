@@ -1,5 +1,7 @@
 # Keran / Kieran — MDP navigation module
 
+Latest publication: [code, files and build instructions](GITHUB_MDP_TRANSPORT_REGISTRATION_20261118.md).
+
 Latest world/map work: [WORLD_MAP_REGISTRATION_20261118.md](WORLD_MAP_REGISTRATION_20261118.md). A new actual 10×10 Gazebo/SLAM session passed three-position exact-time local registration (0.574 m baseline, maximum 7.6 mm sample residual). The read-only `record_registration` tool is included. This archived transform is session-specific. The supplied peer load implies a 1.23 m envelope; B remains blocked by 530 unknown cells in the new map. No loaded motion was approved.
 
 Latest 10x10 transport update: [TRANSPORT_B_HANDOFF_20261118.md](TRANSPORT_B_HANDOFF_20261118.md), with a ready-to-send [Imi message](IMI_TRANSPORT_MESSAGE_20261118.md). The loaded adapter consumes `/task/transport_request`, computes the placement-base goal and confirms stop/release. Use `loaded_transport.launch.py` and `large_room_transport.json` for this scene. The older `scene_waypoints.json` and default `scene_goals` registry describe the small historical fixture. Registration now passes in a separate archived local session; B coverage and actual carried-pose evidence still prevent motion approval. Parking is preview-only.
