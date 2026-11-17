@@ -15,13 +15,13 @@ def include(package, filename, args, condition=None):
 
 def generate_launch_description():
     defaults={'gui':'true','rviz':'false','closed_room':'true',
-              'vision':'false','navigation':'false','fusion_wall_timeout':'0.35'}
+              'large_room':'false','vision':'false','navigation':'false','fusion_wall_timeout':'0.35'}
     value=lambda name: LaunchConfiguration(name)
     return LaunchDescription([
         *[DeclareLaunchArgument(k,default_value=v) for k,v in defaults.items()],
         include('group17_forklift','sim.launch.py',
                 {'sensors':'true','pallet':'true','pallet_marker':'true',
-                 'closed_room':value('closed_room'),'gui':value('gui'),'rviz':value('rviz')}),
+                 'large_room':value('large_room'),'closed_room':value('closed_room'),'gui':value('gui'),'rviz':value('rviz')}),
         include('group17_localisation','localisation.launch.py',
                 {'fusion_wall_timeout':value('fusion_wall_timeout')}),
         include('group17_forklift','vision.launch.py',
