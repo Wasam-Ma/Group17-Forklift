@@ -1,0 +1,61 @@
+{
+  "all_passed": true,
+  "opencv_version": "4.6.0",
+  "scope": "SDF visual pattern only; not camera detection at docking range",
+  "checks": [
+    {
+      "scene": "01_open",
+      "marker": "pickup",
+      "expected_id": 17,
+      "decoded_ids": [
+        17
+      ],
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "marker": "B",
+      "expected_id": 23,
+      "decoded_ids": [
+        23
+      ],
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "marker": "pickup",
+      "expected_id": 17,
+      "decoded_ids": [
+        17
+      ],
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "marker": "B",
+      "expected_id": 23,
+      "decoded_ids": [
+        23
+      ],
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "marker": "pickup",
+      "expected_id": 17,
+      "decoded_ids": [
+        17
+      ],
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "marker": "B",
+      "expected_id": 23,
+      "decoded_ids": [
+        23
+      ],
+      "passed": true
+    }
+  ]
+}

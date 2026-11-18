@@ -1,0 +1,64 @@
+{
+  "scene": "03_cluttered",
+  "passed": true,
+  "error": null,
+  "ros_domain_id": 219,
+  "gz_partition": "keran_map_smoke_978a8f4568ed4f068a1499ce938fcd4d",
+  "wall_seconds": 20.623111692999828,
+  "topic_counts": {
+    "odom": 52,
+    "scan": 33,
+    "joints": 331,
+    "clock": 3146,
+    "camera1": 7,
+    "camera2": 6
+  },
+  "controllers": {
+    "lift_controller": "active",
+    "drive_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "observations": {
+    "robot_pose_world": {
+      "x": -3.4,
+      "y": -1.0,
+      "z": -8.624375203286772e-07,
+      "yaw": -1.5707963267948963,
+      "stamp_sec": 3.324
+    },
+    "pallet_pose_world": {
+      "x": -1.45,
+      "y": -3.0,
+      "z": -1.2418371074404618e-07,
+      "yaw": 1.165405424554599e-19,
+      "stamp_sec": 3.324
+    },
+    "joint_positions": {
+      "caster_swivel_joint": 4.539225753899165e-17,
+      "caster_wheel_joint": 2.0780757194215186e-17,
+      "fork_lift_joint": -4.8010288122243286e-11,
+      "left_wheel_joint": 1.5747893914000216e-18,
+      "right_wheel_joint": 1.2406583200675674e-18
+    },
+    "scan_beams": 360,
+    "finite_scan_returns": 360,
+    "camera_images": {
+      "camera2": {
+        "width": 640,
+        "height": 480,
+        "pixel_stddev": 44.872663595301006
+      },
+      "camera1": {
+        "width": 640,
+        "height": 480,
+        "pixel_stddev": 53.81839250096393
+      }
+    },
+    "velocity_publishers": 0
+  },
+  "remaining_owned_processes": [],
+  "actual_gazebo": true,
+  "motion_commands_sent": 0,
+  "navigation_started": false,
+  "loaded_transport_accepted": false
+}

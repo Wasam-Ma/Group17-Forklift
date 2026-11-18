@@ -1,0 +1,46 @@
+{
+  "suite_id": "group17_acceptance_10x10_20261119",
+  "world_sha256": {
+    "01_open": "ce259446d5f0a40e9bc82a1f7aac4457811534de906ef1023f26a5dc85f7cfe1",
+    "02_static_obstacles": "04fcddbb6b4a08d22ded6c9ff1deade6677212f423405b36b820f0f89298fa7d",
+    "03_cluttered": "27fe267b452a94d0655fb7bd47122826a620227d176444ed5fdc5afd1d93733c"
+  },
+  "sdf_schema_checks": [
+    {
+      "scene": "01_open",
+      "passed": true,
+      "output": "Valid."
+    },
+    {
+      "scene": "02_static_obstacles",
+      "passed": true,
+      "output": "Valid."
+    },
+    {
+      "scene": "03_cluttered",
+      "passed": true,
+      "output": "Valid."
+    }
+  ],
+  "geometry_qualified": true,
+  "navigation_core_checks_passed": 18,
+  "stationary_gazebo_scenes_passed": 3,
+  "marker_pattern_checks_passed": 6,
+  "vendor_assets_unchanged": true,
+  "motion_commands_sent": 0,
+  "completed_full_mission_trials": 0,
+  "actual_loaded_transport_accepted": false,
+  "docking_accepted": false,
+  "placement_accepted": false,
+  "parking_execution_enabled": false,
+  "authorizes_motion": false,
+  "supported_environment": "ROS 2 Jazzy / Gazebo Harmonic",
+  "start_changed_from_legacy_team_fixture": true,
+  "remaining_validation": [
+    "Fresh SLAM and current-session world/map alignment",
+    "Actual pre-docking capture/camera/heading and control handover",
+    "Current load geometry and explicit cargo confirmation",
+    "Actual loaded transport, placement/lowering/withdrawal and repeated complete-mission trials",
+    "B marker ID 23 vision configuration and pallet-level acceptance criteria"
+  ]
+}

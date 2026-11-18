@@ -1,0 +1,101 @@
+{
+  "cad_forward_axis": "+Y",
+  "cad_up_axis": "+Z",
+  "cad_base_origin_mm": [
+    220,
+    -350,
+    200
+  ],
+  "cad_points_mm": {
+    "left_wheel": [
+      -80,
+      -350,
+      200
+    ],
+    "right_wheel": [
+      520,
+      -350,
+      200
+    ],
+    "caster_swivel": [
+      220,
+      -850,
+      250
+    ],
+    "caster_wheel": [
+      220,
+      -925,
+      100
+    ],
+    "fork_zero": [
+      220,
+      0,
+      66
+    ],
+    "lidar": [
+      220,
+      -250,
+      975
+    ],
+    "camera1": [
+      220,
+      -70,
+      800
+    ],
+    "camera2": [
+      220,
+      -10,
+      116
+    ],
+    "imu": [
+      220,
+      -350,
+      550
+    ]
+  },
+  "wheel_radius_m": 0.2,
+  "wheel_width_m": 0.15,
+  "wheel_separation_m": 0.6,
+  "caster_radius_m": 0.1,
+  "caster_width_m": 0.05,
+  "fork_surface_low_m": 0.091,
+  "fork_surface_high_m": 0.491,
+  "lift_max_m": 0.4,
+  "lift_velocity_m_s": 0.08,
+  "lift_effort_n": 1500,
+  "camera_pitch_rad": 0.0,
+  "camera_horizontal_fov_rad": 1.2217304764,
+  "camera_width": 640,
+  "camera_height": 480,
+  "camera_rate_hz": 10,
+  "pallet_marker": {
+    "dictionary": "DICT_4X4_50",
+    "id": 17,
+    "length_m": 0.1,
+    "face_center_m": [-0.302, 0.0, 0.07],
+    "bits": ["0110", "0110", "0000", "0000"]
+  },
+  "lidar_samples": 360,
+  "lidar_rate_hz": 10,
+  "lidar_min_m": 0.08,
+  "lidar_max_m": 15.0,
+  "imu_rate_hz": 100,
+  "estimated_mass_kg": {
+    "chassis": 60,
+    "drive_wheel": 4,
+    "caster_swivel": 0.8,
+    "caster_wheel": 0.5,
+    "fork_carriage": 5,
+    "pallet": 3
+  },
+  "notes": [
+    "CAD coordinates in mm; meshes are converted to metres and local ROS link frames.",
+    "Masses, damping, effort limits, FOV, rates and noise are initial simulation estimates, not measured specifications.",
+    "Lift travel limited to 400 mm by user request; fork surface is 91..491 mm above ground.",
+    "At 400 mm lift, the carriage top is 766 mm and camera1 centre is 800 mm: 34 mm vertical clearance. Check the full camera field of view in simulation.",
+    "Both rear bracket meshes are treated as one swivel assembly; no rigid connection between the yoke and chassis.",
+    "All sensor forward directions follow CAD +Y; camera pitch is zero as supplied.",
+    "Simulation hard stops have a 2 mm numerical margin around the 0..400 mm command range. Startup hold is enabled."
+  ],
+  "lift_limit_margin_m": 0.002
+}

@@ -1,0 +1,53 @@
+{
+  "team_repository": "https://github.com/Wasam-Ma/Group17-Forklift",
+  "integration_commit": "079af3b4ad44fea90a55fa36de27b8b0cd28a7b7",
+  "scene_model_commit": "958d089a78892469ddd271d4535f48496ecccbf7",
+  "source_directory": "/home/ir/\u684c\u9762/MDP-KERAN/work/new-map-20261118/integration-reference/src/group17_forklift",
+  "vendor_files_unchanged": [
+    {
+      "relative_path": "tools/model.py",
+      "sha256": "dd2f5097037c00aa1b4355fa4c4c3f9c0e48942bad651f9063595c101202c2e4"
+    },
+    {
+      "relative_path": "config/robot_parameters.json",
+      "sha256": "435c67af288a74628a81c77d1dfde3b2e7e97be000a2834477f01a82f94ec36a"
+    },
+    {
+      "relative_path": "meshes/caster_plate.stl",
+      "sha256": "50004dafb517305b92c3d0522a3d77dcae79fbe4ed7236e56ca4c6953106f514"
+    },
+    {
+      "relative_path": "meshes/caster_wheel.stl",
+      "sha256": "9e516c0de2eb646ff0f94e46fb8586bf31d99556ac75eba7b6a29b85ab223325"
+    },
+    {
+      "relative_path": "meshes/caster_yoke.stl",
+      "sha256": "2d129ffc8f42698ac0403a430f8f9e217534ca9aa950b8790faed5335843e66c"
+    },
+    {
+      "relative_path": "meshes/chassis.stl",
+      "sha256": "8c72c89a13d3e44456e1d5e8b3d502a1d8b71929f22fcfe41226a6a4a9e0bbbc"
+    },
+    {
+      "relative_path": "meshes/fork_carriage.stl",
+      "sha256": "739d0143126f44820fba2a18ebb67eb3a5c74efe5459045b9c08dc1f810fa9a3"
+    },
+    {
+      "relative_path": "meshes/left_wheel.stl",
+      "sha256": "64f907b6dabafbc27679b91aea47daf0158bfdfadd8d7bee45f6fa2ba73e40d4"
+    },
+    {
+      "relative_path": "meshes/pallet.stl",
+      "sha256": "835f533e429311a88c4ea69842aada12ed7653c4d908a4c8ccdc68933d5938d3"
+    },
+    {
+      "relative_path": "meshes/right_wheel.stl",
+      "sha256": "1f7d05729b064c70f832cd649c377eaffb9ebda8bd497674f471eb21804b01f1"
+    }
+  ],
+  "footprint_reference": {
+    "source": "/home/ir/\u684c\u9762/MDP-KERAN/src/mdp_keran/config/footprint_profiles.json",
+    "sha256": "789e90b75bd96072eac791208464d280a52a7018f9580c5390b0c1c186dfe0a9"
+  },
+  "scope": "New Keran acceptance fixtures; no upstream files modified."
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "suite_id": "group17_acceptance_10x10_20261119",
+  "canonical_frame": "world",
+  "units": "metres_radians",
+  "world_name": "forklift_world",
+  "room_clear_bounds_xy_m": [
+    -5.0,
+    5.0,
+    -5.0,
+    5.0
+  ],
+  "wall_height_m": 2.2,
+  "robot_start_world": [
+    -3.4,
+    -1.0,
+    -1.5707963267948966
+  ],
+  "predocking_candidate_world": [
+    -3.4,
+    -3.0,
+    0.0
+  ],
+  "pickup_pallet_world": [
+    -1.45,
+    -3.0,
+    0.0
+  ],
+  "pallet_destination_world": [
+    3.0,
+    3.0,
+    0.0
+  ],
+  "parking_reserve_world": [
+    1.0,
+    3.0,
+    3.141592653589793
+  ],
+  "withdrawal_reference_distance_m": 1.0,
+  "pallet_size_xyz_m": [
+    0.6,
+    0.8,
+    0.14
+  ],
+  "pallet_spawn_z_m": 0.003,
+  "robot_spawn_z_m": 0.005,
+  "historical_load_reference_base": [
+    0.751442,
+    -0.004045,
+    -0.002721
+  ],
+  "load_reference_status": "historical_unsynchronized_geometry_only_not_live_authorization",
+  "engineering_allowance_m": 0.1,
+  "unloaded_planning_radius_m": 1.03,
+  "reference_loaded_planning_radius_m": 1.23,
+  "base_arrival_tolerance_m_rad": [
+    0.05,
+    0.1
+  ],
+  "pallet_placement_tolerance": "must_be_agreed_before_full_mission_acceptance",
+  "pickup_marker": {
+    "dictionary": "DICT_4X4_50",
+    "id": 17,
+    "length_m": 0.1,
+    "parent": "pallet_link",
+    "face_center_in_parent_m": [
+      -0.302,
+      0.0,
+      0.07
+    ],
+    "face_normal": "-X"
+  },
+  "B_marker": {
+    "dictionary": "DICT_4X4_50",
+    "id": 23,
+    "length_m": 0.3,
+    "face_center_world_m": [
+      4.998,
+      3.0,
+      0.8
+    ],
+    "face_normal": "-X",
+    "face_up": "+Z",
+    "marker_to_pallet_goal_translation_world_m": [
+      -1.998,
+      0.0,
+      -0.8
+    ],
+    "marker_axes_in_world": {
+      "x": [
+        0,
+        -1,
+        0
+      ],
+      "y": [
+        0,
+        0,
+        1
+      ],
+      "z": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "marker_orientation_world_xyzw": [
+      0.5,
+      -0.5,
+      -0.5,
+      0.5
+    ],
+    "status": "new_acceptance_fixture_contract_not_existing_team_vision_acceptance"
+  },
+  "navigation_autostart": false,
+  "parking_execution_enabled": false,
+  "oracle_grids_are_slam": false,
+  "evaluation": {
+    "worlds": 3,
+    "planners": [
+      "mdp",
+      "astar"
+    ],
+    "trials_per_configuration": 20,
+    "total_trials": 120,
+    "static_world_full_transfer_success_target": 0.8,
+    "initial_map": "fresh_unknown_slam_each_trial",
+    "same_controllers_and_parameters_for_both_planners": true,
+    "trial_seeds": [
+      17001,
+      17002,
+      17003,
+      17004,
+      17005,
+      17006,
+      17007,
+      17008,
+      17009,
+      17010,
+      17011,
+      17012,
+      17013,
+      17014,
+      17015,
+      17016,
+      17017,
+      17018,
+      17019,
+      17020
+    ]
+  },
+  "scenes": [
+    {
+      "id": "01_open",
+      "label": "Open room / MVP",
+      "obstacles": []
+    },
+    {
+      "id": "02_static_obstacles",
+      "label": "Static obstacles / online replanning",
+      "obstacles": [
+        {
+          "id": "central_rack",
+          "center_xy": [
+            0.1,
+            0.0
+          ],
+          "size_xyz": [
+            1.2,
+            2.0,
+            1.4
+          ]
+        },
+        {
+          "id": "southeast_store",
+          "center_xy": [
+            3.8,
+            -3.8
+          ],
+          "size_xyz": [
+            1.4,
+            1.4,
+            1.2
+          ]
+        },
+        {
+          "id": "northwest_store",
+          "center_xy": [
+            -3.65,
+            4.45
+          ],
+          "size_xyz": [
+            1.1,
+            0.7,
+            1.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_cluttered",
+      "label": "Cluttered room / route choice and clearance",
+      "obstacles": [
+        {
+          "id": "central_rack",
+          "center_xy": [
+            -0.35,
+            0.0
+          ],
+          "size_xyz": [
+            0.8,
+            1.6,
+            1.4
+          ]
+        },
+        {
+          "id": "staggered_rack",
+          "center_xy": [
+            -2.7,
+            1.3
+          ],
+          "size_xyz": [
+            0.7,
+            1.0,
+            1.4
+          ]
+        },
+        {
+          "id": "west_rack",
+          "center_xy": [
+            -4.45,
+            1.0
+          ],
+          "size_xyz": [
+            0.6,
+            1.0,
+            1.4
+          ]
+        },
+        {
+          "id": "northwest_store",
+          "center_xy": [
+            -3.8,
+            4.4
+          ],
+          "size_xyz": [
+            1.4,
+            0.8,
+            1.2
+          ]
+        },
+        {
+          "id": "west_upper_box",
+          "center_xy": [
+            -4.3,
+            3.0
+          ],
+          "size_xyz": [
+            0.6,
+            0.6,
+            1.2
+          ]
+        },
+        {
+          "id": "north_store",
+          "center_xy": [
+            -1.8,
+            4.7
+          ],
+          "size_xyz": [
+            0.8,
+            0.4,
+            1.4
+          ]
+        },
+        {
+          "id": "north_middle_box",
+          "center_xy": [
+            0.3,
+            4.7
+          ],
+          "size_xyz": [
+            0.8,
+            0.4,
+            1.2
+          ]
+        },
+        {
+          "id": "south_middle_box",
+          "center_xy": [
+            0.0,
+            -4.75
+          ],
+          "size_xyz": [
+            1.0,
+            0.3,
+            1.2
+          ]
+        },
+        {
+          "id": "southeast_store",
+          "center_xy": [
+            4.25,
+            -4.25
+          ],
+          "size_xyz": [
+            1.1,
+            1.1,
+            1.4
+          ]
+        },
+        {
+          "id": "east_rack",
+          "center_xy": [
+            4.65,
+            0.2
+          ],
+          "size_xyz": [
+            0.5,
+            1.6,
+            1.4
+          ]
+        },
+        {
+          "id": "northeast_box",
+          "center_xy": [
+            4.45,
+            4.45
+          ],
+          "size_xyz": [
+            0.7,
+            0.7,
+            1.2
+          ]
+        }
+      ]
+    }
+  ]
+}

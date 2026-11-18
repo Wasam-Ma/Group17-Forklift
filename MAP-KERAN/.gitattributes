@@ -1,0 +1,8 @@
+vendor/** linguist-vendored -whitespace
+validation/** linguist-generated -whitespace
+previews/** linguist-generated -whitespace
+evaluation/*.csv -text whitespace=cr-at-eol
+*.sdf text eol=lf
+*.stl binary
+*.png binary
+*.zip binary

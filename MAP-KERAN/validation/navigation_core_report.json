@@ -1,0 +1,540 @@
+{
+  "all_passed": true,
+  "source_package": "/home/ir/\u684c\u9762/MDP-KERAN/src/mdp_keran",
+  "source_sha256": {
+    "mdp_keran/planner_node.py": "90dde7f20041d0e04e85462c5517d45701141045c621e69a0aebbf43f6a96252",
+    "mdp_keran/navigation_contract.py": "ad9862fdcbba757f278b8fe6ea3c1d0cd86e59bd4584fef5bf4cafcff15d6aa4",
+    "mdp_keran/scene_goal_delivery.py": "44565f2df02b21f90127786d7067ecb62de8d989f6959adec11b6e413372f3d7",
+    "mdp_keran/geometry.py": "931d08268282f17da7a3a3f1c335d2e1949329523ab6d9357fbd719f6d4a1bbf",
+    "mdp_keran/ros_utils.py": "50fcdb7e3e8701e90a286994a273b01a65ba7e0e76a551f6ae3a4b4a951a1e0c",
+    "mdp_keran/registration_node.py": "c5b7e9773e4928fec23461ad92618d76fcc9256e21d3dc17f506556aae385d9e",
+    "mdp_keran/tracking.py": "0029e765720c933b910f861e5a9d66fb29b63c9b9611f77aacc20fb2478219e4",
+    "mdp_keran/registration.py": "4dddc575643f3cc70e53d5adbc21ca83635aac96af888ee609d676e11fd7dc89",
+    "mdp_keran/map_adapter.py": "a41afd11bedcfa5afec2dc30e64211c9ff2745d2d6cc80d46e0fb7eb0fbe03cf",
+    "mdp_keran/astar.py": "dc12f200e9f07974c9f42a22074dfd64622ea8edf3efe6d0a0734176b71d7a72",
+    "mdp_keran/exploration_node.py": "554a237b9d3d1a2a80287530d6924ddfaf137e11d9ee73a0640b7e73086dcca3",
+    "mdp_keran/core.py": "94e62b7b298be65808497a601f20f2a608276e904bfc6460f1432c0bd976db5d",
+    "mdp_keran/vision_guard_node.py": "f38a97b32ed4566cefb9ebd3f838cd33aa9a5986271dde237cd30da72104fb57",
+    "mdp_keran/candidate_selection.py": "5d9d48348d4e152d0457df64784f9ff3da6aa4b7b727a6c4f7a3dde88ab40379",
+    "mdp_keran/task_bridge_node.py": "306251dd0ce8dd2ac7b77c2bb73d0dd7b0a3fc11de9dc0ab81434c766c3d045e",
+    "mdp_keran/predocking.py": "6d820f49fa4b2f6df170ef50716dc26280128801dbaef5b7d8eba395b88eb2d7",
+    "mdp_keran/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mdp_keran/transport.py": "bc7b6391a8de64b756aaf33898c72926073541112f08cd258b8858fadc907f2a",
+    "mdp_keran/path_smoothing.py": "92a804e7c301090262eb1a053e1e91bc26befd66d9abffbc4b85524be6502928",
+    "mdp_keran/spatial_review.py": "2c7c1c2ed156495a3e6bba1a009224e9fac460cd75fc58072d4030dc4eeeaf3a",
+    "mdp_keran/exploration.py": "2e13ac0d55b12b596defd397317cc02651bc51906fe6f0966106c06c946658f1",
+    "mdp_keran/follower_node.py": "f916e276065ec9109c9eb4f0110b5d04aaef3a1cc436ba264b7d60196dd42545",
+    "mdp_keran/fixture_node.py": "78f40ee4fa18e5c9adc862c10b427bbee53e5922b86447d5901e472043a887f0",
+    "mdp_keran/transport_tools.py": "2928a0b9afcd5bcb7964c81755838666dc0ed827de44a1aa0604cbf6d334fd24",
+    "mdp_keran/scene_waypoints.py": "a4372c27b781c96bf9b4518bbd4b74126401de1a3a0da4f71cb9a25e72135f64",
+    "mdp_keran/transport_node.py": "94401f727110953a00dd90438d1ad4515e38be7a3feca738b2969295f6e11bc1",
+    "mdp_keran/docking_abort_node.py": "2e1908b48357efe6bca32e95addf0e8b10f0bf79426395886a13307c27abd89a"
+  },
+  "checks": [
+    {
+      "scene": "01_open",
+      "leg": "empty_to_predocking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.5066367609997542,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 57,
+      "converged": true,
+      "bellman_residual": 1.813434113984158e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.3949999999999998,
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "leg": "empty_to_predocking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.193182674000127,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.5450000000000002,
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.4672077740001441,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 25,
+      "iterations": 42,
+      "converged": true,
+      "bellman_residual": 8.916398286373806e-09,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.6949999999999998,
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.18050268599972696,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 25,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.6949999999999998,
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.47807783300004303,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 2,
+      "iterations": 42,
+      "converged": true,
+      "bellman_residual": 1.2080587197260684e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    },
+    {
+      "scene": "01_open",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.19458550599983937,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 2,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "empty_to_predocking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.7774419779998425,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 130,
+      "converged": true,
+      "bellman_residual": 6.714513389738386e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.3949999999999998,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "empty_to_predocking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.297430919999897,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.5450000000000002,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.4899902120000661,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 38,
+      "iterations": 71,
+      "converged": true,
+      "bellman_residual": 8.129148909574724e-09,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.5377669529663689,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.2777011409998522,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 38,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.41658738000751105,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.7842030689998865,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 2,
+      "iterations": 127,
+      "converged": true,
+      "bellman_residual": 7.914616517723516e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    },
+    {
+      "scene": "02_static_obstacles",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.3267456700000366,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 2,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "empty_to_predocking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.3364043439996749,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 32,
+      "converged": true,
+      "bellman_residual": 3.4999175113625824e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.3949999999999998,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "empty_to_predocking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.32629360200007795,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        7,
+        16
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "path_cells": 9,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.5450000000000002,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.45051996200027133,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 35,
+      "iterations": 58,
+      "converged": true,
+      "bellman_residual": 1.136809935076144e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.46705627484771406,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "reference_loaded_to_B",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.3254263849999006,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.23,
+      "effective_grid_radius_m": 1.406776695296637,
+      "start_cell": [
+        11,
+        8
+      ],
+      "goal_cell": [
+        29,
+        32
+      ],
+      "path_cells": 35,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.3483694117664595,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "mdp",
+      "status": "success",
+      "wall_seconds": 0.4908625920002123,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 3,
+      "iterations": 63,
+      "converged": true,
+      "bellman_residual": 2.1943046490946472e-08,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    },
+    {
+      "scene": "03_cluttered",
+      "leg": "conditional_post_withdrawal_parking",
+      "algorithm": "astar",
+      "status": "success",
+      "wall_seconds": 0.3288459190002868,
+      "pooling_factor": 5,
+      "planning_cells": 1764,
+      "planning_resolution_m": 0.25,
+      "physical_planning_radius_m": 1.03,
+      "effective_grid_radius_m": 1.2067766952966368,
+      "start_cell": [
+        25,
+        32
+      ],
+      "goal_cell": [
+        24,
+        32
+      ],
+      "path_cells": 2,
+      "iterations": 0,
+      "converged": false,
+      "bellman_residual": null,
+      "oracle_grid_only": true,
+      "authorizes_motion": false,
+      "continuous_SDF_sweep_buffer_m": 0.4214465227363744,
+      "passed": true
+    }
+  ],
+  "scope": "Offline core compatibility on known geometry; not full mission acceptance"
+}

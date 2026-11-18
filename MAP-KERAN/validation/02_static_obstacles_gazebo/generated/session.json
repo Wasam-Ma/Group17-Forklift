@@ -1,0 +1,14 @@
+{
+  "session_id": "49c50bbe871c483ab60024c8aad487cb",
+  "scene": "02_static_obstacles",
+  "seed": 17001,
+  "robot_start_world": [
+    -3.4,
+    -1.0,
+    -1.5707963267948966
+  ],
+  "world": "/home/ir/\u684c\u9762/Map/worlds/02_static_obstacles.sdf",
+  "ros_domain_id": "219",
+  "gz_partition": "keran_map_smoke_09528a27988f465590aa63a7079a0cdb",
+  "navigation_autostart": false
+}

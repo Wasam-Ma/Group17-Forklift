@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scene_id": "group17_acceptance_10x10_20261119/01_open",
+  "scene_commit": null,
+  "mapping_commit": null,
+  "canonical_frame": "world",
+  "pallet_destination_world": [
+    3.0,
+    3.0,
+    0.0
+  ],
+  "pickup_pallet_world": [
+    -1.45,
+    -3.0,
+    0.0
+  ],
+  "pallet_size_xy_m": [
+    0.6,
+    0.8
+  ],
+  "parking_reserve_world": [
+    1.0,
+    3.0,
+    3.141592653589793
+  ],
+  "withdrawal_reference_distance_m": 1.0,
+  "collision_boxes_world": [
+    {
+      "id": "east_wall",
+      "pose_world_xy_yaw": [
+        5.05,
+        0.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.1,
+        10.2
+      ]
+    },
+    {
+      "id": "north_wall",
+      "pose_world_xy_yaw": [
+        0.0,
+        5.05,
+        0.0
+      ],
+      "size_xy_m": [
+        10.2,
+        0.1
+      ]
+    },
+    {
+      "id": "west_wall",
+      "pose_world_xy_yaw": [
+        -5.05,
+        0.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.1,
+        10.2
+      ]
+    },
+    {
+      "id": "south_wall",
+      "pose_world_xy_yaw": [
+        0.0,
+        -5.05,
+        0.0
+      ],
+      "size_xy_m": [
+        10.2,
+        0.1
+      ]
+    }
+  ],
+  "source": "Keran acceptance fixture; see acceptance_suite.json and SHA256SUMS.txt",
+  "runtime_accepted": false,
+  "parking_execution_enabled": false,
+  "note": "New scene requires fresh SLAM, registration and measured cargo before transport."
+}

@@ -1,0 +1,14 @@
+{
+  "session_id": "b4184a9be8f74b69b324313167a22a79",
+  "scene": "01_open",
+  "seed": 17001,
+  "robot_start_world": [
+    -3.4,
+    -1.0,
+    -1.5707963267948966
+  ],
+  "world": "/home/ir/\u684c\u9762/Map/worlds/01_open.sdf",
+  "ros_domain_id": "219",
+  "gz_partition": "keran_map_smoke_6ae0861f5cb94d5fa0c1b2c5f33d027f",
+  "navigation_autostart": false
+}

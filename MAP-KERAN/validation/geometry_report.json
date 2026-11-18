@@ -1,0 +1,602 @@
+{
+  "suite_id": "group17_acceptance_10x10_20261119",
+  "all_geometric_checks_passed": true,
+  "scope": "SDF-derived static geometry oracle; not navigation or mission acceptance",
+  "body_geometry": {
+    "unloaded_hull_bounds_xy_m": [
+      -0.75,
+      -0.375000025,
+      0.900000012,
+      0.375000003
+    ],
+    "unloaded_max_rotation_radius_m": 0.9264987857520376,
+    "reference_loaded_rotation_radius_m": 1.1256783853637793,
+    "engineering_allowance_m": 0.1,
+    "required_loaded_radius_rounded_up_m": 1.23,
+    "physical_dimensions_not_shrunk": true,
+    "reference_load_is_current_measurement": false
+  },
+  "scenes": [
+    {
+      "scene": "01_open",
+      "interior_obstacle_count": 0,
+      "empty_to_predocking": {
+        "status": "geometry_pass",
+        "start_world": [
+          -3.4,
+          -1.0,
+          -1.5707963267948966
+        ],
+        "goal_world": [
+          -3.4,
+          -3.0,
+          0.0
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -3.4,
+            -1.0
+          ],
+          [
+            -3.4,
+            -3.0
+          ]
+        ],
+        "length_m": 2.0,
+        "minimum_clearance_beyond_planning_radius_m": 0.5700000000000001,
+        "closest_obstacle": "rear_wall",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.0,
+        "authorizes_motion": false
+      },
+      "reference_loaded_to_B": {
+        "status": "geometry_pass",
+        "start_world": [
+          -2.2014502246545904,
+          -2.997999686133187,
+          0.002721
+        ],
+        "goal_world": [
+          2.24854977534541,
+          3.002000313866813,
+          0.002721
+        ],
+        "planning_radius_m": 1.23,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -2.2014502246545904,
+            -2.997999686133187
+          ],
+          [
+            2.24854977534541,
+            3.002000313866813
+          ]
+        ],
+        "length_m": 7.470107094279171,
+        "minimum_clearance_beyond_planning_radius_m": 0.7679996861331868,
+        "closest_obstacle": "side_wall",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.002721,
+        "authorizes_motion": false
+      },
+      "conditional_post_withdrawal_parking": {
+        "status": "geometry_pass",
+        "start_world": [
+          1.2485534772636258,
+          2.999279317224454,
+          3.141592653589793
+        ],
+        "goal_world": [
+          1.0,
+          3.0,
+          3.141592653589793
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            1.2485534772636258,
+            2.999279317224454
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ],
+        "length_m": 0.24855452207413709,
+        "minimum_clearance_beyond_planning_radius_m": 0.4214465227363744,
+        "closest_obstacle": "placed_pallet_at_B",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 3.141592653589793,
+        "authorizes_motion": false
+      },
+      "reference_reverse_withdrawal_static_obstacles_clear": true,
+      "withdrawal_length_m": 1.0,
+      "withdrawal_3d_pocket_test_passed": false,
+      "docking_capture_verified": false,
+      "actual_loaded_transport_verified": false,
+      "obstacles": [
+        {
+          "id": "front_wall",
+          "bounds_xy": [
+            5.0,
+            -5.1,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "side_wall",
+          "bounds_xy": [
+            -5.1,
+            5.0,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "rear_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            -5.0,
+            5.1
+          ]
+        },
+        {
+          "id": "back_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            5.1,
+            -5.0
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "02_static_obstacles",
+      "interior_obstacle_count": 3,
+      "empty_to_predocking": {
+        "status": "geometry_pass",
+        "start_world": [
+          -3.4,
+          -1.0,
+          -1.5707963267948966
+        ],
+        "goal_world": [
+          -3.4,
+          -3.0,
+          0.0
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -3.4,
+            -1.0
+          ],
+          [
+            -3.4,
+            -3.0
+          ]
+        ],
+        "length_m": 2.0,
+        "minimum_clearance_beyond_planning_radius_m": 0.5700000000000001,
+        "closest_obstacle": "rear_wall",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.0,
+        "authorizes_motion": false
+      },
+      "reference_loaded_to_B": {
+        "status": "geometry_pass",
+        "start_world": [
+          -2.2014502246545904,
+          -2.997999686133187,
+          0.002721
+        ],
+        "goal_world": [
+          2.24854977534541,
+          3.002000313866813,
+          0.002721
+        ],
+        "planning_radius_m": 1.23,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -2.2014502246545904,
+            -2.997999686133187
+          ],
+          [
+            -1.8250000000000002,
+            1.5250000000000004
+          ],
+          [
+            -1.225,
+            2.2250000000000005
+          ],
+          [
+            2.24854977534541,
+            3.002000313866813
+          ]
+        ],
+        "length_m": 9.019985970517643,
+        "minimum_clearance_beyond_planning_radius_m": 0.11768046919840192,
+        "closest_obstacle": "central_rack",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.002721,
+        "authorizes_motion": false
+      },
+      "conditional_post_withdrawal_parking": {
+        "status": "geometry_pass",
+        "start_world": [
+          1.2485534772636258,
+          2.999279317224454,
+          3.141592653589793
+        ],
+        "goal_world": [
+          1.0,
+          3.0,
+          3.141592653589793
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            1.2485534772636258,
+            2.999279317224454
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ],
+        "length_m": 0.24855452207413709,
+        "minimum_clearance_beyond_planning_radius_m": 0.4214465227363744,
+        "closest_obstacle": "placed_pallet_at_B",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 3.141592653589793,
+        "authorizes_motion": false
+      },
+      "reference_reverse_withdrawal_static_obstacles_clear": true,
+      "withdrawal_length_m": 1.0,
+      "withdrawal_3d_pocket_test_passed": false,
+      "docking_capture_verified": false,
+      "actual_loaded_transport_verified": false,
+      "obstacles": [
+        {
+          "id": "front_wall",
+          "bounds_xy": [
+            5.0,
+            -5.1,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "side_wall",
+          "bounds_xy": [
+            -5.1,
+            5.0,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "rear_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            -5.0,
+            5.1
+          ]
+        },
+        {
+          "id": "back_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            5.1,
+            -5.0
+          ]
+        },
+        {
+          "id": "central_rack",
+          "bounds_xy": [
+            -0.5,
+            -1.0,
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "id": "southeast_store",
+          "bounds_xy": [
+            3.0999999999999996,
+            -4.5,
+            4.5,
+            -3.0999999999999996
+          ]
+        },
+        {
+          "id": "northwest_store",
+          "bounds_xy": [
+            -4.2,
+            4.1000000000000005,
+            -3.0999999999999996,
+            4.8
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "03_cluttered",
+      "interior_obstacle_count": 11,
+      "empty_to_predocking": {
+        "status": "geometry_pass",
+        "start_world": [
+          -3.4,
+          -1.0,
+          -1.5707963267948966
+        ],
+        "goal_world": [
+          -3.4,
+          -3.0,
+          0.0
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -3.4,
+            -1.0
+          ],
+          [
+            -3.4,
+            -3.0
+          ]
+        ],
+        "length_m": 2.0,
+        "minimum_clearance_beyond_planning_radius_m": 0.5700000000000001,
+        "closest_obstacle": "rear_wall",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.0,
+        "authorizes_motion": false
+      },
+      "reference_loaded_to_B": {
+        "status": "geometry_pass",
+        "start_world": [
+          -2.2014502246545904,
+          -2.997999686133187,
+          0.002721
+        ],
+        "goal_world": [
+          2.24854977534541,
+          3.002000313866813,
+          0.002721
+        ],
+        "planning_radius_m": 1.23,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            -2.2014502246545904,
+            -2.997999686133187
+          ],
+          [
+            0.9249999999999998,
+            -1.9249999999999998
+          ],
+          [
+            1.4249999999999998,
+            -1.125
+          ],
+          [
+            2.24854977534541,
+            3.002000313866813
+          ]
+        ],
+        "length_m": 8.457219629217018,
+        "minimum_clearance_beyond_planning_radius_m": 0.10824732350802924,
+        "closest_obstacle": "central_rack",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 0.002721,
+        "authorizes_motion": false
+      },
+      "conditional_post_withdrawal_parking": {
+        "status": "geometry_pass",
+        "start_world": [
+          1.2485534772636258,
+          2.999279317224454,
+          3.141592653589793
+        ],
+        "goal_world": [
+          1.0,
+          3.0,
+          3.141592653589793
+        ],
+        "planning_radius_m": 1.03,
+        "source_grid_resolution_m": 0.05,
+        "additional_preview_reserve_m": 0.1,
+        "grid_corner_allowance_m": 0.035355339059327376,
+        "path_xy_world": [
+          [
+            1.2485534772636258,
+            2.999279317224454
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ],
+        "length_m": 0.24855452207413709,
+        "minimum_clearance_beyond_planning_radius_m": 0.4214465227363744,
+        "closest_obstacle": "placed_pallet_at_B",
+        "full_heading_disk_clear_along_entire_path": true,
+        "final_heading_rad": 3.141592653589793,
+        "authorizes_motion": false
+      },
+      "reference_reverse_withdrawal_static_obstacles_clear": true,
+      "withdrawal_length_m": 1.0,
+      "withdrawal_3d_pocket_test_passed": false,
+      "docking_capture_verified": false,
+      "actual_loaded_transport_verified": false,
+      "obstacles": [
+        {
+          "id": "front_wall",
+          "bounds_xy": [
+            5.0,
+            -5.1,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "side_wall",
+          "bounds_xy": [
+            -5.1,
+            5.0,
+            5.1,
+            5.1
+          ]
+        },
+        {
+          "id": "rear_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            -5.0,
+            5.1
+          ]
+        },
+        {
+          "id": "back_wall",
+          "bounds_xy": [
+            -5.1,
+            -5.1,
+            5.1,
+            -5.0
+          ]
+        },
+        {
+          "id": "central_rack",
+          "bounds_xy": [
+            -0.75,
+            -0.8,
+            0.050000000000000044,
+            0.8
+          ]
+        },
+        {
+          "id": "staggered_rack",
+          "bounds_xy": [
+            -3.0500000000000003,
+            0.8,
+            -2.35,
+            1.8
+          ]
+        },
+        {
+          "id": "west_rack",
+          "bounds_xy": [
+            -4.75,
+            0.5,
+            -4.15,
+            1.5
+          ]
+        },
+        {
+          "id": "northwest_store",
+          "bounds_xy": [
+            -4.5,
+            4.0,
+            -3.0999999999999996,
+            4.800000000000001
+          ]
+        },
+        {
+          "id": "west_upper_box",
+          "bounds_xy": [
+            -4.6,
+            2.7,
+            -4.0,
+            3.3
+          ]
+        },
+        {
+          "id": "north_store",
+          "bounds_xy": [
+            -2.2,
+            4.5,
+            -1.4,
+            4.9
+          ]
+        },
+        {
+          "id": "north_middle_box",
+          "bounds_xy": [
+            -0.10000000000000003,
+            4.5,
+            0.7,
+            4.9
+          ]
+        },
+        {
+          "id": "south_middle_box",
+          "bounds_xy": [
+            -0.5,
+            -4.9,
+            0.5,
+            -4.6
+          ]
+        },
+        {
+          "id": "southeast_store",
+          "bounds_xy": [
+            3.7,
+            -4.8,
+            4.8,
+            -3.7
+          ]
+        },
+        {
+          "id": "east_rack",
+          "bounds_xy": [
+            4.4,
+            -0.6000000000000001,
+            4.9,
+            1.0
+          ]
+        },
+        {
+          "id": "northeast_box",
+          "bounds_xy": [
+            4.1000000000000005,
+            4.1000000000000005,
+            4.8,
+            4.8
+          ]
+        }
+      ]
+    }
+  ],
+  "authorizes_motion": false
+}

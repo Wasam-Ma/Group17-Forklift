@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "reference_frame": "base_footprint",
+  "geometry_branch_commit": "37b37da5e60ede9a8887dcbe3eaccab4522eff75",
+  "model_commit": "4350449092ef54176515e9fea897b080d69cf59f",
+  "allowance_status": "provisional_combined_tracking_localisation_load_allowance_not_calibrated",
+  "runtime_grid_allowance": "Add planning resolution / sqrt(2) separately; do not add it twice",
+  "profiles": {
+    "unloaded": {
+      "hull_xy_m": [
+        [
+          -0.75,
+          -0.3
+        ],
+        [
+          -0.633378088,
+          -0.321239203
+        ],
+        [
+          -0.619320631,
+          -0.323703855
+        ],
+        [
+          -0.616794646,
+          -0.324056834
+        ],
+        [
+          -0.2,
+          -0.375
+        ],
+        [
+          -0.155000001,
+          -0.375000025
+        ],
+        [
+          0.154907629,
+          -0.375000025
+        ],
+        [
+          0.2,
+          -0.375
+        ],
+        [
+          0.9,
+          -0.22
+        ],
+        [
+          0.900000012,
+          -0.210000008
+        ],
+        [
+          0.900000012,
+          0.209999993
+        ],
+        [
+          0.9,
+          0.22
+        ],
+        [
+          0.2,
+          0.375
+        ],
+        [
+          0.155000001,
+          0.375000003
+        ],
+        [
+          -0.154907674,
+          0.375000003
+        ],
+        [
+          -0.2,
+          0.375
+        ],
+        [
+          -0.616794646,
+          0.324056834
+        ],
+        [
+          -0.625747025,
+          0.322690934
+        ],
+        [
+          -0.75,
+          0.3
+        ]
+      ],
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.03,
+      "geometry_source": "geometry_report.json",
+      "validated_live_route": false,
+      "limitations": "Model projection, including forks and caster sweep; not physical hardware calibration"
+    },
+    "loaded": {
+      "hull_xy_m": [
+        [
+          -0.75,
+          -0.3
+        ],
+        [
+          -0.633378088,
+          -0.321239203
+        ],
+        [
+          -0.619320631,
+          -0.323703855
+        ],
+        [
+          -0.616794646,
+          -0.324056834
+        ],
+        [
+          -0.2,
+          -0.375
+        ],
+        [
+          0.3739130000000001,
+          -0.4
+        ],
+        [
+          0.973913,
+          -0.4
+        ],
+        [
+          0.973913,
+          0.4
+        ],
+        [
+          0.3739130000000001,
+          0.4
+        ],
+        [
+          -0.2,
+          0.375
+        ],
+        [
+          -0.616794646,
+          0.324056834
+        ],
+        [
+          -0.625747025,
+          0.322690934
+        ],
+        [
+          -0.75,
+          0.3
+        ]
+      ],
+      "engineering_allowance_m": 0.1,
+      "navigation_radius_m": 1.16,
+      "geometry_source": "target_confirmation.json",
+      "validated_live_route": false,
+      "limitations": "Fixed load pose only; shifted/rotated load requires a new envelope"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "scene_id": "group17_acceptance_10x10_20261119/03_cluttered",
+  "scene_commit": null,
+  "mapping_commit": null,
+  "canonical_frame": "world",
+  "pallet_destination_world": [
+    3.0,
+    3.0,
+    0.0
+  ],
+  "pickup_pallet_world": [
+    -1.45,
+    -3.0,
+    0.0
+  ],
+  "pallet_size_xy_m": [
+    0.6,
+    0.8
+  ],
+  "parking_reserve_world": [
+    1.0,
+    3.0,
+    3.141592653589793
+  ],
+  "withdrawal_reference_distance_m": 1.0,
+  "collision_boxes_world": [
+    {
+      "id": "east_wall",
+      "pose_world_xy_yaw": [
+        5.05,
+        0.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.1,
+        10.2
+      ]
+    },
+    {
+      "id": "north_wall",
+      "pose_world_xy_yaw": [
+        0.0,
+        5.05,
+        0.0
+      ],
+      "size_xy_m": [
+        10.2,
+        0.1
+      ]
+    },
+    {
+      "id": "west_wall",
+      "pose_world_xy_yaw": [
+        -5.05,
+        0.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.1,
+        10.2
+      ]
+    },
+    {
+      "id": "south_wall",
+      "pose_world_xy_yaw": [
+        0.0,
+        -5.05,
+        0.0
+      ],
+      "size_xy_m": [
+        10.2,
+        0.1
+      ]
+    },
+    {
+      "id": "central_rack",
+      "pose_world_xy_yaw": [
+        -0.35,
+        0.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "id": "staggered_rack",
+      "pose_world_xy_yaw": [
+        -2.7,
+        1.3,
+        0.0
+      ],
+      "size_xy_m": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "id": "west_rack",
+      "pose_world_xy_yaw": [
+        -4.45,
+        1.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "id": "northwest_store",
+      "pose_world_xy_yaw": [
+        -3.8,
+        4.4,
+        0.0
+      ],
+      "size_xy_m": [
+        1.4,
+        0.8
+      ]
+    },
+    {
+      "id": "west_upper_box",
+      "pose_world_xy_yaw": [
+        -4.3,
+        3.0,
+        0.0
+      ],
+      "size_xy_m": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "north_store",
+      "pose_world_xy_yaw": [
+        -1.8,
+        4.7,
+        0.0
+      ],
+      "size_xy_m": [
+        0.8,
+        0.4
+      ]
+    },
+    {
+      "id": "north_middle_box",
+      "pose_world_xy_yaw": [
+        0.3,
+        4.7,
+        0.0
+      ],
+      "size_xy_m": [
+        0.8,
+        0.4
+      ]
+    },
+    {
+      "id": "south_middle_box",
+      "pose_world_xy_yaw": [
+        0.0,
+        -4.75,
+        0.0
+      ],
+      "size_xy_m": [
+        1.0,
+        0.3
+      ]
+    },
+    {
+      "id": "southeast_store",
+      "pose_world_xy_yaw": [
+        4.25,
+        -4.25,
+        0.0
+      ],
+      "size_xy_m": [
+        1.1,
+        1.1
+      ]
+    },
+    {
+      "id": "east_rack",
+      "pose_world_xy_yaw": [
+        4.65,
+        0.2,
+        0.0
+      ],
+      "size_xy_m": [
+        0.5,
+        1.6
+      ]
+    },
+    {
+      "id": "northeast_box",
+      "pose_world_xy_yaw": [
+        4.45,
+        4.45,
+        0.0
+      ],
+      "size_xy_m": [
+        0.7,
+        0.7
+      ]
+    }
+  ],
+  "source": "Keran acceptance fixture; see acceptance_suite.json and SHA256SUMS.txt",
+  "runtime_accepted": false,
+  "parking_execution_enabled": false,
+  "note": "New scene requires fresh SLAM, registration and measured cargo before transport."
+}
