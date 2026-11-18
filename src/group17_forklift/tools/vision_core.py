@@ -367,6 +367,15 @@ class Docking:
         self.stable,self.last_frame = 0,frame_stamp
         # Track the pallet's approach line. Position-point chasing at a tiny
         # stand-off can turn a differential-drive vehicle away from the marker.
+        if (abs(yaw) <= self.c.yaw_tolerance
+                and abs(line_error) <= self.c.lateral_tolerance
+                and abs(ey) <= self.c.lateral_tolerance
+                and gap > self.c.handover_gap + .015):
+            linear = min(.015, self.c.max_speed, .6*(gap-self.c.handover_gap))
+            self.turn_first = False
+            self.last_angular, self.last_command_time = 0.0, now
+            self.telemetry.update(command_v=linear, command_w=0.0, turn_first=False)
+            return linear, 0.0
         heading = wrap(yaw+max(-.20,min(.20,math.atan(self.c.line_gain*line_error))))
         if abs(heading) > self.c.turn_first_enter:self.turn_first = True
         elif abs(heading) < self.c.turn_first_exit:self.turn_first = False

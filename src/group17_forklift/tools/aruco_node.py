@@ -171,6 +171,7 @@ class ArUcoNode(Node):
             break
         if not self.pending:return
         try:
+            tf_target = 'base_footprint'
             camera_tf = self.buffer.lookup_transform('base_footprint',header.frame_id,Time.from_msg(header.stamp))
             camera_r = np.asarray(quat_matrix(quat(camera_tf.transform.rotation)))
             camera_t = np.asarray(xyz(camera_tf.transform.translation))
@@ -180,6 +181,7 @@ class ArUcoNode(Node):
             bp,br=transform_pose(camera_t,quat(camera_tf.transform.rotation),seed['point'],seed['rotation'])
             _,_,seed_yaw=entry_from_marker(bp,br)
             seeds=[[*bp,y] for y in (seed_yaw,-seed_yaw,0.)]
+            tf_target = 'odom'
             odom_tf=self.buffer.lookup_transform('odom',header.frame_id,Time.from_msg(header.stamp))
             odom_camera_r=np.asarray(quat_matrix(quat(odom_tf.transform.rotation)))
             odom_base_r=odom_camera_r@camera_r.T
@@ -194,13 +196,25 @@ class ArUcoNode(Node):
             point=(bp-camera_t)@camera_r
             rotation=camera_r.T@br
             converted={'base_footprint':(bp.tolist(),br.tolist())}
+            tf_target = 'fork_carriage_link'
             tf=self.buffer.lookup_transform('fork_carriage_link',header.frame_id,Time.from_msg(header.stamp))
             converted['fork_carriage_link']=transform_pose(xyz(tf.transform.translation),quat(tf.transform.rotation),point,rotation)
         except ValueError as exc:
+            if hasattr(exc, 'fit_error_px'):
+                self.get_logger().warning(
+                    f'upright fit: stamp={key} free={exc.fit_error_px:.4f}px '
+                    f'straight={exc.straight_fit_error_px!r}px lateral={exc.straight_lateral_m!r}m',
+                    throttle_duration_sec=1.0)
             self.quality_pub.publish(String(data=json.dumps({'stamp':key[0]+key[1]/1e9,
-                'valid':False,'reason':str(exc),'min_side_px':side})))
+                'valid':False,'reason':str(exc),'min_side_px':side,
+                'free_fit_error_px':getattr(exc,'fit_error_px',None),
+                'straight_fit_error_px':getattr(exc,'straight_fit_error_px',None),
+                'straight_lateral_m':getattr(exc,'straight_lateral_m',None)})))
             return self.invalidate(str(exc))
-        except Exception:
+        except Exception as exc:
+            self.get_logger().warning(
+                f'image pose: stamp={key} target={tf_target} source={header.frame_id}: {exc}',
+                throttle_duration_sec=1.0)
             if not self.pose_fresh():
                 self.visible_pub.publish(Bool(data=False));self.set_status('waiting_for_image_time_tf')
             return

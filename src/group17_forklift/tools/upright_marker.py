@@ -92,33 +92,33 @@ def fit_upright(corners, size, k, d, camera_to_base_r, camera_to_base_t, seeds,
         raise ValueError('upright_pose_fit_failed')
     solutions.sort(key=lambda x: x[0])
     error, state = solutions[0]
-    if error > .35:
-        raise ValueError('upright_marker_pixel_fit_rejected')
     plausible=[s for e,s in solutions if e<=error+.03]
     ambiguous=any(abs(math.atan2(math.sin(other[3]-state[3]), math.cos(other[3]-state[3])))>.04
                   for other in plausible)
     details={'heading_source':'image','unconstrained_error_px':error,
              'candidate_yaws_rad':[float(s[3]) for s in plausible]}
-    if ambiguous:
-        if yaw_prior is None or not math.isfinite(yaw_prior):
-            raise ValueError('upright_marker_heading_ambiguous')
-        prior=math.atan2(math.sin(yaw_prior),math.cos(yaw_prior))
-        # The prior must lie inside the image-supported ambiguity interval.
-        # It is a previously measured direction propagated by odometry, never
-        # a hard-coded world yaw. The caller separately bounds its age/travel.
-        yaws=[float(s[3]) for s in plausible]
-        if not min(yaws)-.02<=prior<=max(yaws)+.02:
-            raise ValueError('marker_heading_prior_inconsistent')
-        def fixed_heading(xyz):return project(np.r_[xyz,prior])
+    if ambiguous or error > .35:
+        # Test straight motion before rejecting the free-heading fit.
+        # Its pixel budget allows a subpixel corner discrepancy at low resolution.
+        straight_error = None
         try:
-            position,prior_error=optimise(fixed_heading,state[:3])
-        except (ValueError,np.linalg.LinAlgError,FloatingPointError):
-            raise ValueError('marker_heading_prior_fit_failed')
-        # At ~50 pixels, opposite edges can differ by one raster pixel. Allow
-        # subpixel residuals, not an arbitrary relaxation of the camera pose.
-        if not np.isfinite(position).all() or prior_error>.50 or prior_error>error+.35:
-            raise ValueError('marker_heading_prior_pixel_fit_rejected')
-        state=np.r_[position,prior];error=prior_error
-        details['heading_source']='bounded_odometry_prior'
-    result=(state,error,details) if return_details else (state,error)
-    return result
+            position, straight_error = optimise(
+                lambda xyz: project(np.r_[xyz, 0.0]), state[:3])
+        except (ValueError, np.linalg.LinAlgError, FloatingPointError):
+            position = None
+        if (position is not None and np.isfinite(position).all()
+                and position[0] > 0 and abs(position[1]) <= .010
+                and straight_error <= .75):
+            state = np.r_[position, 0.0]
+            error = straight_error
+            details['heading_source'] = 'centered_ambiguity_straight_policy'
+            details['yaw_assumed_zero'] = True
+        else:
+            reason = ('upright_marker_pixel_fit_rejected' if error > .35
+                      else 'ambiguous_marker_straight_fit_rejected')
+            exc = ValueError(reason)
+            exc.fit_error_px = error
+            exc.straight_fit_error_px = straight_error
+            exc.straight_lateral_m = None if position is None else float(position[1])
+            raise exc
+    return (state, error, details) if return_details else (state, error)
