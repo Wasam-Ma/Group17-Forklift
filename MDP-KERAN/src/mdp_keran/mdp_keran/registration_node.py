@@ -12,8 +12,8 @@ from .ros_utils import yaw
 class RegistrationRecorder:
     """Attach to an existing ROS node; never creates a control publisher."""
     def __init__(self, node, session_id, model='forklift', world='forklift_world'):
-        from gz.transport13 import Node as GzNode
-        from gz.msgs10.pose_v_pb2 import Pose_V
+        from gz.transport import Node as GzNode
+        from gz.msgs.pose_v_pb2 import Pose_V
         from nav_msgs.msg import Odometry, OccupancyGrid
         from rclpy.duration import Duration
         from rclpy.qos import (QoSProfile, ReliabilityPolicy, DurabilityPolicy,
@@ -25,9 +25,14 @@ class RegistrationRecorder:
         self.buffer = Buffer(cache_time=Duration(seconds=30.))
         self.listener = TransformListener(self.buffer, node)
         self.gz = GzNode()
+        self.gz_topics = []
         for topic in ('dynamic_pose/info', 'pose/info'):
-            if not self.gz.subscribe(Pose_V, f'/world/{world}/{topic}', self._world):
+            path = f'/world/{world}/{topic}'
+            if not self.gz.subscribe(Pose_V, path, self._world):
+                for subscribed in self.gz_topics:
+                    self.gz.unsubscribe(subscribed)
                 raise RuntimeError('Cannot subscribe to Gazebo world poses')
+            self.gz_topics.append(path)
         self.subscriptions = [node.create_subscription(Odometry, '/drive_controller/odom',
                               self._odom, qos_profile_sensor_data)]
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
@@ -124,5 +129,10 @@ def main(args=None):
                 continue
         raise RuntimeError('Timed out; no complete registration was written')
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            for topic in recorder.gz_topics:
+                recorder.gz.unsubscribe(topic)
+        finally:
+            node.destroy_node()
+            if rclpy.ok():
+                rclpy.shutdown()
