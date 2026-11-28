@@ -289,6 +289,13 @@ class Docking:
             if remaining < -0.015 or dx < -0.015:
                 return self.fail('insertion_displacement_error')
             if remaining <= self.c.completion_threshold:
+                entry = self.telemetry.get('insertion_entry_in_base')
+                if entry is not None:
+                    entry_x, entry_y, entry_yaw = entry
+                    center_x = entry_x + .30*math.cos(entry_yaw)
+                    center_y = entry_y + .30*math.sin(entry_yaw)
+                    cx, cy = rotate(yaw_error, center_x-dx, center_y-dy)
+                    self.telemetry['inserted_pallet_in_base'] = (cx, cy, wrap(entry_yaw+yaw_error))
                 self.state,self.inserted = 'DONE',True
                 return 0.0,0.0
             if dx > self.best_progress+0.002:
@@ -361,7 +368,8 @@ class Docking:
                 self.insert_distance = gap+self.c.insertion_depth
                 self.telemetry.update(handover_gap_measured=gap,
                                       insertion_target_distance=self.insert_distance,
-                                      insertion_origin_odom=self.insert_origin)
+                                      insertion_origin_odom=self.insert_origin,
+                                      insertion_entry_in_base=(ex, ey, yaw))
             self.last_command_time = now
             return self.stopped()
         self.stable,self.last_frame = 0,frame_stamp

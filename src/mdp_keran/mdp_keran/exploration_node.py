@@ -104,13 +104,14 @@ class ExplorationNode(Node):
     def pose_cb(self, msg):
         stamp = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
         if stamp <= self.pose_stamp_ns or not self.stamp_ok(stamp, self.p('pose_timeout')):
-            self.pose = None
             return
         self.pose, self.pose_stamp_ns, self.pose_time = msg, stamp, time.monotonic()
 
     def current_pose(self):
-        if self.grid is None or self.pose is None:
-            raise ValueError('waiting_for_map_or_pose')
+        if self.grid is None:
+            raise ValueError('waiting_for_map')
+        if self.pose is None:
+            raise ValueError('waiting_for_vehicle_pose')
         if (time.monotonic()-self.map_time > self.p('map_timeout') or
                 not self.stamp_ok(self.map_stamp_ns, self.p('map_timeout'))):
             raise ValueError('stale_map')

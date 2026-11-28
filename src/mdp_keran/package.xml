@@ -4,6 +4,9 @@
   <description>Grid MDP planning and conservative waypoint tracking for Group 17.</description>
   <maintainer email="keran@example.invalid">Keran</maintainer><license>Proprietary</license>
   <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>sensor_msgs_py</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
   <exec_depend>rclpy</exec_depend><exec_depend>nav_msgs</exec_depend>
   <exec_depend>std_srvs</exec_depend><exec_depend>geometry_msgs</exec_depend><exec_depend>std_msgs</exec_depend>
   <exec_depend>tf2_ros</exec_depend><exec_depend>tf2_geometry_msgs</exec_depend>

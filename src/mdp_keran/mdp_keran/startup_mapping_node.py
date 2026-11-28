@@ -1,0 +1,1169 @@
+"""Run frontier observations before releasing the pickup interlock."""
+from functools import partial
+import json
+import math
+from pathlib import Path
+import time
+
+from ament_index_python.packages import get_package_share_directory
+import rclpy
+from tf2_ros import TransformException
+from geometry_msgs.msg import PoseStamped
+from nav_msgs.msg import Odometry, Path as NavigationPath
+from rcl_interfaces.msg import SetParametersResult
+from rclpy.clock import Clock, ClockType
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.time import Time
+from tf2_geometry_msgs import do_transform_pose_stamped
+from sensor_msgs.msg import LaserScan
+from slam_toolbox.srv import SerializePoseGraph
+from std_msgs.msg import Bool, String
+from std_srvs.srv import SetBool
+
+from .astar import AStarPlanner
+from .core import Config
+from .exploration import CoverageSession
+from .exploration_node import ExplorationNode
+from .map_adapter import prepare_grid
+from .ros_utils import yaw
+from .spatial_review import sweep_clearance, rectangle, polygon_at, convex_hull
+from .geometry import compose, inverse, transport_targets
+
+
+B_OBSERVATION_LIMIT = 50
+
+
+class StartupMapping(ExplorationNode):
+    def __init__(self):
+        super().__init__()
+        self.declare_parameter('survey_targets_json', '{}')
+        self.declare_parameter('survey_output', '')
+        self.declare_parameter('loaded_radius', 1.23)
+        self.declare_parameter('auto_pickup', False)
+        self.targets = self.parse_targets(self.p('survey_targets_json'))
+        self.add_on_set_parameters_callback(self.validate_parameters)
+        if not self.p('survey_output') or not math.isfinite(self.p('loaded_radius')) or self.p('loaded_radius') < 1.23:
+            raise ValueError('Supply an output directory and a loaded radius of at least 1.23 m')
+        self.output = Path(self.p('survey_output')).expanduser().resolve()
+        self.output.mkdir(parents=True, exist_ok=False)
+        self.ready = self.create_publisher(Bool, '/mapping/startup_ready', 10)
+        self.goal = self.create_publisher(PoseStamped, '/mapping/startup_goal', 10)
+        self.control = self.create_client(SetBool, '/mdp/follower/set_control')
+        self.pickup = self.create_client(SetBool, '/task/pickup_handoff/set_enabled')
+        self.pickup_status = {}
+        self.pickup_status_at = -math.inf
+        self.b_observation = None
+        self.b_face_id = None
+        self.confirmed_b_faces = {}
+        self.blocked_b_faces = set()
+        self.b_first_stamp = 0
+        self.b_sighting_stops = set()
+        self.b_stopped_observations = {}
+        self.b_planning_faces = {}
+        self.b_still_since_ns = None
+        self.b_motion_stamp_ns = 0
+        self.create_subscription(Odometry, '/drive_controller/odom',
+                                 self.observe_b_motion, qos_profile_sensor_data)
+        self.b_candidate_pose = None
+        self.b_candidate_face_id = None
+        self.b_visited = []
+        self.b_search = 'waiting_for_lift'
+        self.b_steps = 0
+        self.b_reason = ''
+        self.b_future = None
+        self.b_route_deadline_ns = 0
+        self.b_report = self.create_publisher(String, '/survey/b_search_status', 10)
+        self.delivery_preview = self.create_publisher(
+            String, '/survey/delivery_preview', QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.last_delivery_key = None
+        self.delivery_state = 'planning'
+        self.delivery_route = None
+        self.delivery_future = None
+        self.delivery_deadline = 0.0
+        self.delivery_run = None
+        self.verification_start_ns = 0
+        self.verification_sample = None
+        self.verification_entry = None
+        self.create_subscription(PoseStamped, '/survey/pallet_verification/entry_pose',
+                                 self.observe_verification_entry, 10)
+        self.placement_measurement = None
+        self.transport_status = self.create_publisher(String, '/task/transport_status', 10)
+        profile_path = Path(get_package_share_directory('mdp_keran')) / 'config/footprint_profiles.json'
+        self.empty_profile = json.loads(profile_path.read_text())['profiles']['unloaded']
+        self.create_subscription(String, '/task/pickup_handoff_status', self.observe_pickup, 10)
+        self.pallet_entry = None
+        self.carried_run = None
+        self.carried_pose = None
+        self.carried_candidate = None
+        self.carried_pose_source = None
+        marker_config = Path(get_package_share_directory('group17_forklift')) / 'config/robot_parameters.json'
+        marker = json.loads(marker_config.read_text())['dropoff_marker']
+        self.dropoff_zone_size = marker['zone_size_m']
+        self.dropoff_marker_half_width = marker['half_width_m']
+        self.b_face_yaws = {face['id']: face['yaw_rad'] for face in marker['faces']}
+        for face_id in self.b_face_yaws:
+            self.create_subscription(PoseStamped, f'/survey/b/face_{face_id}/map',
+                                     partial(self.observe_b_candidate, face_id), 10)
+            self.create_subscription(PoseStamped, f'/survey/b/face_{face_id}/confirmed_map',
+                                     partial(self.observe_b, face_id), 10)
+        self.lift_window_start = 0
+        self.pose_wait_until = None
+        self.create_subscription(PoseStamped, '/aruco/entry_pose', self.observe_carried_entry, 10)
+        self.create_subscription(PoseStamped, '/survey/pallet_entry_map', self.observe_pallet, 10)
+        self.serialize = self.create_client(SerializePoseGraph, '/slam_toolbox/serialize_map')
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(String, '/mdp/follower_status', self.follower_status, qos)
+        self.follow_path = self.create_publisher(NavigationPath, '/mapping/startup_path', qos)
+        self.placement_path = self.create_publisher(NavigationPath, '/mapping/delivery_placement_path', qos)
+        self.reverse_path = self.create_publisher(NavigationPath, '/mapping/delivery_reverse_path', qos)
+        self.survey_path = self.create_publisher(NavigationPath, '/mapping/survey_path', qos)
+        self.create_subscription(NavigationPath, '/mdp/path', self.planner_path, qos)
+        self.initial_inputs_ready = False
+        self.clock_sample_ns = 0
+        self.clock_advanced_at = -math.inf
+        self.scan_header = None
+        self.planner_start_status = ''
+        self.create_subscription(LaserScan, '/scan', self.observe_start_scan, qos_profile_sensor_data)
+        self.create_subscription(String, '/mdp/status', self.observe_start_planner, qos)
+        self.phase = 'survey'
+        self.create_timer(.2, self.search_for_b, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.pending = None
+        self.coverage_key = None
+        self.step = None
+        self.deadline = 0.0
+
+    @staticmethod
+    def parse_targets(value):
+        targets = json.loads(value)
+        if targets == {}:
+            return targets
+        if not isinstance(targets, dict) or set(targets) != {'pickup_approach', 'b_vehicle_stop'}:
+            raise ValueError('Supply pickup_approach and b_vehicle_stop as [x,y] in map')
+        for point in targets.values():
+            if (not isinstance(point, list) or len(point) != 2 or
+                    not all(type(v) in (int, float) and math.isfinite(v) for v in point)):
+                raise ValueError('Target coordinates must be finite numbers')
+        return targets
+
+    def validate_parameters(self, parameters):
+        for parameter in parameters:
+            if parameter.name != 'survey_targets_json':
+                continue
+            if self.phase in ('covered', 'saving', 'ready', 'failed'):
+                return SetParametersResult(successful=False, reason='Survey is already finalizing or stopped')
+            try:
+                self.parse_targets(parameter.value)
+            except (ValueError, TypeError, OverflowError) as error:
+                return SetParametersResult(successful=False, reason=str(error))
+        return SetParametersResult(successful=True)
+
+    def observe_pickup(self, msg):
+        try:
+            status = json.loads(msg.data)
+        except ValueError:
+            return
+        if isinstance(status, dict):
+            self.pickup_status = status
+            self.pickup_status_at = time.monotonic()
+            run = status.get('run_id')
+            if run != self.carried_run or status.get('state') == 'FAILED':
+                self.carried_run = run
+                self.carried_candidate = self.carried_pose = self.carried_pose_source = None
+                self.lift_window_start = 0
+                self.pose_wait_until = None
+            estimate = status.get('carried_pallet_in_base')
+            if (self.carried_pose is None and run and status.get('pickup_complete') is True
+                    and status.get('state') == 'TRANSPORT_REQUESTED'
+                    and isinstance(estimate, (tuple, list)) and len(estimate) == 3
+                    and all(isinstance(v, (int, float)) and math.isfinite(v) for v in estimate)):
+                self.carried_pose = tuple(estimate)
+                self.carried_pose_source = 'preinsertion_camera_and_insertion_odometry'
+                self.get_logger().info(f'Recorded estimated lifted pallet pose for {run}: {self.carried_pose}')
+            height = status.get('joint_position_m')
+            target = status.get('lift_target_m')
+            settled_height = (isinstance(height, (int, float)) and isinstance(target, (int, float))
+                              and abs(height-target) <= .005)
+            if (run and status.get('inserted') is True and settled_height
+                    and status.get('state') in ('LIFTING', 'TRANSPORT_REQUESTED')):
+                if not self.lift_window_start:
+                    self.lift_window_start = self.get_clock().now().nanoseconds
+            else:
+                self.lift_window_start = 0
+                self.carried_candidate = None
+
+    def observe_carried_entry(self, msg):
+        if not self.lift_window_start or self.carried_pose is not None:
+            return
+        if msg.header.frame_id != 'base_footprint' or time.monotonic()-self.pickup_status_at > 1.0:
+            return
+        stamp = msg.header.stamp.sec*1_000_000_000 + msg.header.stamp.nanosec
+        if stamp < self.lift_window_start or not self.stamp_ok(stamp, .75):
+            return
+        try:
+            p = msg.pose.position
+            sample = compose((p.x, p.y, yaw(msg.pose.orientation)), (.30, 0., 0.))
+        except ValueError:
+            return
+        previous = self.carried_candidate
+        if previous is not None and stamp <= previous[0]:
+            return
+        if previous is not None:
+            old = previous[1]
+            angle = sample[2]-old[2]
+            delta = math.atan2(math.sin(angle), math.cos(angle))
+            if math.dist(sample[:2], old[:2]) <= .025 and abs(delta) <= .08:
+                self.carried_pose = ((sample[0]+old[0])/2, (sample[1]+old[1])/2, old[2]+delta/2)
+                self.carried_pose_source = 'two_post_lift_base_frame_observations'
+                self.get_logger().info(f'Recorded lifted pallet pose for {self.carried_run}: {self.carried_pose}')
+                return
+        self.carried_candidate = stamp, sample
+
+    def observe_b(self, face_id, msg):
+        if (msg.header.frame_id != 'map' or self.delivery_run is not None
+                or face_id in self.blocked_b_faces):
+            return
+        stamp = msg.header.stamp.sec*1_000_000_000 + msg.header.stamp.nanosec
+        if not self.stamp_ok(stamp, 1.0):
+            return
+        self.confirmed_b_faces[face_id] = msg
+        if self.b_search not in ('B_FOUND', 'releasing') and face_id not in self.blocked_b_faces:
+            self.b_observation = msg
+            self.b_face_id = face_id
+
+    def observe_b_candidate(self, face_id, msg):
+        if face_id in self.blocked_b_faces:
+            return
+        stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        if msg.header.frame_id == 'map' and self.stamp_ok(stamp, 1.0):
+            if (self.b_search == 'confirming_stopped_b' and self.b_still_since_ns is not None
+                    and stamp >= self.b_still_since_ns + 300_000_000):
+                samples = self.b_stopped_observations.setdefault(face_id, [])
+                samples.append((stamp, msg.pose))
+                del samples[:-12]
+            if stamp > self.b_first_stamp:
+                self.b_first_stamp = stamp
+                self.b_candidate_pose = msg.pose.position
+                self.b_candidate_face_id = face_id
+
+    def observe_b_motion(self, msg):
+        stamp = msg.header.stamp.sec*1_000_000_000 + msg.header.stamp.nanosec
+        if stamp <= self.b_motion_stamp_ns or not self.stamp_ok(stamp, .5):
+            return
+        twist = msg.twist.twist
+        speed = math.hypot(twist.linear.x, twist.linear.y)
+        if not (speed <= .02 and abs(twist.angular.z) <= .03):
+            self.b_still_since_ns = None
+            self.b_stopped_observations.clear()
+        elif self.b_still_since_ns is None:
+            self.b_still_since_ns = stamp
+        self.b_motion_stamp_ns = stamp
+
+    def stop_b_search(self, outcome, reason=''):
+        self.b_reason = reason
+        if reason:
+            self.get_logger().warning(f'B search: {reason}')
+        self.survey_path.publish(NavigationPath())
+        self.b_outcome = outcome
+        if self.control.service_is_ready():
+            self.b_future = self.control.call_async(SetBool.Request(data=False))
+            self.b_deadline = time.monotonic() + 5
+            self.b_search = 'releasing'
+        else:
+            self.b_search = 'release_service_unavailable'
+
+    def next_b_viewpoint(self, pose, radius):
+        x, y, heading = pose
+        candidate = self.b_candidate_pose
+        aim = heading if candidate is None else math.atan2(candidate.y-y, candidate.x-x)
+        for distance in (1.0, .60):
+            for offset in (0., .55, -.55, 1.1, -1.1, math.pi/2, -math.pi/2):
+                direction = aim + offset
+                gx, gy = x+distance*math.cos(direction), y+distance*math.sin(direction)
+                if any(math.dist((gx,gy), point) < .45 for point in self.b_visited):
+                    continue
+                look = direction if candidate is None else math.atan2(candidate.y-gy, candidate.x-gx)
+                goal = (gx, gy, look)
+                if sweep_clearance(self.grid, [pose, goal], [(0.,0.)], radius)['clear']:
+                    return goal
+        return None
+
+    def search_for_b(self):
+        if self.phase != 'pickup_started':
+            return
+        now = time.monotonic()
+        status = self.pickup_status
+        lifted = (now-self.pickup_status_at <= 1.5 and bool(status.get('run_id'))
+                  and status.get('state') == 'TRANSPORT_REQUESTED'
+                  and status.get('inserted') is True and status.get('lifted') is True)
+        self.b_report.publish(String(data=json.dumps(dict(
+            state=self.b_search, b_face_id=self.b_face_id, delivery_state=self.delivery_state,
+            delivery_leg=getattr(self, 'delivery_leg', None),
+            b_side=self.delivery_route.get('b_side') if self.delivery_route else None, pallet_inside_b=(self.placement_measurement or {}).get('pallet_inside_b'),
+            fork_clearance_m=(self.placement_measurement or {}).get('fork_clearance_m'),
+            pallet_lateral_offset_m=(self.placement_measurement or {}).get('pallet_lateral_offset_m'), lifted=lifted, run_id=status.get('run_id'), observation_steps=self.b_steps, reason=self.b_reason))))
+        if self.b_search == 'B_FOUND':
+            self.execute_delivery(lifted, status.get('run_id'), now)
+            return
+        if self.b_search in ('B_NOT_FOUND', 'release_service_unavailable',
+                             'release_failed', 'lift_feedback_lost', 'turn_failed'):
+            return
+        if self.b_search == 'releasing':
+            if self.b_future.done():
+                try:
+                    self.b_search = self.b_outcome if self.b_future.result().success else 'release_failed'
+                    if self.b_search == 'confirming_stopped_b':
+                        self.b_still_since_ns = None
+                        self.b_stopped_observations.clear()
+                        self.b_planning_faces.clear()
+                        self.b_deadline = now + 6.0
+                except Exception:
+                    self.b_search = 'release_failed'
+            elif now >= self.b_deadline:
+                self.b_search = 'release_failed'
+            return
+        if not lifted:
+            if self.b_search in ('acquiring', 'turning', 'between_turns'):
+                self.stop_b_search('lift_feedback_lost')
+            return
+        if self.b_search in ('waiting_for_lift', 'waiting_for_carried_pose'):
+            if self.pose_wait_until is None:
+                self.pose_wait_until = now + 4.0
+            if self.carried_pose is None and now < self.pose_wait_until:
+                self.b_search = 'waiting_for_carried_pose'
+                return
+        for face_id, observation in self.confirmed_b_faces.items():
+            if face_id not in self.blocked_b_faces:
+                stamp = observation.header.stamp.sec*1_000_000_000 + observation.header.stamp.nanosec
+                if self.stamp_ok(stamp, 1.0):
+                    self.b_face_id, self.b_observation = face_id, observation
+                    break
+        msg = self.b_observation
+        confirmed = msg is not None and self.stamp_ok(
+            msg.header.stamp.sec*1_000_000_000 + msg.header.stamp.nanosec, 1.0)
+        if self.b_search == 'confirming_stopped_b':
+            stopped = (self.b_still_since_ns is not None
+                       and self.b_motion_stamp_ns-self.b_still_since_ns >= 300_000_000
+                       and self.stamp_ok(self.b_motion_stamp_ns, .5))
+            ready_faces = {}
+            if stopped:
+                for face_id, observation in self.confirmed_b_faces.items():
+                    map_stamp = Time.from_msg(observation.header.stamp).nanoseconds
+                    if (face_id in self.blocked_b_faces or self.map_stamp_ns < map_stamp
+                            or not self.stamp_ok(map_stamp, 1.0)):
+                        continue
+                    point = observation.pose.position
+                    heading = yaw(observation.pose.orientation)
+                    for stamp, pose in self.b_stopped_observations.get(face_id, ()):
+                        angle = yaw(pose.orientation)-heading
+                        if (stamp <= map_stamp and map_stamp-stamp <= 750_000_000
+                                and math.hypot(point.x-pose.position.x, point.y-pose.position.y) <= .12
+                                and abs(math.atan2(math.sin(angle), math.cos(angle))) <= .10):
+                            ready_faces[face_id] = observation
+                            break
+            if ready_faces:
+                self.b_planning_faces = ready_faces
+                if self.b_face_id not in ready_faces:
+                    self.b_face_id = next(iter(ready_faces))
+                self.b_observation = ready_faces[self.b_face_id]
+                self.b_search = 'B_FOUND'
+                self.get_logger().info(f'Stopped rescan accepted for B faces {list(ready_faces)}')
+            elif now >= self.b_deadline:
+                self.b_search = 'between_turns' if stopped else 'turn_failed'
+                self.b_reason = 'b_stopped_rescan_timeout' if stopped else 'b_stop_unverified'
+                self.get_logger().warning(f'B search: {self.b_reason}')
+            return
+        sighted = (self.b_candidate_face_id is not None
+                   and self.b_candidate_face_id not in self.b_sighting_stops
+                   and self.stamp_ok(self.b_first_stamp, 1.0))
+        if confirmed or sighted:
+            if self.b_candidate_face_id is not None:
+                self.b_sighting_stops.add(self.b_candidate_face_id)
+            self.get_logger().info('B sighted; stopping before approach planning')
+            self.stop_b_search('confirming_stopped_b')
+            return
+        try:
+            pose = self.current_pose()
+        except (ValueError, TransformException) as error:
+            if self.b_search in ('acquiring', 'turning'):
+                self.stop_b_search('between_turns', str(error))
+            return
+        radius = self.p('loaded_radius') + .12
+        if self.carried_pose is not None:
+            pallet = polygon_at(rectangle(-.30,-.40,.60,.80), self.carried_pose)
+            radius = max(radius, max(math.hypot(*p) for p in pallet) + .22)
+        if self.frame != 'map':
+            self.stop_b_search('turn_failed', 'map_frame_unavailable')
+            return
+        if self.b_search == 'acquiring':
+            if self.b_future.done():
+                try:
+                    if self.b_future.result().success:
+                        self.b_search = 'turning'
+                        self.b_route_deadline_ns = self.get_clock().now().nanoseconds + 30_000_000_000
+                    else:
+                        self.stop_b_search('turn_failed')
+                except Exception:
+                    self.stop_b_search('turn_failed')
+            elif now >= self.b_deadline:
+                self.stop_b_search('turn_failed', 'follower_acquire_timeout')
+            return
+        if self.b_search == 'turning':
+            if self.get_clock().now().nanoseconds >= self.b_route_deadline_ns:
+                self.stop_b_search('turn_failed', 'observation_route_timeout')
+                return
+            if not sweep_clearance(self.grid, [pose, self.b_turn_pose], [(0.,0.)], radius)['clear']:
+                self.stop_b_search('between_turns', 'observation_route_blocked')
+                return
+            if (len(self.b_visited) < B_OBSERVATION_LIMIT
+                    and math.dist(pose[:2], self.b_turn_pose[:2]) <= .30):
+                next_view = self.next_b_viewpoint(pose, radius)
+                if next_view is not None:
+                    self.b_steps += 1
+                    self.b_visited.append(next_view[:2])
+                    self.b_turn_pose = next_view
+                    self.b_route_deadline_ns = self.get_clock().now().nanoseconds + 30_000_000_000
+            path = NavigationPath()
+            path.header.frame_id = 'map'
+            path.header.stamp = self.get_clock().now().to_msg()
+            x, y, heading = self.b_turn_pose
+            target = PoseStamped()
+            target.header = path.header
+            target.pose.position.x, target.pose.position.y = float(x), float(y)
+            target.pose.orientation.z = math.sin(heading/2)
+            target.pose.orientation.w = math.cos(heading/2)
+            path.poses.append(target)
+            self.survey_path.publish(path)
+            return
+        if len(self.b_visited) >= B_OBSERVATION_LIMIT:
+            self.stop_b_search('B_NOT_FOUND', 'observation_limit_reached')
+        elif self.control.service_is_ready():
+            goal = self.next_b_viewpoint(pose, radius)
+            if goal is None:
+                self.b_search = 'no_safe_observation_route'
+                self.b_reason = 'no_clear_loaded_route_from_current_pose'
+                return
+            self.b_visited.append(goal[:2])
+            self.b_turn_pose = goal
+            self.b_future = self.control.call_async(SetBool.Request(data=True))
+            self.b_deadline = now + 5
+            self.b_search = 'acquiring'
+
+    def dropoff_sweep_clear(self, check, b):
+        if check['outside_map']:
+            return False
+        b_inverse = inverse(b)
+        for contact in check['blocked_cells']:
+            x, y = self.grid.cell_to_world(contact['cell'])
+            bx, by, _ = compose(b_inverse, (x, y, 0.))
+            if contact['category'] != 'unknown' or max(abs(bx), abs(by)) > .75:
+                return False
+        return True
+
+    def report_transport(self, state, reason=''):
+        self.transport_status.publish(String(data=json.dumps(dict(
+            run_id=self.delivery_run, state=state, reason=reason,
+            arrived_and_released=state == 'ARRIVED_RELEASED'))))
+
+    def fail_delivery(self, reason):
+        self.get_logger().error(f'Delivery stopped: {reason}')
+        self.follow_path.publish(NavigationPath())
+        self.reverse_path.publish(NavigationPath())
+        self.placement_path.publish(NavigationPath())
+        if self.control.service_is_ready():
+            self.control.call_async(SetBool.Request(data=False))
+        self.delivery_state = 'failed'
+        self.b_reason = reason
+        self.report_transport('FAILED', reason)
+
+    def acquire_delivery(self, leg, now):
+        if not self.control.service_is_ready():
+            self.fail_delivery('follower_service_unavailable')
+            return
+        self.delivery_leg = leg
+        self.get_logger().info(f'B face {self.b_face_id}: starting {leg}')
+        self.delivery_future = self.control.call_async(SetBool.Request(data=True))
+        self.delivery_deadline = now + 5
+        self.delivery_state = 'acquiring'
+
+    def observe_verification_entry(self, msg):
+        if self.delivery_state == 'verifying_placement' and msg.header.frame_id == 'base_footprint':
+            self.verification_entry = msg
+
+    def verify_sensor_placement(self):
+        msg = self.verification_entry
+        if msg is None:
+            return
+        stamp = Time.from_msg(msg.header.stamp)
+        if stamp.nanoseconds <= self.verification_start_ns or not self.stamp_ok(stamp.nanoseconds, .75):
+            return
+        try:
+            transform = self.buffer.lookup_transform('map', msg.header.frame_id, stamp)
+            entry_map = do_transform_pose_stamped(msg, transform).pose
+            pallet_map = compose((entry_map.position.x, entry_map.position.y,
+                                  yaw(entry_map.orientation)), (.30, 0., 0.))
+            entry_base = msg.pose
+            pallet_base = compose((entry_base.position.x, entry_base.position.y,
+                                   yaw(entry_base.orientation)), (.30, 0., 0.))
+        except (ValueError, TransformException):
+            return
+        self.verification_entry = None
+        footprint = rectangle(-.30, -.40, .60, .80)
+        zone_pose = compose(inverse(self.delivery_route['destination_map']), pallet_map)
+        corners = polygon_at(footprint, zone_pose)
+        half_zone = self.dropoff_zone_size / 2
+        lateral_tolerance = .10
+        forward_overhang = max(0., max(abs(x) for x, _ in corners) - half_zone)
+        lateral_overhang = max(0., max(abs(y) for _, y in corners) - half_zone)
+        excess = max(forward_overhang, lateral_overhang - lateral_tolerance)
+        clearance = min(x for x, _ in polygon_at(footprint, pallet_base)) - max(
+            x for x, _ in self.empty_profile['hull_xy_m'])
+        self.placement_measurement = dict(
+            pallet_lateral_offset_m=zone_pose[1], fork_clearance_m=clearance,
+            pallet_inside_b=excess <= 1e-6)
+        self.get_logger().info(
+            f'Camera 1 verification at B: offset=({zone_pose[0]:.3f}, {zone_pose[1]:.3f})m, '
+            f'forward overhang={forward_overhang:.3f}m, lateral overhang={lateral_overhang:.3f}m '
+            f'(lateral tolerance={lateral_tolerance:.2f}m), fork clearance={clearance:.3f}m',
+            throttle_duration_sec=1.0)
+        previous = self.verification_sample
+        if previous is not None and stamp.nanoseconds <= previous[0]:
+            return
+        if previous is None or math.dist(previous[1][:2], zone_pose[:2]) > .02 or abs(math.atan2(
+                math.sin(previous[1][2]-zone_pose[2]), math.cos(previous[1][2]-zone_pose[2]))) > .04:
+            self.verification_sample = stamp.nanoseconds, zone_pose, clearance, excess
+            return
+        if stamp.nanoseconds-previous[0] < 300_000_000:
+            return
+        if min(clearance, previous[2]) < .25:
+            self.fail_delivery('fork_clearance_below_25cm')
+        elif max(excess, previous[3]) > 1e-6:
+            self.fail_delivery('pallet_outside_b_by_camera1')
+        else:
+            self.delivery_state = 'complete'
+            self.report_transport('COMPLETE')
+
+    def execute_delivery(self, lifted, run_id, now):
+        state = self.delivery_state
+        if state in ('complete', 'failed'):
+            return
+        if self.delivery_run is not None and (self.delivery_run != run_id
+                or now-self.pickup_status_at > 1.5 or self.pickup_status.get('state') == 'FAILED'):
+            self.fail_delivery('pickup_feedback_lost')
+            return
+        if state == 'planning':
+            if not lifted or self.b_observation is None or self.carried_pose is None or run_id != self.carried_run:
+                return
+            try:
+                current = self.current_pose()
+                order = [self.b_face_id] + [face_id for face_id in self.b_planning_faces
+                                           if face_id != self.b_face_id]
+                choices = []
+                for face_id in order:
+                    if face_id in self.blocked_b_faces:
+                        continue
+                    observation = self.b_planning_faces[face_id]
+                    required_map_stamp = (observation.header.stamp.sec*1_000_000_000
+                                          + observation.header.stamp.nanosec)
+                    if self.map_stamp_ns < required_map_stamp:
+                        return
+                    destination = observation.pose
+                    b = (destination.position.x, destination.position.y,
+                         yaw(destination.orientation) + self.b_face_yaws[face_id])
+                    choices.append((face_id, b))
+                key = (run_id, self.map_key, tuple(round(v, 2) for v in current),
+                       tuple((face_id, tuple(round(v, 2) for v in b)) for face_id, b in choices))
+                if not choices or key == self.last_delivery_key:
+                    return
+                for face_id, b in choices:
+                    report = self.check_delivery_route(current, self.carried_pose, b)
+                    report.update(run_id=run_id, frame_id='map', b_face_id=face_id,
+                                  carried_pose_source=self.carried_pose_source)
+                    self.delivery_preview.publish(String(data=json.dumps(report, allow_nan=False)))
+                    if report['state'] == 'preview_clear':
+                        break
+                    self.save_rejected_approach(report)
+                    self.blocked_b_faces.add(face_id)
+                    if self.b_candidate_face_id == face_id:
+                        self.b_candidate_pose = self.b_candidate_face_id = None
+                        self.b_first_stamp = 0
+                    self.b_reason = f'no_clear_b_approach: face {face_id}, {report["state"]}'
+                    self.get_logger().warning(f'{self.b_reason}; attempts: {report["staging_attempts"]}',
+                                              throttle_duration_sec=5.0)
+                self.last_delivery_key = key
+                if report['state'] != 'preview_clear':
+                    if len(self.blocked_b_faces) < len(self.b_face_yaws) and len(self.b_visited) < B_OBSERVATION_LIMIT:
+                        self.b_observation = self.b_face_id = None
+                        self.b_search = 'between_turns'
+                    return
+                self.b_face_id = face_id
+                self.b_reason = ''
+                self.delivery_route = report
+                self.delivery_run = run_id
+                self.acquire_delivery('approach', now)
+            except (ValueError, TransformException) as error:
+                self.get_logger().warning(f'Delivery inputs unavailable: {error}', throttle_duration_sec=5.0)
+            return
+        if now >= self.delivery_deadline:
+            self.fail_delivery(f'{state}_timeout')
+            return
+        if state == 'verifying_placement':
+            self.verify_sensor_placement()
+            return
+        if state == 'acquiring':
+            if self.delivery_future.done():
+                try:
+                    accepted = self.delivery_future.result().success
+                except Exception:
+                    accepted = False
+                if not accepted:
+                    self.fail_delivery('follower_acquisition_failed')
+                    return
+                self.delivery_state = 'moving'
+                self.delivery_deadline = now + 180
+            return
+        if state == 'lowering':
+            if self.pickup_status.get('state') == 'LOWERED_WAITING_WITHDRAWAL':
+                self.acquire_delivery('reverse', now)
+            else:
+                self.report_transport('ARRIVED_RELEASED')
+            return
+        route = self.delivery_route
+        try:
+            current = self.current_pose()
+            if self.frame != 'map':
+                raise ValueError('delivery_frame_changed')
+        except (ValueError, TransformException) as error:
+            self.fail_delivery(str(error))
+            return
+        if state != 'moving':
+            return
+        leg = self.delivery_leg
+        if leg != 'reverse' and not lifted:
+            self.fail_delivery('lift_feedback_lost')
+            return
+        if leg == 'approach':
+            # Discard passed waypoints, preserving the checked corridor to the goal.
+            remaining = route['remaining_waypoints']
+            while len(remaining) > 1 and math.dist(current[:2], remaining[0][:2]) <= .08:
+                remaining.pop(0)
+            poses = remaining
+            hull, margin = [(0., 0.)], route['loaded_radius_m']
+        elif leg == 'alignment':
+            poses = [route['alignment_pose']]
+            hull, margin = [(0., 0.)], route['loaded_radius_m']
+        elif leg == 'placement':
+            poses = [route['placement_map']]
+            hull, margin = route['loaded_hull'], route['margin_m']
+        else:
+            poses = [route['reverse_exit_map']]
+            hull, margin = self.empty_profile['hull_xy_m'], route['margin_m']
+        checked_poses = poses
+        if leg == 'placement':
+            distance = math.dist(current[:2], poses[0][:2])
+            if distance > .50:
+                fraction = .50 / distance
+                checked_poses = [(current[0] + fraction*(poses[0][0]-current[0]),
+                                  current[1] + fraction*(poses[0][1]-current[1]), poses[0][2])]
+        check = sweep_clearance(self.grid, [current, *checked_poses], hull, margin)
+        clear = (check['clear'] if leg in ('approach', 'alignment')
+                 else self.dropoff_sweep_clear(check, route['destination_map']))
+        if not clear:
+            self.fail_delivery(f'{leg}_route_blocked')
+            return
+        path = NavigationPath()
+        path.header.frame_id = 'map'
+        path.header.stamp = self.get_clock().now().to_msg()
+        for x, y, heading in poses:
+            target = PoseStamped()
+            target.header = path.header
+            target.pose.position.x, target.pose.position.y = float(x), float(y)
+            target.pose.orientation.z = math.sin(heading/2)
+            target.pose.orientation.w = math.cos(heading/2)
+            path.poses.append(target)
+        publisher = {'reverse': self.reverse_path, 'placement': self.placement_path}.get(leg, self.follow_path)
+        publisher.publish(path)
+
+    def save_rejected_approach(self, report):
+        snapshot = dict(
+            report=report, map_stamp_ns=self.map_stamp_ns, map_frame=self.frame,
+            map=dict(resolution=self.grid.resolution, origin=self.grid.origin,
+                     origin_yaw=self.grid.origin_yaw, rows=self.grid.rows))
+        name = f'b_face_{report["b_face_id"]}_{self.map_stamp_ns}'
+        target = self.output / f'{name}.json'
+        temporary = self.output / f'{name}.tmp'
+        try:
+            temporary.write_text(json.dumps(snapshot, allow_nan=False) + '\n')
+            temporary.replace(target)
+            self.get_logger().info(f'Saved rejected B approach snapshot: {target}')
+        except OSError as error:
+            self.get_logger().warning(f'Could not save B approach snapshot: {error}')
+
+    def goal_clearance_details(self, grid, factor, cell, radius):
+        x, y = cell
+        resolution = grid.resolution
+        border = min(x+.5, y+.5, grid.width-x-.5, grid.height-y-.5)*resolution
+        blockers = {}
+        for row, values in enumerate(grid.rows):
+            for col, value in enumerate(values):
+                if value < 65:
+                    continue
+                distance = math.hypot(max(abs(x-col)-.5, 0), max(abs(y-row)-.5, 0))*resolution
+                if distance > radius:
+                    continue
+                raw = [self.grid.rows[j][i]
+                       for j in range(row*factor, min((row+1)*factor, self.grid.height))
+                       for i in range(col*factor, min((col+1)*factor, self.grid.width))]
+                kinds = []
+                if any(value >= 65 for value in raw):
+                    kinds.append('occupied')
+                if -1 in raw:
+                    kinds.append('unknown')
+                if len(raw) < factor*factor:
+                    kinds.append('map_boundary')
+                for kind in kinds:
+                    if kind not in blockers or distance < blockers[kind]['distance_m']:
+                        blockers[kind] = dict(distance_m=distance, position_map=grid.cell_to_world((col, row)),
+                                              coarse_cell=(col, row))
+        return dict(stage='coarse_map', goal_cell=cell, radius_m=radius, border_distance_m=border,
+                    border_blocks=border <= radius, blockers=blockers)
+
+    def check_delivery_route(self, current, cargo, b):
+        # The pallet is 60 cm long. Leave 1 cm at the near edge of the 80 cm zone.
+        setback = max(0., (self.dropoff_zone_size - .60)/2 - .01)
+        pallet_goal = compose(b, (-setback, 0., 0.))
+        targets = transport_targets(pallet_goal, cargo, approach_distance=.30, withdrawal_distance=1.0)['world']
+        placement = targets['placement_base']
+        reverse = targets['after_reverse_withdrawal_base']
+        hull = [tuple(p) for p in self.empty_profile['hull_xy_m']]
+        allowance = self.empty_profile['engineering_allowance_m']
+        pallet_hull = polygon_at(rectangle(-.30, -.40, .60, .80), cargo)
+        loaded_hull = convex_hull(hull + list(pallet_hull))
+        radius = max(self.p('loaded_radius'), max(math.hypot(*p) for p in loaded_hull)+allowance)
+        grid, factor = prepare_grid(self.grid)
+        planning_radius = max(1.30, radius)
+        engine = AStarPlanner(grid, Config(robot_radius=planning_radius))
+        start_cell = grid.world_to_cell(*current[:2])
+        report = dict(state='invalid_goal', destination_map=b, carried_in_base=cargo,
+                      placement_map=placement, reverse_exit_map=reverse, loaded_radius_m=radius, planning_radius_m=planning_radius,
+                      path_map=[], insertion_clear=False, reverse_clear=False, staging_attempts=[])
+        for distance in (1.55, 1.30, 1.05, .80, .55, .30):
+            approach = compose(placement, (-distance, 0., 0.))
+            try:
+                goal_cell = grid.world_to_cell(*approach[:2])
+            except ValueError:
+                report['staging_attempts'].append(dict(
+                    distance_m=distance, state='goal_outside_map', pose_map=approach))
+                continue
+            result = engine.plan(start_cell, goal_cell)
+            state = result.status
+            collision = None
+            if state == 'success':
+                incoming = next((point for point in reversed(result.waypoints)
+                                 if math.dist(point, approach[:2]) > .10), current[:2])
+                if math.dist(incoming, approach[:2]) > .02:
+                    arrival_yaw = math.atan2(approach[1]-incoming[1], approach[0]-incoming[0])
+                else:
+                    arrival_yaw = current[2]
+                arrival = (*approach[:2], arrival_yaw)
+                waypoints = [(*point, arrival_yaw) for point in result.waypoints
+                             if math.dist(point, approach[:2]) > .08] + [arrival]
+                if not (collision := sweep_clearance(
+                        self.grid, [current, *waypoints], [(0., 0.)], radius))['clear']:
+                    state = 'loaded_route_blocked'
+                elif not self.dropoff_sweep_clear(collision := sweep_clearance(
+                        self.grid, [approach, placement], loaded_hull, allowance), b):
+                    state = 'placement_blocked'
+                elif not self.dropoff_sweep_clear(collision := sweep_clearance(
+                        self.grid, [placement, reverse], hull, allowance), b):
+                    state = 'reverse_blocked'
+                else:
+                    report.update(state='preview_clear', preplacement_map=approach, path_map=result.waypoints,
+                                  remaining_waypoints=waypoints, loaded_hull=loaded_hull,
+                                  margin_m=allowance, insertion_clear=True, reverse_clear=True)
+                    return report
+            attempt = dict(distance_m=distance, state=state, pose_map=approach)
+            if state == 'invalid_goal':
+                attempt['clearance'] = self.goal_clearance_details(grid, factor, goal_cell, planning_radius)
+            if collision is not None:
+                attempt['stage'] = 'original_map'
+                cells = collision['blocked_cells']
+                attempt['collision'] = dict(
+                    outside_map=collision['outside_map'], blocked_cell_count=len(cells),
+                    samples=[dict(category=cell['category'],
+                                  position_map=self.grid.cell_to_world(cell['cell'])) for cell in cells[:8]])
+            report['staging_attempts'].append(attempt)
+            report['state'] = state
+            if state in ('invalid_start', 'reverse_blocked'):
+                break
+        return report
+
+    def observe_pallet(self, msg):
+        if msg.header.frame_id == 'map':
+            self.pallet_entry = msg
+
+    def pallet_approach(self):
+        msg = self.pallet_entry
+        if msg is None:
+            return None
+        stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        if not self.stamp_ok(stamp, 0.75):
+            return None
+        pose = msg.pose
+        heading = yaw(pose.orientation)
+        x, y = pose.position.x, pose.position.y
+        if not all(math.isfinite(v) for v in (x, y, heading)):
+            return None
+        return x - 1.50 * math.cos(heading), y - 1.50 * math.sin(heading), heading
+
+    def docking_corridor_clear(self, current, approach):
+        heading = approach[2]
+        c, s = math.cos(heading), math.sin(heading)
+        ex, ey = approach[0] + 1.50*c, approach[1] + 1.50*s
+        dx, dy = ex-current[0], ey-current[1]
+        heading_error = heading-current[2]
+        if (not .95 <= c*dx+s*dy <= 1.65
+                or abs(-s*dx+c*dy) > .08
+                or abs(math.atan2(math.sin(heading_error), math.cos(heading_error))) > .12):
+            return False
+        # Check the whole insertion corridor, keeping the ordinary map intact.
+        # Only occupied cells belonging to the observed pallet are expected here.
+        finish = (ex-.72*c, ey-.72*s, heading)
+        check = sweep_clearance(self.grid, [current, finish], [(0.,0.)], self.p('robot_radius'))
+        if check['outside_map']:
+            return False
+        cell_pad = self.grid.resolution / math.sqrt(2)
+        for contact in check['blocked_cells']:
+            x, y = self.grid.cell_to_world(contact['cell'])
+            dx, dy = x-ex, y-ey
+            forward, lateral = c*dx+s*dy, -s*dx+c*dy
+            if (contact['category'] != 'occupied'
+                    or not -.06-cell_pad <= forward <= .66+cell_pad
+                    or abs(lateral) > .40+cell_pad):
+                return False
+        return True
+
+    def arm_pickup(self, now):
+        self.phase = 'pickup_ready'
+        self.pickup_ready_at = now + .5
+        self.pickup_verified_at = None
+        self.deadline = now + 8
+
+    def send_goal(self, pose):
+        msg = PoseStamped()
+        msg.header.frame_id = self.frame
+        stamp = self.get_clock().now()
+        self.goal_stamp_ns = stamp.nanoseconds
+        msg.header.stamp = stamp.to_msg()
+        msg.pose.position.x, msg.pose.position.y = map(float, pose[:2])
+        msg.pose.orientation.z, msg.pose.orientation.w = math.sin(pose[2]/2), math.cos(pose[2]/2)
+        self.phase = 'waiting_for_path'
+        self.deadline = time.monotonic() + 15
+        self.goal.publish(msg)
+
+    def step_path_publisher(self):
+        return self.follow_path if self.step[0] is None else self.survey_path
+
+    def planner_path(self, msg):
+        if self.phase not in ('waiting_for_path', 'moving'):
+            return
+        if not msg.poses or msg.header.frame_id != self.frame:
+            self.step_path_publisher().publish(NavigationPath())
+            return
+        stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        pose = msg.poses[-1].pose
+        error = yaw(pose.orientation) - self.step[1][2]
+        if (stamp >= self.goal_stamp_ns
+                and math.dist((pose.position.x, pose.position.y), self.step[1][:2]) <= .03
+                and abs(math.atan2(math.sin(error), math.cos(error))) <= .05):
+            if self.phase == 'moving':
+                if self.step[0] is None or self.session.phase == 'navigating':
+                    self.step_path_publisher().publish(msg)
+                return
+            if not self.control.service_is_ready():
+                return
+            self.phase = 'acquiring'
+            self.pending = self.control.call_async(SetBool.Request(data=True))
+            self.deadline = time.monotonic() + 5
+
+    def follower_status(self, msg):
+        if self.b_search == 'B_FOUND' and self.delivery_state == 'moving' and msg.data == 'docking_ready':
+            now = time.monotonic()
+            if self.delivery_leg == 'approach':
+                self.follow_path.publish(NavigationPath())
+                try:
+                    x, y, heading = self.current_pose()
+                except (ValueError, TransformException) as error:
+                    self.fail_delivery(str(error))
+                    return
+                target_heading = self.delivery_route['preplacement_map'][2]
+                angle = target_heading-heading
+                turn = math.atan2(math.sin(angle), math.cos(angle))
+                side = 'ahead' if abs(turn) <= .04 else 'left' if turn > 0 else 'right'
+                b = self.delivery_route['destination_map']
+                marker_face = compose(b, (-self.dropoff_marker_half_width, 0., 0.))
+                distance = math.dist((x, y), marker_face[:2])
+                self.delivery_route.update(b_side=side, b_face_distance_m=distance,
+                                           alignment_pose=(x, y, target_heading))
+                self.get_logger().info(
+                    f'B face {self.b_face_id}: at approach point, B is {side}, face distance {distance:.2f} m')
+                self.acquire_delivery('alignment', now)
+            elif self.delivery_leg == 'alignment':
+                self.follow_path.publish(NavigationPath())
+                try:
+                    current = self.current_pose()
+                except (ValueError, TransformException) as error:
+                    self.fail_delivery(str(error))
+                    return
+                placement = self.delivery_route['placement_map']
+                forward, lateral, error = compose(inverse(current), placement)
+                if forward <= 0 or abs(lateral) > .08 or abs(math.atan2(math.sin(error), math.cos(error))) > .06:
+                    self.fail_delivery('placement_alignment_out_of_bounds')
+                    return
+                self.acquire_delivery('placement', now)
+            elif self.delivery_leg == 'placement':
+                self.placement_path.publish(NavigationPath())
+                self.delivery_state = 'lowering'
+                self.delivery_deadline = now + 25
+                self.report_transport('ARRIVED_RELEASED')
+            else:
+                self.reverse_path.publish(NavigationPath())
+                self.carried_pose = self.carried_pose_source = None
+                self.verification_start_ns = self.get_clock().now().nanoseconds
+                self.verification_sample = None
+                self.verification_entry = None
+                self.delivery_state = 'verifying_placement'
+                self.delivery_deadline = now + 10
+            return
+        if (self.phase == 'pickup_started' and self.b_search == 'turning'
+                and msg.data == 'search_turn_position_drift'):
+            self.stop_b_search('turn_failed', msg.data)
+            return
+        if self.phase == 'pickup_started' and self.b_search == 'turning' and msg.data == 'docking_ready':
+            self.survey_path.publish(NavigationPath())
+            self.b_steps += 1
+            self.b_search = 'between_turns'
+        if self.phase == 'moving' and msg.data == 'docking_ready':
+            self.end_step('arrived')
+
+    def end_step(self, event):
+        self.step_path_publisher().publish(NavigationPath())
+        if not self.control.service_is_ready():
+            self.fail('Follower service disappeared before release acknowledgement')
+        else:
+            self.pending = self.control.call_async(SetBool.Request(data=False))
+            self.phase = 'releasing'
+            self.release_event = event
+            self.deadline = time.monotonic() + 5
+
+    def coverage_ready(self):
+        targets = self.parse_targets(self.p('survey_targets_json'))
+        if targets != self.targets:
+            self.targets = targets
+            self.coverage_key = None
+        if not self.targets or self.frame != 'map' or self.coverage_key == self.map_key:
+            return False
+        self.coverage_key = self.map_key
+        grid, _ = prepare_grid(self.grid)
+        radius = self.p('loaded_radius') + grid.resolution / math.sqrt(2)
+        engine = AStarPlanner(grid, Config(robot_radius=radius))
+        try:
+            start = grid.world_to_cell(*self.targets['pickup_approach'])
+            goal = grid.world_to_cell(*self.targets['b_vehicle_stop'])
+        except ValueError:
+            return False
+        return engine.plan(start, goal).status == 'success'
+
+    def save_survey(self):
+        graph = self.output / 'survey'
+        request = SerializePoseGraph.Request(filename=str(graph))
+        self.saved_map = dict(frame_id=self.frame, stamp_ns=self.map_stamp_ns,
+                              width=self.grid.width, height=self.grid.height, resolution=self.grid.resolution,
+                              origin=(*self.grid.origin, self.grid.origin_yaw),
+                              data=[value for row in self.grid.rows for value in row],
+                              targets=self.targets, loaded_radius=self.p('loaded_radius'))
+        self.pending = self.serialize.call_async(request)
+        self.deadline = time.monotonic() + 30
+        self.phase = 'saving'
+
+    def replan_after_map_resize(self):
+        # Cell indexes from the old grid are invalid after an origin/size change.
+        self.session = CoverageSession(self.config)
+        self.selection_key = self.coverage_key = None
+        self.last_report = None
+        self.step = None
+        self.phase = 'survey'
+        self.get_logger().info('Map grid changed; selecting a new route from the stopped pose')
+
+    def fail(self, reason):
+        self.phase = 'failed'
+        self.get_logger().error(reason)
+
+    def observe_start_scan(self, msg):
+        if not self.initial_inputs_ready:
+            self.scan_header = msg.header
+
+    def observe_start_planner(self, msg):
+        self.planner_start_status = msg.data
+
+    def exploration_start_blocker(self, wall):
+        ns = self.get_clock().now().nanoseconds
+        if ns > self.clock_sample_ns > 0:
+            self.clock_advanced_at = wall
+        elif ns < self.clock_sample_ns:
+            self.clock_advanced_at = -math.inf
+        self.clock_sample_ns = ns
+        if wall-self.clock_advanced_at > .75:
+            return 'waiting_for_advancing_sim_clock'
+        if self.grid is None or not self.stamp_ok(self.map_stamp_ns, self.p('map_timeout')):
+            return 'waiting_for_valid_map'
+        if self.scan_header is None:
+            return 'waiting_for_lidar_scan'
+        stamp = Time.from_msg(self.scan_header.stamp)
+        if not self.scan_header.frame_id or not self.stamp_ok(stamp.nanoseconds, 1.0):
+            return 'waiting_for_fresh_lidar_scan'
+        if not self.buffer.can_transform(self.frame, self.scan_header.frame_id, stamp):
+            return 'waiting_for_lidar_tf_at_scan_time'
+        if self.planner_start_status not in ('waiting_for_goal', 'waiting_for_approach_target'):
+            return f'waiting_for_planner_map ({self.planner_start_status or "no status"})'
+        return ''
+
+    def pickup_start_blocker(self, now):
+        if not self.pickup.service_is_ready():
+            return 'waiting_for_pickup_service'
+        if now-self.pickup_status_at > .75 or 'start_blocker' not in self.pickup_status:
+            return 'waiting_for_fresh_pickup_readiness'
+        return self.pickup_status['start_blocker']
+
+    def tick(self):
+        if self.phase != 'pickup_ready':
+            self.ready.publish(Bool(data=self.phase in ('ready', 'starting_pickup')))
+        if self.phase in ('failed', 'ready', 'pickup_started'):
+            return
+        now = time.monotonic()
+        if not self.initial_inputs_ready:
+            blocker = self.exploration_start_blocker(now)
+            if blocker:
+                self.get_logger().info(f'Exploration startup: {blocker}', throttle_duration_sec=2.0)
+                return
+            self.initial_inputs_ready = True
+            self.get_logger().info('Exploration startup ready: clock, scan TF and planner map confirmed')
+        super().tick()
+        if self.phase == 'survey':
+            if self.session.phase.startswith('paused_'):
+                if (self.session.phase == 'paused_map_geometry_changed'
+                        and not self.session.execution_open and self.frame == 'map'):
+                    self.replan_after_map_resize()
+                else:
+                    self.fail(self.session.phase)
+                return
+            try:
+                current = self.current_pose()
+            except (ValueError, TransformException):
+                return
+            approach = self.pallet_approach() if self.p('auto_pickup') and self.frame == 'map' else None
+            if approach is not None and self.control.service_is_ready() and self.pickup.service_is_ready():
+                self.step = None, approach
+                if self.docking_corridor_clear(current, approach):
+                    self.get_logger().info('Already aligned with pallet; requesting stationary docking handoff')
+                    self.end_step('arrived')
+                else:
+                    self.send_goal(approach)
+            elif self.coverage_ready():
+                self.phase = 'covered'
+                self.deadline = now + 30
+            elif self.last_payload and self.last_payload.get('valid') and self.control.service_is_ready():
+                pose = self.session.proposal['selected_pose']
+                self.step = self.session.proposal_id, pose
+                self.session.event(self.step[0], 'started', now, self.map_stamp_ns)
+                self.send_goal(pose)
+            elif (self.last_payload and self.last_payload['phase'] == 'ready'
+                  and self.last_report and self.last_report['status'] != 'success'):
+                self.get_logger().warning(
+                    f"Exploration cannot select a route: {self.last_report['status']}",
+                    throttle_duration_sec=10.0)
+        elif self.phase == 'pickup_ready':
+            blocker = self.pickup_start_blocker(now)
+            if now > self.deadline:
+                self.fail(f'Pickup readiness timed out: {blocker or "no fresh verified pallet approach"}')
+            elif blocker:
+                self.get_logger().info(f'Pickup handoff: {blocker}', throttle_duration_sec=1.0)
+            elif now >= self.pickup_ready_at:
+                approach = self.pallet_approach()
+                try:
+                    current = self.current_pose()
+                except (ValueError, TransformException):
+                    current = None
+                if (approach is not None and current is not None
+                        and self.docking_corridor_clear(current, approach)):
+                    self.ready.publish(Bool(data=True))
+                    if self.pickup_verified_at is None:
+                        self.pickup_verified_at = now
+                    elif now - self.pickup_verified_at >= .5:
+                        self.pending = self.pickup.call_async(SetBool.Request(data=True))
+                        self.phase = 'starting_pickup'
+                        self.deadline = now + 5
+                    return
+            self.pickup_verified_at = None
+            self.ready.publish(Bool(data=False))
+        elif self.phase == 'covered':
+            if self.serialize.service_is_ready():
+                self.save_survey()
+            elif now > self.deadline:
+                self.fail('SLAM serialize_map service unavailable')
+        elif self.phase in ('waiting_for_path', 'moving'):
+            if now > self.deadline or self.frame != 'map' or self.last_payload.get('requires_consumer_stop'):
+                self.end_step('failed')
+        elif self.pending is not None and self.pending.done():
+            try:
+                result = self.pending.result()
+                self.pending = None
+                if self.phase == 'acquiring' and result.success:
+                    self.phase = 'moving'
+                    self.deadline = min(self.session.deadline, now + 120)
+                elif self.phase == 'starting_pickup' and result.success:
+                    self.phase = 'pickup_started'
+                    self.get_logger().info('Verified approach reached; pickup handoff started')
+                elif self.phase == 'releasing' and result.success:
+                    if self.step[0] is None:
+                        if self.release_event != 'arrived':
+                            self.fail('Could not safely reach the pallet approach')
+                            return
+                        self.arm_pickup(now)
+                        return
+                    if self.session.phase == 'paused_map_geometry_changed' and self.frame == 'map':
+                        self.replan_after_map_resize()
+                        return
+                    self.event_cb(String(data=json.dumps(dict(event=self.release_event,
+                        proposal_id=self.step[0], stopped_and_released=True))))
+                    self.phase = 'survey'
+                elif self.phase == 'saving' and result.result == 0 and all(
+                    (self.output / name).stat().st_size for name in ('survey.posegraph', 'survey.data')
+                ):
+                    target = self.output / 'capture.json'
+                    temporary = target.with_suffix('.tmp')
+                    temporary.write_text(json.dumps(self.saved_map) + '\n')
+                    temporary.replace(target)
+                    self.phase = 'ready'
+                    self.get_logger().info(f'Survey saved to {self.output}. Pickup may now be enabled.')
+                else:
+                    self.fail(f"{self.phase} was rejected: {getattr(result, 'message', '') or 'no response reason'}")
+            except Exception as error:
+                self.fail(str(error))
+        elif now > self.deadline:
+            if self.phase == 'acquiring':
+                self.end_step('failed')
+            else:
+                self.fail(f'{self.phase} timed out')
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = StartupMapping()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()

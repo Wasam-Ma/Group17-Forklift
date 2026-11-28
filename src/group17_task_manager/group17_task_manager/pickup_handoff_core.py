@@ -11,6 +11,8 @@ class PickupHandoff:
         self.run_id = ''
         self.previous_run = ''
         self.inserted = False
+        self.pickup_complete = False
+        self.inserted_pallet_in_base = None
         self.reason = ''
         self.command_stamp = None
         self.last_stamp = None
@@ -60,6 +62,11 @@ class PickupHandoff:
             if value.get('fusion_health_problem') or value.get('odometry_fault'):
                 self.fail('unhealthy_insertion_feedback')
             else:
+                control = value.get('control')
+                estimate = control.get('inserted_pallet_in_base') if isinstance(control, dict) else None
+                if (isinstance(estimate, (tuple, list)) and len(estimate) == 3
+                        and all(isinstance(v, (int, float)) and math.isfinite(v) for v in estimate)):
+                    self.inserted_pallet_in_base = tuple(estimate)
                 self.inserted = True
                 self.state = 'STOPPING_DOCKING'
 
@@ -85,11 +92,50 @@ class PickupHandoff:
         if self.settled_since is None:
             self.settled_since = stamp
         if stamp-self.settled_since >= 0.2:
+            self.pickup_complete = True
             self.state = 'TRANSPORT_REQUESTED'
+
+    def transport_status(self, value):
+        if not self.run_id or value.get('run_id') != self.run_id:
+            return
+        if self.state == 'LOWERED_WAITING_WITHDRAWAL' and value.get('state') == 'COMPLETE':
+            self.state = 'COMPLETE'
+            return
+        if self.state not in ('TRANSPORT_REQUESTED', 'AT_B_RELEASED', 'LOWERING', 'LOWERED_WAITING_WITHDRAWAL'):
+            return
+        if value.get('state') == 'FAILED':
+            self.fail('transport_failed: ' + str(value.get('reason', '')))
+        elif self.state == 'TRANSPORT_REQUESTED' and value.get('state') == 'ARRIVED_RELEASED' and value.get('arrived_and_released') is True:
+            self.state = 'AT_B_RELEASED'
+
+    def lower_commanded(self, stamp):
+        if self.state == 'AT_B_RELEASED':
+            self.command_stamp, self.settled_since = stamp, None
+            self.state = 'LOWERING'
+
+    def lower_feedback(self, position, stamp, now):
+        if self.state != 'LOWERING':
+            return
+        if (not all(math.isfinite(x) for x in (position, stamp, now))
+                or stamp <= self.command_stamp or not -0.05 <= now-stamp <= 0.5
+                or (self.last_stamp is not None and stamp <= self.last_stamp)):
+            return
+        if self.last_stamp is not None and stamp - self.last_stamp > 0.5:
+            self.settled_since = None
+        self.last_stamp, self.position = stamp, position
+        if abs(position) > 0.005:
+            self.settled_since = None
+            return
+        if self.settled_since is None:
+            self.settled_since = stamp
+        if stamp - self.settled_since >= 0.2:
+            self.state = 'LOWERED_WAITING_WITHDRAWAL'
 
     def request(self):
         return dict(run_id=self.run_id, ready=self.state == 'TRANSPORT_REQUESTED',
                     state=self.state, reason=self.reason, inserted=self.inserted,
+                    pickup_complete=self.pickup_complete,
+                    carried_pallet_in_base=self.inserted_pallet_in_base if self.pickup_complete else None,
                     lifted=self.state == 'TRANSPORT_REQUESTED',
                     lift_target_m=self.height, joint_position_m=self.position,
                     required_footprint_profile='loaded', destination='B',

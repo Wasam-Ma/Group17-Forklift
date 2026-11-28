@@ -156,8 +156,25 @@ def test_replayed_odometry_cannot_confirm_stop(follower):
     odom=Odometry();odom.header.frame_id='map';odom.pose.pose.orientation.w=1.
     stamp=follower.motion_stamp_ns
     odom.header.stamp.sec=stamp//1_000_000_000;odom.header.stamp.nanosec=stamp%1_000_000_000
+    sequence, received = follower.motion_sequence, follower.pose_time
     follower.odom_cb(odom);follower.tick()
-    assert follower.owns_control and follower.last_status=='stale_input'
+    assert follower.owns_control and follower.last_status == 'arrival_stopping'
+    assert follower.motion_sequence == sequence and follower.pose_time == received
+    follower.pose_time -= follower.p('pose_timeout') + .01
+    follower.odom_cb(odom);follower.tick()
+    assert follower.owns_control and follower.last_status == 'stale_input'
+
+
+def test_single_point_approach_and_placement_use_different_tolerances(follower):
+    follower.task_state = 'TRANSPORT_REQUESTED'
+    feed(follower, x=-.02)
+    follower.tick()
+    assert follower.last_status == 'arrival_stopping'
+
+    follower.placement_path_cb(follower.path)
+    follower.tick()
+    assert follower.last_status == 'tracking'
+    assert follower.pub.messages[-1].twist.linear.x > 0
 
 
 def test_final_position_uses_five_cm_not_waypoint_tolerance(follower):

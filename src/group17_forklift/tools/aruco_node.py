@@ -34,6 +34,7 @@ class ArUcoNode(Node):
         super().__init__('aruco_node')
         defaults = {'marker_size':0.1,'marker_id':17,'image_topic':'/camera2/image_raw',
                     'camera_info_topic':'/camera2/camera_info','show_debug':False,
+                    'publish_fork_pose':True,'publish_marker_tf':True,'survey_marker':False,
                     'image_timeout':0.5,'max_image_age':0.5,'max_reprojection_error':2.0,
                     'min_marker_side_px':40.0,'ambiguity_error_px':0.15,
                     'max_normal_spread_rad':0.04}
@@ -71,7 +72,8 @@ class ArUcoNode(Node):
         self.quality_pub = self.create_publisher(String,'/aruco/quality',10)
         self.camera_pub = self.create_publisher(PoseStamped,'/aruco/marker_pose',10)
         self.base_pub = self.create_publisher(PoseStamped,'/aruco/marker_pose_base',10)
-        self.fork_pub = self.create_publisher(PoseStamped,'/aruco/marker_pose_fork',10)
+        self.fork_pub = (self.create_publisher(PoseStamped,'/aruco/marker_pose_fork',10)
+                         if self.p('publish_fork_pose') else None)
         self.entry_pub = self.create_publisher(PoseStamped,'/aruco/entry_pose',10)
         self.image_pub = self.create_publisher(Image,'/aruco/image',qos_profile_sensor_data)
         self.create_subscription(CameraInfo,self.p('camera_info_topic'),self.on_info,qos_profile_sensor_data)
@@ -175,30 +177,55 @@ class ArUcoNode(Node):
             camera_tf = self.buffer.lookup_transform('base_footprint',header.frame_id,Time.from_msg(header.stamp))
             camera_r = np.asarray(quat_matrix(quat(camera_tf.transform.rotation)))
             camera_t = np.asarray(xyz(camera_tf.transform.translation))
-            if abs(camera_r[2,1]) < .98:
-                return self.invalidate('upright_solver_requires_level_camera_mount')
-            seed = min(candidates,key=lambda c:c['error'])
-            bp,br=transform_pose(camera_t,quat(camera_tf.transform.rotation),seed['point'],seed['rotation'])
-            _,_,seed_yaw=entry_from_marker(bp,br)
-            seeds=[[*bp,y] for y in (seed_yaw,-seed_yaw,0.)]
-            tf_target = 'odom'
-            odom_tf=self.buffer.lookup_transform('odom',header.frame_id,Time.from_msg(header.stamp))
-            odom_camera_r=np.asarray(quat_matrix(quat(odom_tf.transform.rotation)))
-            odom_base_r=odom_camera_r@camera_r.T
-            odom_base_t=np.asarray(xyz(odom_tf.transform.translation))-odom_base_r@camera_t
-            base_in_odom=(float(odom_base_t[0]),float(odom_base_t[1]),
-                          math.atan2(odom_base_r[1,0],odom_base_r[0,0]))
-            image_stamp=key[0]+key[1]/1e9
-            prior=self.heading_prior.at(base_in_odom,image_stamp)
-            state,error,fit_details=fit_upright(corners,self.size,k,d,camera_r,camera_t,seeds,
-                                               yaw_prior=prior,return_details=True)
-            bp,br=state[:3],upright_rotation(state[3])
-            point=(bp-camera_t)@camera_r
-            rotation=camera_r.T@br
-            converted={'base_footprint':(bp.tolist(),br.tolist())}
-            tf_target = 'fork_carriage_link'
-            tf=self.buffer.lookup_transform('fork_carriage_link',header.frame_id,Time.from_msg(header.stamp))
-            converted['fork_carriage_link']=transform_pose(xyz(tf.transform.translation),quat(tf.transform.rotation),point,rotation)
+            survey = self.p('survey_marker')
+            if survey:
+                solutions = []
+                for candidate in candidates:
+                    bp, br = transform_pose(camera_t, quat(camera_tf.transform.rotation),
+                                            candidate['point'], candidate['rotation'])
+                    try:
+                        _, _, angle = entry_from_marker(bp, br)
+                    except ValueError:
+                        continue
+                    solutions.append((candidate, bp, br, angle))
+                if not solutions:
+                    raise ValueError('invalid_survey_marker_normal')
+                solutions.sort(key=lambda item: item[0]['error'])
+                seed, bp, br, angle = solutions[0]
+                for other, _, _, other_angle in solutions[1:]:
+                    delta = other_angle-angle
+                    if (other['error']-seed['error'] <= .15
+                            and abs(math.atan2(math.sin(delta), math.cos(delta))) > .10):
+                        raise ValueError('ambiguous_survey_marker_normal')
+                point, rotation, error = seed['point'], seed['rotation'], seed['error']
+                fit_details = dict(heading_source='ippe_square',
+                                   candidate_yaws_rad=[float(item[3]) for item in solutions])
+            else:
+                if abs(camera_r[2,1]) < .98:
+                    return self.invalidate('upright_solver_requires_level_camera_mount')
+                seed = min(candidates,key=lambda c:c['error'])
+                bp,br=transform_pose(camera_t,quat(camera_tf.transform.rotation),seed['point'],seed['rotation'])
+                _,_,seed_yaw=entry_from_marker(bp,br)
+                seeds=[[*bp,y] for y in (seed_yaw,-seed_yaw,0.)]
+                tf_target = 'odom'
+                odom_tf=self.buffer.lookup_transform('odom',header.frame_id,Time.from_msg(header.stamp))
+                odom_camera_r=np.asarray(quat_matrix(quat(odom_tf.transform.rotation)))
+                odom_base_r=odom_camera_r@camera_r.T
+                odom_base_t=np.asarray(xyz(odom_tf.transform.translation))-odom_base_r@camera_t
+                base_in_odom=(float(odom_base_t[0]),float(odom_base_t[1]),
+                              math.atan2(odom_base_r[1,0],odom_base_r[0,0]))
+                image_stamp=key[0]+key[1]/1e9
+                prior=self.heading_prior.at(base_in_odom,image_stamp)
+                state,error,fit_details=fit_upright(corners,self.size,k,d,camera_r,camera_t,seeds,
+                                                   yaw_prior=prior,return_details=True)
+                bp,br=state[:3],upright_rotation(state[3])
+                point=(bp-camera_t)@camera_r
+                rotation=camera_r.T@br
+            converted={'base_footprint':(bp,br)}
+            if self.fork_pub is not None:
+                tf_target = 'fork_carriage_link'
+                tf=self.buffer.lookup_transform('fork_carriage_link',header.frame_id,Time.from_msg(header.stamp))
+                converted['fork_carriage_link']=transform_pose(xyz(tf.transform.translation),quat(tf.transform.rotation),point,rotation)
         except ValueError as exc:
             if hasattr(exc, 'fit_error_px'):
                 self.get_logger().warning(
@@ -222,34 +249,37 @@ class ArUcoNode(Node):
         bp,br = converted['base_footprint']
         try:ex,ey,yaw = entry_from_marker(bp,br)
         except ValueError:return self.invalidate('invalid_pallet_normal')
-        # Compare in odom, so legitimate chassis rotation does not look like
-        # marker motion. This is an outlier gate, not ground-truth correction.
-        try:
-            op,orr = transform_pose(xyz(odom_tf.transform.translation),quat(odom_tf.transform.rotation),point,rotation)
-            ox,oy,oyaw = entry_from_marker(op,orr)
-        except Exception:
-            return self.invalidate('waiting_for_continuity_tf')
-        if not self.continuity.accept((ox,oy,oyaw),key[0]+key[1]/1e9):
-            return self.invalidate('pose_unstable_or_warming')
-        if fit_details['heading_source']=='image':
-            self.heading_prior.observe(oyaw,base_in_odom,image_stamp)
+        if not survey:
+            # Compare in odom, so legitimate chassis rotation does not look like
+            # marker motion. This is an outlier gate, not ground-truth correction.
+            try:
+                op,orr = transform_pose(xyz(odom_tf.transform.translation),quat(odom_tf.transform.rotation),point,rotation)
+                ox,oy,oyaw = entry_from_marker(op,orr)
+            except Exception:
+                return self.invalidate('waiting_for_continuity_tf')
+            if not self.continuity.accept((ox,oy,oyaw),key[0]+key[1]/1e9):
+                return self.invalidate('pose_unstable_or_warming')
+            if fit_details['heading_source']=='image':
+                self.heading_prior.observe(oyaw,base_in_odom,image_stamp)
         self.quality_pub.publish(String(data=json.dumps({'stamp':key[0]+key[1]/1e9,
-            'valid':True,'solver':'upright_pallet_image_fit','min_side_px':side,
+            'valid':True,'solver':'ippe_square' if survey else 'upright_pallet_image_fit','min_side_px':side,
             'reprojection_error_px':error,'entry_yaw_rad':yaw,
             'heading_source':fit_details['heading_source'],
             'candidate_yaws_rad':fit_details['candidate_yaws_rad'],
-            'heading_prior_age_s':None if self.heading_prior.anchor is None else image_stamp-self.heading_prior.anchor[2]})))
+            'heading_prior_age_s':None if survey or self.heading_prior.anchor is None else image_stamp-self.heading_prior.anchor[2]})))
         self.camera_pub.publish(self.make_pose(header,header.frame_id,point,rotation))
         self.base_pub.publish(self.make_pose(header,'base_footprint',bp,br))
-        self.fork_pub.publish(self.make_pose(header,'fork_carriage_link',*converted['fork_carriage_link']))
+        if self.fork_pub is not None:
+            self.fork_pub.publish(self.make_pose(header,'fork_carriage_link',*converted['fork_carriage_link']))
         entry = PoseStamped();entry.header.stamp=header.stamp;entry.header.frame_id='base_footprint'
         entry.pose.position.x,entry.pose.position.y,entry.pose.position.z = float(ex),float(ey),float(bp[2])
         entry.pose.orientation.z,entry.pose.orientation.w = math.sin(yaw/2),math.cos(yaw/2)
         self.entry_pub.publish(entry)
-        t = TransformStamped();t.header=header;t.child_frame_id='aruco_marker_'+str(self.p('marker_id'))
-        pose = self.make_pose(header,header.frame_id,point,rotation).pose
-        t.transform.translation.x,t.transform.translation.y,t.transform.translation.z = xyz(pose.position)
-        t.transform.rotation=pose.orientation;self.broadcaster.sendTransform(t)
+        if self.p('publish_marker_tf'):
+            t = TransformStamped();t.header=header;t.child_frame_id='aruco_marker_'+str(self.p('marker_id'))
+            pose = self.make_pose(header,header.frame_id,point,rotation).pose
+            t.transform.translation.x,t.transform.translation.y,t.transform.translation.z = xyz(pose.position)
+            t.transform.rotation=pose.orientation;self.broadcaster.sendTransform(t)
         self.last_valid,self.last_published_stamp = time.monotonic(),key
         self.last_valid_ros_stamp=key[0]+key[1]/1e9
         self.visible_pub.publish(Bool(data=True));self.set_status('valid')
