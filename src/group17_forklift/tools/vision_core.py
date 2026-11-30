@@ -289,6 +289,13 @@ class Docking:
             if remaining < -0.015 or dx < -0.015:
                 return self.fail('insertion_displacement_error')
             if remaining <= self.c.completion_threshold:
+                entry = self.telemetry.get('insertion_entry_in_base')
+                if entry is not None:
+                    entry_x, entry_y, entry_yaw = entry
+                    center_x = entry_x + .30*math.cos(entry_yaw)
+                    center_y = entry_y + .30*math.sin(entry_yaw)
+                    cx, cy = rotate(yaw_error, center_x-dx, center_y-dy)
+                    self.telemetry['inserted_pallet_in_base'] = (cx, cy, wrap(entry_yaw+yaw_error))
                 self.state,self.inserted = 'DONE',True
                 return 0.0,0.0
             if dx > self.best_progress+0.002:
@@ -361,12 +368,22 @@ class Docking:
                 self.insert_distance = gap+self.c.insertion_depth
                 self.telemetry.update(handover_gap_measured=gap,
                                       insertion_target_distance=self.insert_distance,
-                                      insertion_origin_odom=self.insert_origin)
+                                      insertion_origin_odom=self.insert_origin,
+                                      insertion_entry_in_base=(ex, ey, yaw))
             self.last_command_time = now
             return self.stopped()
         self.stable,self.last_frame = 0,frame_stamp
         # Track the pallet's approach line. Position-point chasing at a tiny
         # stand-off can turn a differential-drive vehicle away from the marker.
+        if (abs(yaw) <= self.c.yaw_tolerance
+                and abs(line_error) <= self.c.lateral_tolerance
+                and abs(ey) <= self.c.lateral_tolerance
+                and gap > self.c.handover_gap + .015):
+            linear = min(.015, self.c.max_speed, .6*(gap-self.c.handover_gap))
+            self.turn_first = False
+            self.last_angular, self.last_command_time = 0.0, now
+            self.telemetry.update(command_v=linear, command_w=0.0, turn_first=False)
+            return linear, 0.0
         heading = wrap(yaw+max(-.20,min(.20,math.atan(self.c.line_gain*line_error))))
         if abs(heading) > self.c.turn_first_enter:self.turn_first = True
         elif abs(heading) < self.c.turn_first_exit:self.turn_first = False

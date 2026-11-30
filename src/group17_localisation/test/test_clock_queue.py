@@ -10,9 +10,9 @@ class QueueTests(unittest.TestCase):
   self.assertEqual(q.drain(1080000000,.1),([('imu',msg)],[]))
  def test_timeout_rejects_even_when_clock_eventually_catches_up(self):
   q=ClockArrivalQueue();q.offer('imu',object(),1080000000,1000000000,0)
-  self.assertEqual(q.drain(1100000000,.21)[1],[('imu',1080000000,'clock_catchup_timeout')])
+  self.assertEqual(q.drain(1100000000,.31)[1],[('imu',1080000000,'clock_catchup_timeout')])
  def test_large_future_not_queued(self):
-  self.assertEqual(ClockArrivalQueue().offer('imu',object(),1200000000,1000000000,0),'future_stamp_exceeds_queue_bound')
+  self.assertEqual(ClockArrivalQueue().offer('imu',object(),1301000000,1000000000,0),'future_stamp_exceeds_queue_bound')
  def test_queue_is_bounded(self):
   q=ClockArrivalQueue()
   for _ in range(64):q.offer('imu',object(),1080000000,1000000000,0)

@@ -295,7 +295,7 @@ class ClockArrivalQueue:
         lead = (stamp-ros)/1e9
         if ros <= 0 or lead <= 0.05:
             return 'direct'
-        if lead > 0.15:
+        if lead > 0.30:
             return 'future_stamp_exceeds_queue_bound'
         if len(self.items) >= 64:
             return 'clock_arrival_queue_overflow'
@@ -305,7 +305,7 @@ class ClockArrivalQueue:
     def drain(self, ros, wall):
         released, rejected, pending = [], [], []
         for source,message,stamp,received in self.items:
-            if wall-received > 0.20:
+            if wall-received > 0.30:
                 rejected.append((source,stamp,'clock_catchup_timeout'))
             elif stamp <= ros:
                 released.append((source,message))

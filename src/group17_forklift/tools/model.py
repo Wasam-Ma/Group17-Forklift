@@ -161,19 +161,33 @@ def robot_xml(share, cfg, sensors=False, control=True, controllers_path=None):
         gz=el(root,"gazebo",reference="base_link")
         sensor(gz,"imu","imu",p["imu"],"imu_link",cfg["imu_rate_hz"],"/imu")
         if sensors:
-            lidar=sensor(gz,"lidar","gpu_lidar",p["lidar"],"lidar_link",cfg["lidar_rate_hz"],"/scan")
-            ray=el(lidar,"lidar"); scan=el(ray,"scan"); horizontal=el(scan,"horizontal")
-            el(horizontal,"samples",cfg["lidar_samples"]);el(horizontal,"resolution",1)
-            el(horizontal,"min_angle",-math.pi);el(horizontal,"max_angle",math.pi)
-            vertical=el(scan,"vertical");el(vertical,"samples",1);el(vertical,"resolution",1)
-            el(vertical,"min_angle",0);el(vertical,"max_angle",0)
-            ranges=el(ray,"range");el(ranges,"min",cfg["lidar_min_m"]);el(ranges,"max",cfg["lidar_max_m"]);el(ranges,"resolution",.01)
-            noise=el(ray,"noise",type="gaussian");el(noise,"mean",0);el(noise,"stddev",.005)
+            # Keep the horizontal LaserScan for SLAM. The second sensor supplies
+            # downward returns as a point cloud in the same physical frame.
+            for name, topic, samples, layers, low, high in (
+                ("lidar", "/scan", cfg["lidar_samples"], 1, 0, 0),
+                ("lidar_3d", "/lidar_3d", 360, 13, -math.pi / 4, math.pi / 8),
+            ):
+                lidar=sensor(gz,name,"gpu_lidar",p["lidar"],"lidar_link",cfg["lidar_rate_hz"],topic)
+                ray=el(lidar,"lidar"); scan=el(ray,"scan"); horizontal=el(scan,"horizontal")
+                el(horizontal,"samples",samples);el(horizontal,"resolution",1)
+                el(horizontal,"min_angle",-math.pi);el(horizontal,"max_angle",math.pi)
+                vertical=el(scan,"vertical");el(vertical,"samples",layers);el(vertical,"resolution",1)
+                el(vertical,"min_angle",low);el(vertical,"max_angle",high)
+                ranges=el(ray,"range");el(ranges,"min",cfg["lidar_min_m"]);el(ranges,"max",cfg["lidar_max_m"]);el(ranges,"resolution",.01)
+                noise=el(ray,"noise",type="gaussian");el(noise,"mean",0);el(noise,"stddev",.005)
             for number in (1,2):
                 container=gz if number==1 else el(root,"gazebo",reference="fork_carriage_link")
                 pos=p["camera1"] if number==1 else delta(p["camera2"],p["fork_zero"])
-                cam=sensor(container,f"camera{number}","camera",pos,f"camera{number}_optical_frame",cfg["camera_rate_hz"],f"/camera{number}/image_raw",[0,cfg["camera_pitch_rad"],0])
-                c=el(cam,"camera");el(c,"horizontal_fov",cfg["camera_horizontal_fov_rad"])
+                rgbd=number==1
+                topic="/camera1" if rgbd else "/camera2/image_raw"
+                kind="rgbd_camera" if rgbd else "camera"
+                cam=sensor(container,f"camera{number}",kind,pos,f"camera{number}_optical_frame",
+                           cfg["camera_rate_hz"],topic,[0,cfg["camera_pitch_rad"],0])
+                c=el(cam,"camera")
+                fov = cfg["camera_horizontal_fov_rad"]
+                if number == 1:
+                    fov = cfg.get("camera1_horizontal_fov_rad", fov)
+                el(c,"horizontal_fov",fov)
                 el(c,"camera_info_topic",f"/camera{number}/camera_info")
                 image=el(c,"image");el(image,"width",cfg["camera_width"]);el(image,"height",cfg["camera_height"]);el(image,"format","R8G8B8")
                 clip=el(c,"clip");el(clip,"near",.02);el(clip,"far",15)
@@ -247,31 +261,48 @@ def bridge_config(sensors=False, include_clock=True):
         topics.insert(0,('/clock','/world/forklift_world/clock','rosgraph_msgs/msg/Clock','gz.msgs.Clock','CLOCK'))
     if sensors:
         topics.append(('/scan','/scan','sensor_msgs/msg/LaserScan','gz.msgs.LaserScan','SENSOR_DATA'))
+        topics.extend([
+            ('/lidar_3d/points','/lidar_3d/points','sensor_msgs/msg/PointCloud2','gz.msgs.PointCloudPacked','SENSOR_DATA'),
+            ('/camera1/depth/image_raw','/camera1/depth_image','sensor_msgs/msg/Image','gz.msgs.Image','SENSOR_DATA'),
+        ])
         for n in (1,2):
-            topics.extend([(f'/camera{n}/image_raw',f'/camera{n}/image_raw','sensor_msgs/msg/Image','gz.msgs.Image','SENSOR_DATA'),
+            image_topic='/camera1/image' if n==1 else '/camera2/image_raw'
+            topics.extend([(f'/camera{n}/image_raw',image_topic,'sensor_msgs/msg/Image','gz.msgs.Image','SENSOR_DATA'),
                            (f'/camera{n}/camera_info',f'/camera{n}/camera_info','sensor_msgs/msg/CameraInfo','gz.msgs.CameraInfo','SENSOR_DATA')])
     result=[]
     for r,g,rt,gt,q in topics:
         entry={'ros_topic_name':r,'gz_topic_name':g,'ros_type_name':rt,'gz_type_name':gt,'direction':'GZ_TO_ROS','qos_profile':q}
         if r=='/imu':entry['frame_id']='imu_link'
-        elif r=='/scan':entry['frame_id']='lidar_link'
-        elif r.startswith('/camera'):entry['frame_id']=r.split('/')[1]+'_optical_frame'
+        elif r in ('/scan','/lidar_3d/points'):entry['frame_id']='lidar_link'
+        if r in ('/lidar_3d/points','/camera1/depth/image_raw'):entry['lazy']=True
+        if r.startswith('/camera'):entry['frame_id']=r.split('/')[1]+'_optical_frame'
         result.append(entry)
     return result
 
 
-def add_pallet_marker(link, marker):
-    """Place an ArUco label on the pallet's -X face using SDF visuals."""
+def add_pallet_marker(link, marker, *, rear=False, mount=None):
+    """Place an upright ArUco label facing approaching vehicles."""
     face_x, center_y, center_z = marker["face_center_m"]
     length = marker["length_m"]
     bits = marker["bits"]
     # One black module around the payload and one white quiet-zone module.
     cell = length / (len(bits) + 2)
     thickness = 0.0004
+    side_sign = -1 if rear else 1
+    prefix = "pallet_marker_rear_" if rear else "pallet_marker_"
+
+    if mount is not None:
+        mx, my, mz, heading, prefix = mount
+        c, s = math.cos(heading), math.sin(heading)
+    else:
+        mx = my = mz = heading = s = 0.0
+        c = 1.0
 
     def plate(name, front_x, y, z, side, color):
-        visual = el(link, "visual", name="pallet_marker_" + name)
-        el(visual, "pose", vec([front_x + thickness / 2, y, z, 0, 0, 0]))
+        x = side_sign * (front_x + thickness / 2)
+        y *= side_sign
+        visual = el(link, "visual", name=prefix + name)
+        el(visual, "pose", vec([mx+c*x-s*y, my+s*x+c*y, mz+z, 0, 0, heading]))
         el(visual, "cast_shadows", "false")
         box = el(el(visual, "geometry"), "box")
         el(box, "size", vec([thickness, side, side]))
@@ -326,9 +357,17 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
         zone=el(world,"model",name="dropoff_B_zone");el(zone,"static","true")
         el(zone,"pose","3 3 0.002 0 0 0")
         visual=el(el(zone,"link",name="visual_only_zone"),"visual",name="target")
-        el(el(el(visual,"geometry"),"box"),"size","0.6 0.8 0.002")
+        zone_size = cfg["dropoff_marker"]["zone_size_m"]
+        el(el(el(visual,"geometry"),"box"),"size",vec([zone_size, zone_size, .002]))
         mat=el(visual,"material");el(mat,"ambient","0.1 0.8 0.25 1");el(mat,"diffuse","0.1 0.8 0.25 1")
-    for name,xyz,size in walls + [("low_box",[2,1,.15],[.3,.3,.3])]:
+        marker = cfg["dropoff_marker"]
+        for face in marker["faces"]:
+            spec = {"face_center_m": [-marker["half_width_m"], 0, 0],
+                    "length_m": marker["length_m"], "bits": face["bits"]}
+            add_pallet_marker(zone.find("link"), spec, mount=(
+                *marker["column_center_m"], face["yaw_rad"], f"dropoff_marker_{face['id']}_"))
+    obstacles = [] if large_room else [("low_box", [2, 1, .15], [.3, .3, .3])]
+    for name,xyz,size in walls + obstacles:
         m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")
     if pallet:
         m=el(world,"model",name="pallet");el(m,"pose","-1.45 -3 0.003 0 0 0" if large_room else "1.55 0 0.003 0 0 0");el(m,"static","false")
@@ -349,6 +388,7 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
         for idx,(y,w) in enumerate([(.335,.13),(0,.18),(-.335,.13)]):collision_box("support_"+str(idx),[.6,w,.09],[0,y,.065])
         if pallet_marker and "pallet_marker" in cfg:
             add_pallet_marker(link, cfg["pallet_marker"])
+            add_pallet_marker(link, cfg["pallet_marker"], rear=True)
     ET.indent(sdf,space="  ")
     return ET.tostring(sdf,encoding="unicode",xml_declaration=True)
 

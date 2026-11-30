@@ -16,6 +16,7 @@ from .map_adapter import prepare_grid
 from .astar import create_planner
 from .ros_utils import yaw, in_frame, odom_pose
 from .candidate_selection import ApproachConfig, select_approach
+from .spatial_review import point_segment_distance, sweep_clearance
 
 
 class PlannerNode(Node):
@@ -27,6 +28,7 @@ class PlannerNode(Node):
                         intended_probability=0.8, unknown_cost=4.0, proximity_cost=3.0,
                         proximity_radius=1.0, tolerance=1e-4, max_iterations=2000,
                         max_cells=2500, pose_timeout=1.0, map_timeout=0.0,
+                        retain_clear_route_on_map_update=False,
                         replan_period=0.5, pose_source='odom', goal_mode='explicit',
                         approach_target_topic='/mdp/approach_target',
                         approach_pallet_length=.60, approach_pallet_width=.80,
@@ -79,6 +81,8 @@ class PlannerNode(Node):
         self.map_error = None
         self.pose_received = self.map_received = 0.0
         self.dirty = True
+        self.active_path = None
+        self.retained_route = False
         self.last_status = None
         self.create_timer(self.p('replan_period'), self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
@@ -89,6 +93,8 @@ class PlannerNode(Node):
             self.last_status = text
 
     def invalidate(self, reason):
+        self.active_path = None
+        self.retained_route = False
         self.result = None
         self.dirty = True
         msg = Path()
@@ -97,15 +103,37 @@ class PlannerNode(Node):
         self.path_pub.publish(msg)
         self.status(reason)
 
+    def route_still_clear(self, grid, frame):
+        if (not self.p('retain_clear_route_on_map_update') or self.p('goal_mode') != 'explicit'
+                or self.active_path is None or self.active_path.header.frame_id != frame
+                or self.pose is None or time.monotonic()-self.pose_received > self.p('pose_timeout')):
+            return False
+        pose = in_frame(self.buffer, self.pose, frame).pose.position
+        start = (pose.x, pose.y)
+        points = [(p.pose.position.x, p.pose.position.y) for p in self.active_path.poses]
+        # Use the earliest nearby segment so crossings cannot skip an unchecked
+        # branch. Include its start because the follower may still target it.
+        tolerance = .12
+        if len(points) == 1:
+            if math.dist(start, points[0]) > tolerance:
+                return False
+            remaining = points
+        else:
+            index = next((i for i, (a,b) in enumerate(zip(points, points[1:]))
+                          if point_segment_distance(start, a, b) <= tolerance), None)
+            if index is None:
+                return False
+            remaining = points[index:]
+        margin = self.cfg.robot_radius + tolerance
+        return sweep_clearance(grid, [(*p, 0.) for p in [start]+remaining],
+                               [(0., 0.)], margin)['clear']
+
     def map_cb(self, msg):
         self.map_received = time.monotonic()
         signature = (msg.header.frame_id, msg.info.width, msg.info.height, msg.info.resolution,
                      str(msg.info.origin), tuple(msg.data))
         if signature == self.signature and self.engine is not None:
             return
-        self.invalidate('planning: map changed')
-        self.grid = self.engine = self.source_grid = None
-        self.signature = None
         self.map_error = None
         try:
             if not msg.header.frame_id:
@@ -116,6 +144,13 @@ class PlannerNode(Node):
             source_grid = GridMap.from_flat(msg.data, msg.info.width, msg.info.height,
                        resolution=msg.info.resolution,
                        origin=(msg.info.origin.position.x,msg.info.origin.position.y), origin_yaw=yaw(q))
+            try:
+                keep_route = self.route_still_clear(source_grid, msg.header.frame_id)
+            except Exception:
+                keep_route = False
+            if not keep_route:
+                self.invalidate('planning: map changed')
+            self.signature = None
             self.source_grid = source_grid
             self.grid, factor = prepare_grid(source_grid, self.p('max_cells'),
                                              self.cfg.occupied_threshold, self.p('allow_unknown'))
@@ -133,9 +168,14 @@ class PlannerNode(Node):
             self.signature = signature
             self.map_revision += 1
             self.map_stamp_ns = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
+            self.retained_route = keep_route
+            if keep_route:
+                self.status('route_clear_after_map_update')
         except (ValueError, TypeError) as error:
+            self.engine = self.grid = self.source_grid = None
+            self.signature = None
             self.map_error = 'invalid_map: '+str(error)
-            self.status(self.map_error)
+            self.invalidate(self.map_error)
 
     def pose_cb(self, msg):
         self.pose, self.pose_received = msg, time.monotonic()
@@ -176,6 +216,10 @@ class PlannerNode(Node):
                 goal_cell = self.grid.world_to_cell(goal.pose.position.x, goal.pose.position.y)
         except Exception as error:
             self.invalidate('input_or_tf_error: '+str(error))
+            return
+        if self.retained_route:
+            self.active_path.header.stamp = self.get_clock().now().to_msg()
+            self.path_pub.publish(self.active_path)
             return
         if self.result is not None and start_cell not in self.result.path:
             self.invalidate('planning: off path')
@@ -248,6 +292,7 @@ class PlannerNode(Node):
                 angle = yaw(goal.pose.orientation)
             point.pose.orientation.z, point.pose.orientation.w = math.sin(angle/2),math.cos(angle/2)
             path.poses.append(point)
+        self.active_path = path
         self.path_pub.publish(path)
         self.status('success')
 

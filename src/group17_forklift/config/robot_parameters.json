@@ -64,10 +64,23 @@
   "lift_velocity_m_s": 0.08,
   "lift_effort_n": 1500,
   "camera_pitch_rad": 0.0,
+  "camera1_horizontal_fov_rad": 1.6580627894,
   "camera_horizontal_fov_rad": 1.2217304764,
   "camera_width": 640,
   "camera_height": 480,
   "camera_rate_hz": 10,
+  "dropoff_marker": {
+    "length_m": 0.80,
+    "zone_size_m": 0.80,
+    "column_center_m": [0.0, 0.0, 1.10],
+    "half_width_m": 0.55,
+    "faces": [
+      {"id": 23, "yaw_rad": 0.0, "bits": ["1101", "1101", "1000", "0010"]},
+      {"id": 24, "yaw_rad": 1.5707963267948966, "bits": ["1111", "1110", "0100", "0111"]},
+      {"id": 25, "yaw_rad": 3.141592653589793, "bits": ["1001", "0100", "0111", "0001"]},
+      {"id": 26, "yaw_rad": -1.5707963267948966, "bits": ["1010", "1100", "1110", "0100"]}
+    ]
+  },
   "pallet_marker": {
     "dictionary": "DICT_4X4_50",
     "id": 17,
@@ -75,7 +88,7 @@
     "face_center_m": [-0.302, 0.0, 0.07],
     "bits": ["0110", "0110", "0000", "0000"]
   },
-  "lidar_samples": 360,
+  "lidar_samples": 1080,
   "lidar_rate_hz": 10,
   "lidar_min_m": 0.08,
   "lidar_max_m": 15.0,

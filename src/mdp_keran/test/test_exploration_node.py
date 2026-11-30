@@ -129,7 +129,11 @@ def test_delayed_map_captured_before_arrival_cannot_count_as_post_arrival_observ
 
 def test_replayed_pose_cannot_keep_preview_valid(node):
     grid, proposal_id = offer(node)
-    old = node.pose
+    old, received = node.pose, node.pose_time
+    node.pose_cb(old)
+    node.tick()
+    assert node.last_payload['valid'] and node.pose is old and node.pose_time == received
+    node.pose_time -= node.p('pose_timeout') + .01
     node.pose_cb(old)
     node.tick()
     assert not node.last_payload['valid'] and not node.path_pub.messages[-1].poses
