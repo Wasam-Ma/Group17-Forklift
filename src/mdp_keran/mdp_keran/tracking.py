@@ -32,6 +32,10 @@ class ArrivalGate:
         return received_time-self.quiet_since >= self.hold_seconds
 
 
+PLACEMENT_LATERAL_LIMIT = .10
+B_APPROACH_TOPIC = '/mapping/delivery_approach_path'
+
+
 def command(x, y, heading, target, speed, angular_limit, tolerance, turn_threshold):
     dx, dy = target[0]-x, target[1]-y
     distance = math.hypot(dx,dy)

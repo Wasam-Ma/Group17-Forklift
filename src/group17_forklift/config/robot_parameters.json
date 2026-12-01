@@ -71,7 +71,7 @@
   "camera_rate_hz": 10,
   "dropoff_marker": {
     "length_m": 0.80,
-    "zone_size_m": 0.80,
+    "zone_size_m": 1.066666666667,
     "column_center_m": [0.0, 0.0, 1.10],
     "half_width_m": 0.55,
     "faces": [

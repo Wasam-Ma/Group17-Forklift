@@ -21,19 +21,22 @@ def setup(context):
     cfg=model.load_parameters(share)
     flag=lambda name:LaunchConfiguration(name).perform(context).lower()=='true'
     sensors=flag('sensors');gui=flag('gui')
+    map_layout = LaunchConfiguration('map_layout').perform(context)
+    large_room = flag('large_room') or bool(map_layout)
+    spawn_xy = '-3' if large_room else '0'
     runtime=Path(tempfile.mkdtemp(prefix='group17_forklift_'))
     controllers=runtime/'controllers.yaml';controllers.write_text(model.controllers_yaml(cfg))
     description=model.robot_xml(share,cfg,sensors=sensors,controllers_path=controllers)
     urdf=runtime/'forklift.urdf';urdf.write_text(description)
     world=runtime/'world.sdf';world.write_text(model.world_xml(
         share,cfg,sensors=sensors,pallet=flag('pallet'),pallet_marker=flag('pallet_marker'),
-        closed_room=flag('closed_room'),large_room=flag('large_room')))
+        closed_room=flag('closed_room'),large_room=large_room,map_layout=map_layout))
     bridge=runtime/'bridge.yaml';bridge.write_text(json.dumps(model.bridge_config(sensors,include_clock=False),indent=2))
     gzshare=Path(get_package_share_directory('ros_gz_sim'))
     gz=IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gzshare/'launch/gz_sim.launch.py')),
         launch_arguments={'gz_args':('-r -v 3 '+('' if gui else '-s ')+shlex.quote(str(world))), 'on_exit_shutdown':'true'}.items())
     rsp=Node(package='robot_state_publisher',executable='robot_state_publisher',parameters=[{'robot_description':ParameterValue(description,value_type=str),'use_sim_time':True}],output='screen')
-    spawn=Node(package='ros_gz_sim',executable='create',arguments=['-world','forklift_world','-name','forklift','-file',str(urdf),'-x',('-3' if flag('large_room') else '0'),'-y',('-3' if flag('large_room') else '0'),'-z','0.005'],output='screen')
+    spawn=Node(package='ros_gz_sim',executable='create',arguments=['-world','forklift_world','-name','forklift','-file',str(urdf),'-x',spawn_xy,'-y',spawn_xy,'-z','0.005'],output='screen')
     def spawner(name):
         return Node(package='controller_manager',executable='spawner',
             arguments=[name,'--controller-manager','/controller_manager',
@@ -52,7 +55,8 @@ def setup(context):
             RegisterEventHandler(OnProcessExit(target_action=jsb,on_exit=after(drive))),
             RegisterEventHandler(OnProcessExit(target_action=drive,on_exit=after(lift)))]
     scene_name = 'closed_room (5.9 m clear interior)' if flag('closed_room') else 'original two-wall fixture'
-    if flag('large_room'): scene_name = 'large_room (10 x 10 m clear interior; fresh map required)'
+    if large_room:
+        scene_name = f'{map_layout or "large_room"} (10 x 10 m clear interior; fresh map required)'
     nodes=[LogInfo(msg='Generated simulation files: '+str(runtime)+'; scene: '+scene_name),*events,gz,rsp,
            Node(package='ros_gz_bridge',executable='parameter_bridge',name='forklift_clock_bridge',
                 arguments=['/world/forklift_world/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
@@ -68,6 +72,9 @@ def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('sensors',default_value='false'),DeclareLaunchArgument('gui',default_value='true'),
         DeclareLaunchArgument('rviz',default_value='false'),DeclareLaunchArgument('pallet',default_value='true'),
         DeclareLaunchArgument('large_room',default_value='false'),
+        DeclareLaunchArgument('map_layout', default_value='',
+                              choices=['', 'baseline', 'maze', 'maze_low_wall'],
+                              description='Select a world from the simulation map pack'),
         DeclareLaunchArgument('closed_room',default_value='false',
                              description='Opt-in four-wall engineering room; no map is supplied to ROS'),
         DeclareLaunchArgument('pallet_marker',default_value='true'),OpaqueFunction(function=setup)])

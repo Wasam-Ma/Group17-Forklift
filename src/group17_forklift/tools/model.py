@@ -235,7 +235,7 @@ drive_controller:
     open_loop: false
     publish_rate: 30.0
     cmd_vel_timeout: 0.5
-    linear.x.max_velocity: 0.4
+    linear.x.max_velocity: 0.6
     linear.x.min_velocity: -0.4
     linear.x.max_acceleration: 0.3
     linear.x.max_deceleration: -0.3
@@ -323,7 +323,22 @@ def add_pallet_marker(link, marker, *, rear=False, mount=None):
                       center_z + (middle - row) * cell, cell, white)
 
 
-def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False, large_room=False):
+# Internal wall rectangles in world coordinates (xmin, xmax, ymin, ymax).
+MAP_PACK = {
+    "baseline": (),
+    "maze": (
+        ("maze_divider", -1.15, -1.05, -1.2, 5.1),
+        ("maze_return", 3.2, 5.1, .35, .45),
+    ),
+    "maze_low_wall": (),
+}
+
+
+def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False, large_room=False,
+              map_layout=""):
+    if map_layout and map_layout not in MAP_PACK:
+        raise ValueError(f"Unknown map layout {map_layout!r}; choose from {', '.join(MAP_PACK)}")
+    large_room = large_room or bool(map_layout)
     sdf=ET.Element("sdf",version="1.12");world=el(sdf,"world",name="forklift_world")
     physics=el(world,"physics",name="physics",type="ignored")
     el(physics,"max_step_size",.001);el(physics,"real_time_factor",1)
@@ -366,6 +381,19 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
                     "length_m": marker["length_m"], "bits": face["bits"]}
             add_pallet_marker(zone.find("link"), spec, mount=(
                 *marker["column_center_m"], face["yaw_rad"], f"dropoff_marker_{face['id']}_"))
+    layout_walls = MAP_PACK['maze'] if map_layout == 'maze_low_wall' else MAP_PACK.get(map_layout, ())
+    for name, xmin, xmax, ymin, ymax in layout_walls:
+        walls.append((name, [(xmin+xmax)/2, (ymin+ymax)/2, 1.1],
+                      [xmax-xmin, ymax-ymin, 2.2]))
+    if map_layout == 'maze_low_wall':
+        # The 38 cm walls leave the elevated markers visible and sit in the
+        # low-obstacle height band. Overlap the corners to close the enclosure.
+        walls.extend([
+            ('b_low_wall_west', [1.85, 3., .19], [.12, 2.42, .38]),
+            ('b_low_wall_east', [4.15, 3., .19], [.12, 2.42, .38]),
+            ('b_low_wall_south', [3., 1.85, .19], [2.42, .12, .38]),
+            ('b_low_wall_north', [3., 4.15, .19], [2.42, .12, .38]),
+        ])
     obstacles = [] if large_room else [("low_box", [2, 1, .15], [.3, .3, .3])]
     for name,xyz,size in walls + obstacles:
         m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")

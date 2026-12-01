@@ -16,14 +16,14 @@ def include(package, filename, args, condition=None):
 
 def generate_launch_description():
     defaults={'gui':'true','rviz':'false','closed_room':'true',
-              'large_room':'false','vision':'false','navigation':'false','fusion_wall_timeout':'0.35',
+              'large_room':'false','map_layout':'','vision':'false','navigation':'false','fusion_wall_timeout':'0.35',
               'sensor_start_delay':'18.0','auto_pickup':'false','autonomous_mapping':'false','survey_targets_json':'{}','survey_output':''}
     value=lambda name: LaunchConfiguration(name)
     return LaunchDescription([
         *[DeclareLaunchArgument(k,default_value=v) for k,v in defaults.items()],
         include('group17_forklift','sim.launch.py',
                 {'sensors':'true','pallet':'true','pallet_marker':'true',
-                 'large_room':value('large_room'),'closed_room':value('closed_room'),'gui':value('gui'),'rviz':value('rviz')}),
+                 'large_room':value('large_room'),'map_layout':value('map_layout'),'closed_room':value('closed_room'),'gui':value('gui'),'rviz':value('rviz')}),
         TimerAction(period=value('sensor_start_delay'), actions=[
             include('group17_localisation','localisation.launch.py',
                     {'fusion_wall_timeout':value('fusion_wall_timeout')}),

@@ -72,7 +72,7 @@ class LowObstacleMap(Node):
         self.map = None
         self.clouds = deque(maxlen=4)
         self.hits = set()
-        self.seen_once = set()
+        self.hit_streak = {}
         self.free_streak = {}
         self.last_stamp = 0
         self.last_cloud_wall = -math.inf
@@ -170,7 +170,7 @@ class LowObstacleMap(Node):
             self.confirmed_b_faces.clear()
             self.pending_b_confirmations.clear()
             self.hits.clear()
-            self.seen_once.clear()
+            self.hit_streak.clear()
             self.free_streak.clear()
             self.clouds.clear()
             self.last_stamp = 0
@@ -187,7 +187,7 @@ class LowObstacleMap(Node):
             self.confirmed_b_faces.clear()
             self.pending_b_confirmations.clear()
             self.hits.clear()
-            self.seen_once.clear()
+            self.hit_streak.clear()
             self.free_streak.clear()
             self.clouds.clear()
             self.last_stamp = 0
@@ -252,8 +252,8 @@ class LowObstacleMap(Node):
                                 for cell in traversed - cells}
             cleared = {cell for cell, count in self.free_streak.items() if count >= 3}
             self.hits.difference_update(cleared)
-            self.hits.update(cells & self.seen_once)
-            self.seen_once = cells
+            self.hit_streak = {cell: min(10, self.hit_streak.get(cell, 0)+1) for cell in cells}
+            self.hits.update(cell for cell, count in self.hit_streak.items() if count == 10)
             self.last_stamp = stamp.nanoseconds
             self.last_cloud_wall = time.monotonic()
             for face_id, (previous, observed, pose, count) in list(

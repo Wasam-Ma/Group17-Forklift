@@ -194,7 +194,7 @@ class DockConfig:
     max_alignment_turn: float = 0.6
     input_timeout: float = 0.5
     acquisition_timeout: float = 2.0
-    total_timeout: float = 92.0  # extra 0.05 m at 0.025 m/s after earlier handover
+    total_timeout: float = 92.0
     insert_timeout: float = 60.0
     stable_frames: int = 5
 
@@ -204,7 +204,7 @@ class DockConfig:
                 raise ValueError('Configuration must be finite and positive: '+name)
         if self.insertion_depth+self.range_uncertainty > 0.54+1e-9:
             raise ValueError('Insertion plus range uncertainty exceeds the reviewed 0.54 m limit')
-        if self.max_speed > 0.05 or self.max_yaw_rate > 0.3:
+        if self.max_speed > 0.075 or self.max_yaw_rate > 0.3:
             raise ValueError('Docking velocity exceeds this initial fixture limit')
         if self.stable_frames < 3 or int(self.stable_frames) != self.stable_frames:
             raise ValueError('At least three distinct stable frames are required')
@@ -302,7 +302,7 @@ class Docking:
                 self.best_progress,self.last_progress = dx,now
             if now-self.last_progress > 5.0:
                 return self.fail('no_insertion_progress')
-            return min(self.c.max_speed,max(0.004,0.7*remaining)),max(-0.04,min(0.04,1.5*yaw_error))
+            return min(self.c.max_speed,max(0.004,max(.7, self.c.max_speed/.10)*remaining)),max(-0.04,min(0.04,1.5*yaw_error))
         if vision_age > self.c.input_timeout:
             if observation is None and now-self.start_time < self.c.acquisition_timeout:
                 self.reason = 'waiting_for_initial_valid_marker'
@@ -379,7 +379,9 @@ class Docking:
                 and abs(line_error) <= self.c.lateral_tolerance
                 and abs(ey) <= self.c.lateral_tolerance
                 and gap > self.c.handover_gap + .015):
-            linear = min(.015, self.c.max_speed, .6*(gap-self.c.handover_gap))
+            cruise = min(.045, .6*self.c.max_speed)
+            gain = cruise/.10 if self.c.max_speed > .025 else .6
+            linear = min(cruise, gain*(gap-self.c.handover_gap))
             self.turn_first = False
             self.last_angular, self.last_command_time = 0.0, now
             self.telemetry.update(command_v=linear, command_w=0.0, turn_first=False)
@@ -390,7 +392,7 @@ class Docking:
         remaining = gap-self.c.handover_gap
         if abs(remaining) <= 0.015:
             return self.controlled(now, 0.0, yaw, yaw_rate)
-        linear = math.copysign(min(self.c.max_speed,max(0.004,0.6*abs(remaining))),remaining)
+        linear = math.copysign(min(.025, self.c.max_speed, max(.004, .6*abs(remaining))), remaining)
         if self.turn_first:linear = 0.0
         return self.controlled(now,linear,heading,yaw_rate)
 

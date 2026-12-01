@@ -11,7 +11,8 @@ from geometry_msgs.msg import TwistStamped
 from std_msgs.msg import Bool, String
 from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformListener
-from .tracking import command, ArrivalGate
+from .tracking import (command, ArrivalGate, PLACEMENT_LATERAL_LIMIT,
+                       B_APPROACH_TOPIC)
 from .ros_utils import in_frame, odom_pose, yaw
 
 
@@ -41,16 +42,19 @@ class FollowerNode(Node):
         survey_topic = self.p('survey_path_topic')
         self.marker_hint_until = 0.0
         self.goal_alignment_sample = None
+        self.odom_turn = None
         if survey_topic:
             self.create_subscription(Bool, '/survey/b_lidar_hint', self.marker_hint_cb, 10)
             self.create_subscription(Path, survey_topic, self.survey_path_cb, durable)
         reverse_topic = self.p('reverse_path_topic')
         if reverse_topic:
             self.create_subscription(Path, reverse_topic, self.reverse_path_cb, durable)
+            self.create_subscription(Path, B_APPROACH_TOPIC, self.b_approach_path_cb, durable)
         placement_topic = self.p('placement_path_topic')
         if placement_topic:
             self.create_subscription(Path, placement_topic, self.placement_path_cb, durable)
         self.following_survey = self.reversing = self.placing = False
+        self.b_approach = False
         self.create_subscription(Odometry,self.p('odom_topic'),self.odom_cb,qos_profile_sensor_data)
         self.pub=self.create_publisher(TwistStamped,self.p('cmd_topic'),10)
         self.status_pub=self.create_publisher(String,'/mdp/follower_status',durable)
@@ -115,8 +119,10 @@ class FollowerNode(Node):
                 self.set_parameters([Parameter('enabled',value=True)])
                 self.path=None;self.path_time=0.0;self.signature=None;self.index=0
                 self.reversing = self.following_survey = self.placing = False
+                self.b_approach = False
                 self.goal_captured=False;self.goal_signature=None
                 self.goal_alignment_sample = None
+                self.odom_turn = None
                 self.arrival_gate.reset()
                 self.owns_control=True
                 self.publish_status('waiting_for_path')
@@ -137,11 +143,14 @@ class FollowerNode(Node):
     def placement_path_cb(self, msg):
         self.path_cb(msg, placement=True)
 
-    def path_cb(self, msg, survey=False, reverse=False, placement=False):
-        mode = (survey, reverse, placement)
-        if not msg.poses and (self.following_survey, self.reversing, self.placing) != mode:
+    def b_approach_path_cb(self, msg):
+        self.path_cb(msg, b_approach=True)
+
+    def path_cb(self, msg, survey=False, reverse=False, placement=False, b_approach=False):
+        mode = (survey, reverse, placement, b_approach)
+        if not msg.poses and (self.following_survey, self.reversing, self.placing, self.b_approach) != mode:
             return
-        self.following_survey, self.reversing, self.placing = mode
+        self.following_survey, self.reversing, self.placing, self.b_approach = mode
         points=[(p.pose.position.x,p.pose.position.y) for p in msg.poses]
         final_yaw=None
         if points:
@@ -156,6 +165,7 @@ class FollowerNode(Node):
             if goal_signature!=self.goal_signature:
                 self.goal_captured=False
                 self.goal_alignment_sample = None
+                self.odom_turn = None
                 self.goal_signature=goal_signature
         if any(not math.isfinite(v) for point in points for v in point):
             self.path=None;self.arrival_gate.reset();return
@@ -196,6 +206,30 @@ class FollowerNode(Node):
         p = self.pose.pose.position
         return (x, y), (p.x, p.y)
 
+    def finish_goal_turn(self, error, tolerance):
+        if abs(error) > tolerance:
+            self.arrival_gate.reset()
+            limit = self.p('max_angular')
+            if self.task_state == 'TRANSPORT_REQUESTED' and not self.following_survey:
+                limit = min(limit, .20)
+            self.send(0., max(-limit, min(limit, 1.8*error)), 'aligning_goal')
+            return
+        self.arrival_gate.begin(self.motion_sequence)
+        self.send(status='arrival_stopping')
+        if self.arrival_gate.observe(self.motion_sequence, self.motion_time, *self.motion):
+            self.release_control('docking_ready')
+
+    def turn_in_odometry(self):
+        frame, start_x, start_y, target_yaw = self.odom_turn
+        pose = self.pose.pose
+        x, y, heading = pose.position.x, pose.position.y, yaw(pose.orientation)
+        if (frame != self.pose.header.frame_id or not all(map(math.isfinite, (x, y, heading)))
+                or math.hypot(x-start_x, y-start_y) > self.p('goal_position_tolerance')):
+            self.release_control('delivery_turn_odometry_drift')
+            return
+        error = math.atan2(math.sin(target_yaw-heading), math.cos(target_yaw-heading))
+        self.finish_goal_turn(error, min(self.p('goal_yaw_tolerance'), .04))
+
     def tick(self):
         if not self.owns_control:
             return
@@ -212,6 +246,12 @@ class FollowerNode(Node):
         if (now-self.path_time > self.p('path_timeout') or self.pose is None
                 or now-self.pose_time > pose_timeout or not -.05 <= pose_age <= pose_timeout):
             self.arrival_gate.reset();self.send(status='stale_input');return
+        if self.b_approach and self.goal_captured:
+            self.finish_goal_turn(0., 0.)
+            return
+        if self.odom_turn is not None:
+            self.turn_in_odometry()
+            return
         try:
             pose=in_frame(self.buffer,self.pose,self.path.header.frame_id).pose
         except Exception:
@@ -247,16 +287,41 @@ class FollowerNode(Node):
                     f'tolerance={goal_tolerance:.3f}m, map displacement={delta[0]}, '
                     f'odometry displacement={delta[1]}')
             self.goal_alignment_sample = None
+            self.odom_turn = None
             self.goal_captured = False
         speed_limit = self.p('survey_max_speed' if self.following_survey else 'max_speed')
         if (self.following_survey and self.task_state == 'TRANSPORT_REQUESTED'
                 and now < self.marker_hint_until):
             speed_limit = min(speed_limit, .12)
-        if not self.following_survey and not self.reversing and position_error <= .50:
+        delivery_travel = (self.p('reverse_path_topic')
+                           and not (self.following_survey or self.reversing or self.placing))
+        returning_home = delivery_travel and self.task_state == 'LOWERED_WAITING_WITHDRAWAL'
+        approaching_dropoff = delivery_travel and self.task_state == 'TRANSPORT_REQUESTED'
+        if approaching_dropoff or returning_home:
+            multiplier = 3. if returning_home else 2.
+            speed_limit *= multiplier * min(1., position_error / .50)
+        elif not self.following_survey and not self.reversing and position_error <= .50:
             if self.task_state == 'TRANSPORT_REQUESTED':
                 speed_limit = min(speed_limit, .08, .4 * position_error)
             else:
                 speed_limit = min(speed_limit, .20)
+        if self.placing:
+            target_yaw = yaw(self.path.poses[-1].pose.orientation)
+            c, s = math.cos(target_yaw), math.sin(target_yaw)
+            dx, dy = final.x-x, final.y-y
+            remaining = c*dx+s*dy
+            lateral = -s*dx+c*dy
+            error = math.atan2(math.sin(target_yaw-heading), math.cos(target_yaw-heading))
+            if abs(lateral) > PLACEMENT_LATERAL_LIMIT or remaining < -goal_tolerance:
+                self.release_control('placement_line_lost')
+                return
+            self.goal_captured = remaining <= goal_tolerance
+            if not self.goal_captured:
+                self.arrival_gate.reset()
+                angular = max(-.20, min(.20, 1.8*error))
+                linear = min(speed_limit, .8*remaining) if abs(error) <= .04 else 0.
+                self.send(linear, angular, 'tracking')
+                return
         if not self.goal_captured:
             if self.index>=len(self.path.poses):
                 self.index=len(self.path.poses)-1
@@ -273,21 +338,22 @@ class FollowerNode(Node):
                 self.index+=1
             self.goal_captured=True
             self.goal_alignment_sample = self.alignment_motion_sample(x, y)
+        if self.b_approach:
+            self.finish_goal_turn(0., 0.)
+            return
         target_yaw=yaw(self.path.poses[-1].pose.orientation)
         error=math.atan2(math.sin(target_yaw-heading),math.cos(target_yaw-heading))
         yaw_tolerance = self.p('goal_yaw_tolerance')
         if self.p('reverse_path_topic') and not self.following_survey and self.task_state == 'TRANSPORT_REQUESTED':
             yaw_tolerance = min(yaw_tolerance, .04)
-        if abs(error)>yaw_tolerance:
-            self.arrival_gate.reset()
-            limit=self.p('max_angular')
-            if self.task_state == 'TRANSPORT_REQUESTED' and not self.following_survey:
-                limit = min(limit, .20)
-            self.send(0.0,max(-limit,min(limit,1.8*error)),'aligning_goal');return
-        self.arrival_gate.begin(self.motion_sequence)
-        self.send(status='arrival_stopping')
-        if self.arrival_gate.observe(self.motion_sequence,self.motion_time,*self.motion):
-            self.release_control('docking_ready')
+        if approaching_dropoff or returning_home:
+            odom = self.pose.pose
+            self.odom_turn = (self.pose.header.frame_id, odom.position.x, odom.position.y,
+                              yaw(odom.orientation)+error)
+            self.get_logger().info('Delivery point captured in map; finishing turn in odom')
+            self.turn_in_odometry()
+            return
+        self.finish_goal_turn(error, yaw_tolerance)
 
     def stop_for_shutdown(self):
         if self.owns_control:

@@ -48,6 +48,7 @@ def generate_launch_description():
         Node(package='group17_forklift',executable='alignment_test.py',name='visual_docking',output='screen',
              parameters=[{'use_sim_time':p('use_sim_time'),'require_navigation_release':p('require_navigation_release'),
                           'insertion_depth':p('insertion_depth'),'range_uncertainty':p('range_uncertainty'),
+                          'max_speed':0.075,
                           'odom_topic':p('odom_topic'),'odom_frame':p('odom_frame'),
                           'require_fusion_health':p('require_fusion_health'),
                           'fusion_wall_timeout':p('fusion_wall_timeout')}]),
