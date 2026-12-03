@@ -1,5 +1,6 @@
 """Run frontier observations before releasing the pickup interlock."""
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from functools import partial
 import json
 import math
@@ -22,17 +23,17 @@ from std_msgs.msg import Bool, String
 from std_srvs.srv import SetBool
 
 from .astar import AStarPlanner
-from .tracking import PLACEMENT_LATERAL_LIMIT, B_APPROACH_TOPIC
+from .tracking import PLACEMENT_LATERAL_LIMIT, B_APPROACH_TOPIC, straight_run_waypoints
 from .core import Config
 from .exploration import CoverageSession, select_exploration_goal
 from .exploration_node import ExplorationNode
-from .map_adapter import prepare_grid
+from .map_adapter import LIVE_PLANNING_MAX_RESOLUTION, prepare_grid
 from .ros_utils import yaw
-from .spatial_review import sweep_clearance, rectangle, polygon_at, convex_hull
+from .b_region import camera_view_cells, covered_dead_end, enclosed_region, record_visible_cells, region_cell_key, still_enclosed, travel_cell
+from .spatial_review import sweep_clearance, rectangle, polygon_at, convex_hull, point_segment_distance, recheck_circular_route, same_route_cells
 from .geometry import compose, inverse, transport_targets
 
 
-B_OBSERVATION_LIMIT = 50
 PLACEMENT_HEADING_LIMIT = .04
 
 
@@ -43,6 +44,9 @@ class StartupMapping(ExplorationNode):
         self.declare_parameter('survey_output', '')
         self.declare_parameter('loaded_radius', 1.23)
         self.declare_parameter('auto_pickup', False)
+        self.declare_parameter('allow_unknown_b_search', False)
+        self.declare_parameter('b_frontier_first', False)
+        self.declare_parameter('b_observation_limit', 50)
         self.targets = self.parse_targets(self.p('survey_targets_json'))
         self.add_on_set_parameters_callback(self.validate_parameters)
         if not self.p('survey_output') or not math.isfinite(self.p('loaded_radius')) or self.p('loaded_radius') < 1.23:
@@ -64,7 +68,14 @@ class StartupMapping(ExplorationNode):
         self.b_search_anchor = None
         self.b_view_route = None
         self.b_view_future = None
+        self.b_route_retry_at = 0.0
+        self.b_straight_retry_at = 0.0
+        self.b_no_route_since = None
+        self.b_no_route_attempts = 0
         self.b_view_worker = ThreadPoolExecutor(max_workers=1)
+        self.route_check_worker = ThreadPoolExecutor(max_workers=1)
+        self.route_check_future = None
+        self.route_check_result = None
         self.b_view_request = None
         self.b_first_stamp = 0
         self.b_sighting_stops = set()
@@ -77,6 +88,18 @@ class StartupMapping(ExplorationNode):
         self.b_candidate_pose = None
         self.b_candidate_face_id = None
         self.b_visited = []
+        self.b_travelled_cells = set()
+        self.b_camera_status = {}
+        self.b_lidar_status = (False, -math.inf)
+        self.b_viewed_cells = set()
+        self.b_camera_coverage = set()
+        self.b_searched_regions = {}
+        self.b_region_map_key = None
+        self.b_region = None
+        self.b_region_check_at = 0.0
+        self.b_region_sequence = 0
+        if self.p('allow_unknown_b_search'):
+            self.create_subscription(Bool, '/survey/b_lidar_hint', self.observe_b_lidar_hint, 10)
         self.b_search = 'waiting_for_lift'
         self.b_steps = 0
         self.b_reason = ''
@@ -114,6 +137,9 @@ class StartupMapping(ExplorationNode):
         self.dropoff_marker_half_width = marker['half_width_m']
         self.b_face_yaws = {face['id']: face['yaw_rad'] for face in marker['faces']}
         for face_id in self.b_face_yaws:
+            if self.p('allow_unknown_b_search'):
+                self.create_subscription(String, f'/survey/b/face_{face_id}/status',
+                                         partial(self.observe_b_camera_status, face_id), 10)
             self.create_subscription(PoseStamped, f'/survey/b/face_{face_id}/map',
                                      partial(self.observe_b_candidate, face_id), 10)
             self.create_subscription(PoseStamped, f'/survey/b/face_{face_id}/confirmed_map',
@@ -253,6 +279,13 @@ class StartupMapping(ExplorationNode):
                 samples = self.b_stopped_observations.setdefault(face_id, [])
                 samples.append((stamp, msg.pose))
                 del samples[:-12]
+            position = msg.pose.position
+            key = region_cell_key((position.x, position.y))
+            for region_id, (cells, _) in list(self.b_searched_regions.items()):
+                if key in cells:
+                    del self.b_searched_regions[region_id]
+                    self.b_viewed_cells.difference_update(cells)
+                    self.get_logger().info(f'B search: new sighting reopened region {region_id}')
             if stamp > self.b_first_stamp:
                 self.b_first_stamp = stamp
                 self.b_candidate_pose = msg.pose.position
@@ -284,35 +317,222 @@ class StartupMapping(ExplorationNode):
         else:
             self.b_search = 'release_service_unavailable'
 
+    def b_search_clearance(self, pose, waypoints, radius):
+        return sweep_clearance(
+            self.grid, [pose, *waypoints], [(0., 0.)], radius,
+            ignore_unknown=self.p('allow_unknown_b_search'), contacts_only=True)
+
+    def moving_route_clearance(self, mode, pose, poses, radius, ignore_unknown=False):
+        """Refresh a rolling route check without blocking ROS pose callbacks."""
+        route = tuple(poses)
+        key = (mode, self.map_key, route, radius, ignore_unknown)
+        if self.route_check_future is not None:
+            future, request_key, checked_grid, requested_at = self.route_check_future
+            if future.done():
+                self.route_check_future = None
+                try:
+                    start, check = future.result()
+                except Exception as error:
+                    self.get_logger().warning(f'Route clearance check failed: {error}')
+                else:
+                    self.route_check_result = request_key, start, requested_at, check, checked_grid
+
+        usable = previous = None
+        if self.route_check_result is not None:
+            checked_key, start, requested_at, check, checked_grid = self.route_check_result
+            if checked_key == key and not check['clear'] and math.dist(start[:2], pose[:2]) <= .08:
+                return check
+            same_route = checked_key[0] == mode and checked_key[2:] == key[2:]
+            if check['clear'] and same_route:
+                points = (start, *route)
+                if any(point_segment_distance(pose[:2], a[:2], b[:2]) <= .08
+                       for a, b in zip(points, points[1:])):
+                    previous = checked_grid, start, check
+                    if checked_key == key:
+                        return check
+                    if ignore_unknown and same_route_cells(
+                            checked_grid, self.grid, points, radius+.08, ignore_unknown=True):
+                        self.route_check_result = key, start, time.monotonic(), check, self.grid
+                        return check
+                    if time.monotonic()-requested_at <= .75:
+                        usable = check
+
+        if self.route_check_future is None:
+            future = self.route_check_worker.submit(
+                recheck_circular_route, self.grid, pose, route, radius+.08,
+                ignore_unknown, previous)
+            self.route_check_future = future, key, self.grid, time.monotonic()
+        if usable is None:
+            publisher = self.survey_path if mode == 'b_search' else self.follow_path
+            publisher.publish(NavigationPath())
+        return usable
+
+    def observe_b_camera_status(self, face_id, msg):
+        self.b_camera_status[face_id] = msg.data, time.monotonic()
+
+    def observe_b_lidar_hint(self, msg):
+        self.b_lidar_status = msg.data, time.monotonic()
+
+    def queue_b_frontier(self, pose, radius, *, preselected=False):
+        board = self.b_search_anchor[1] if self.b_search_anchor is not None else None
+        self.b_view_request = self.b_search_anchor, pose[:2], preselected
+        self.b_view_future = self.b_view_worker.submit(
+            self.route_to_b_frontier, self.grid, pose, radius, self.config,
+            board, tuple(self.b_visited),
+            frozenset().union(*(cells for cells, _ in self.b_searched_regions.values())),
+            self.p('allow_unknown_b_search'))
+
+    def update_b_searched_regions(self, pose, now):
+        if not self.p('allow_unknown_b_search') or now < self.b_region_check_at:
+            return
+        self.b_region_check_at = now + 1.0
+        if self.b_region_map_key != self.map_key:
+            self.b_region_map_key = self.map_key
+            self.b_region = None
+            for region_id, (_, walls) in list(self.b_searched_regions.items()):
+                if not still_enclosed(self.grid, walls):
+                    del self.b_searched_regions[region_id]
+                    self.b_viewed_cells.clear()
+                    self.get_logger().info(f'B search: reopened region {region_id}')
+        hint, at = self.b_lidar_status
+        if hint or now-at > .75 or any(
+                self.b_camera_status.get(face, ('', -math.inf))[0] != 'marker_not_uniquely_visible'
+                or now-self.b_camera_status[face][1] > .75 for face in self.b_face_yaws):
+            return
+        try:
+            camera = self.buffer.lookup_transform('map', 'camera1_optical_frame', Time()).transform
+        except TransformException:
+            return
+        q = camera.rotation
+        heading = math.atan2(2*(q.y*q.z-q.w*q.x), 2*(q.x*q.z+q.w*q.y))
+        self.b_camera_coverage.update(camera_view_cells(
+            self.grid, (camera.translation.x, camera.translation.y), heading))
+        try:
+            cell = self.grid.world_to_cell(*pose[:2])
+        except ValueError:
+            return
+        if self.b_region is None or cell not in self.b_region[0]:
+            self.b_region = enclosed_region(self.grid, cell)
+        if self.b_region is None:
+            return
+        interior, boundary = self.b_region
+        centers = {region_cell_key(self.grid.cell_to_world(c)): self.grid.cell_to_world(c)
+                   for c in interior}
+        if any(centers.keys() == cells for cells, _ in self.b_searched_regions.values()):
+            return
+        record_visible_cells(self.grid, camera, centers, self.b_viewed_cells)
+        if centers.keys() <= self.b_viewed_cells:
+            self.b_region_sequence += 1
+            self.b_searched_regions[self.b_region_sequence] = (
+                set(centers), tuple(self.grid.cell_to_world(c) for c in boundary))
+            self.get_logger().info(
+                f'B search: sealed region {self.b_region_sequence} searched ({len(centers)} cells)')
+
+    def b_view_heading(self, goal, heading):
+        if not self.p('allow_unknown_b_search') or not self.b_camera_coverage:
+            return heading
+        def gain(angle):
+            return len(camera_view_cells(self.grid, goal, angle) - self.b_camera_coverage)
+        forward = gain(heading)
+        side = max((heading+math.pi/2, heading-math.pi/2), key=gain)
+        return side if gain(side) >= max(12, forward+8) else heading
+
+    def b_viewpoint_used(self, x, y):
+        return (any(region_cell_key((x, y)) in cells for cells, _ in self.b_searched_regions.values())
+                or any(math.dist((x, y), point) < .45 for point in self.b_visited))
+
+    def skip_covered_dead_end(self, goal, heading):
+        if (not self.p('allow_unknown_b_search') or self.stamp_ok(self.b_first_stamp, 1.0)
+                or not covered_dead_end(self.grid, goal, heading, self.b_camera_coverage)):
+            return False
+        self.get_logger().info(
+            f'B search: skipping covered dead end at ({goal[0]:.2f}, {goal[1]:.2f})',
+            throttle_duration_sec=2.0)
+        return True
+
     def next_b_viewpoint(self, pose, radius):
         x, y, heading = pose
         candidate = self.b_candidate_pose
         aim = heading if candidate is None else math.atan2(candidate.y-y, candidate.x-x)
-        for distance in (1.0, .60):
-            for offset in (0., .55, -.55, 1.1, -1.1, math.pi/2, -math.pi/2):
-                direction = aim + offset
-                gx, gy = x+distance*math.cos(direction), y+distance*math.sin(direction)
-                if any(math.dist((gx,gy), point) < .45 for point in self.b_visited):
-                    continue
-                look = direction if candidate is None else math.atan2(candidate.y-gy, candidate.x-gx)
-                goal = (gx, gy, look)
-                if sweep_clearance(self.grid, [pose, goal], [(0.,0.)], radius)['clear']:
-                    return goal
+        long_straight = self.p('allow_unknown_b_search') and not self.p('b_frontier_first')
+        distances = (12., 8., 5., 1., .60) if self.p('allow_unknown_b_search') else (1., .60)
+        offsets = (.55, -.55, 1.1, -1.1, math.pi/2, -math.pi/2)
+        choices = [(d, o) for d in distances for o in (0., *offsets)]
+        if long_straight:
+            choices = [(d, 0.) for d in distances[:3]]
+            choices.extend((d, o) for d in distances[:3] for o in offsets)
+            choices.extend((d, o) for d in distances[3:] for o in (0., *offsets))
+        for distance, offset in choices:
+            direction = aim + offset
+            gx, gy = x+distance*math.cos(direction), y+distance*math.sin(direction)
+            if self.b_viewpoint_used(gx, gy) or self.skip_covered_dead_end((gx, gy), direction):
+                continue
+            look = direction
+            if candidate is not None:
+                look = math.atan2(candidate.y-gy, candidate.x-gx)
+            elif not long_straight:
+                look = self.b_view_heading((gx, gy), direction)
+            goal = (gx, gy, look)
+            if (long_straight and not self.stamp_ok(self.b_first_stamp, 1.0)
+                    and not self.has_unsearched_stretch(pose, goal)):
+                continue
+            planning_radius = radius + .08 if long_straight else radius
+            if self.b_search_clearance(pose, [goal], planning_radius)['clear']:
+                return goal
         return None
 
+    def has_unsearched_stretch(self, start, goal):
+        steps = math.ceil(math.dist(start[:2], goal[:2]))
+        sample = [travel_cell(tuple(a+(b-a)*i/steps for a,b in zip(start[:2], goal[:2])))
+                  for i in range(1, steps+1)]
+        return bool(sample) and sum(cell not in self.b_travelled_cells for cell in sample)*2 >= len(sample)
+
+    def extend_b_straight(self, pose, radius, now):
+        if now < self.b_straight_retry_at:
+            return
+        x, y, heading = self.b_turn_pose
+        c, s = math.cos(heading), math.sin(heading)
+        dx, dy = x-pose[0], y-pose[1]
+        if not .25 <= c*dx+s*dy <= 6.0 or abs(-s*dx+c*dy) > .08:
+            return
+        if abs(math.remainder(pose[2]-heading, 2*math.pi)) > .15:
+            return
+        self.b_straight_retry_at = now + 1.0
+        for length in (12., 8., 5., 2.):
+            next_goal = (x+length*c, y+length*s, heading)
+            if (self.b_viewpoint_used(*next_goal[:2])
+                    or self.skip_covered_dead_end(next_goal[:2], heading)
+                    or not self.has_unsearched_stretch(self.b_turn_pose, next_goal)):
+                continue
+            check = self.b_search_clearance(pose, [next_goal], radius+.08)
+            if check['clear']:
+                key = ('b_search', self.map_key, (next_goal,), radius, True)
+                self.route_check_result = key, pose, time.monotonic(), check, self.grid
+                self.b_steps += 1
+                self.b_visited.append(next_goal[:2])
+                self.b_turn_pose = next_goal
+                self.b_route_deadline_ns = self.get_clock().now().nanoseconds + 60_000_000_000
+                return
+
     @staticmethod
-    def route_to_b_frontier(source, pose, radius, config, board, visited):
-        x, y, _ = board
-        # Prefer frontiers near B. If a wall hides the entire neighborhood,
-        # use a reachable frontier outside it to discover the way around.
-        for focus in ((x-4., y-4., x+4., y+4.), None):
+    def route_to_b_frontier(source, pose, radius, config, board, visited, searched, broad_scan=False):
+        broad_scan = broad_scan and board is None
+        if broad_scan:
+            config = replace(config, minimum_travel=2.0, minimum_gain_area=.08, exclusion_radius=1.0)
+        focus_areas = (None,)
+        if board is not None:
+            x, y, _ = board
+            focus_areas = ((x-4., y-4., x+4., y+4.), None)
+        for focus in focus_areas:
             report = select_exploration_goal(
                 source, pose, radius, config, algorithm='astar',
-                excluded=visited, focus_bounds=focus)
+                excluded=visited, focus_bounds=focus,
+                exclude_goal=lambda point: region_cell_key(point) in searched,
+                travel_cost_weight=.25 if broad_scan else 1.0, coarse_frontiers=broad_scan)
             if report['status'] == 'success':
                 goal = report['selected_pose']
                 route = [(*point, goal[2]) for point in report['path_map'][1:-1]] + [goal]
-                return route, focus is not None, report['predicted_boundary_area_m2']
+                return straight_run_waypoints(pose, route), focus is not None, report['predicted_boundary_area_m2']
         return None
 
     def b_retry_clearance_samples(self, face):
@@ -353,7 +573,8 @@ class StartupMapping(ExplorationNode):
             return
         now = time.monotonic()
         status = self.pickup_status
-        lifted = (now-self.pickup_status_at <= 1.5 and bool(status.get('run_id'))
+        # Transport uses the last confirmed state for this run until it changes.
+        lifted = (bool(status.get('run_id'))
                   and status.get('state') == 'TRANSPORT_REQUESTED'
                   and status.get('inserted') is True and status.get('lifted') is True)
         self.b_report.publish(String(data=json.dumps(dict(
@@ -462,6 +683,9 @@ class StartupMapping(ExplorationNode):
             if self.b_search in ('acquiring', 'turning'):
                 self.stop_b_search('between_turns', str(error))
             return
+        self.update_b_searched_regions(pose, now)
+        if self.p('allow_unknown_b_search'):
+            self.b_travelled_cells.add(travel_cell(pose[:2]))
         radius = self.p('loaded_radius') + .12
         if self.carried_pose is not None:
             pallet = polygon_at(rectangle(-.30,-.40,.60,.80), self.carried_pose)
@@ -492,18 +716,46 @@ class StartupMapping(ExplorationNode):
             if route:
                 while len(route) > 1 and math.dist(pose[:2], route[0][:2]) <= .08:
                     route.pop(0)
-            if not sweep_clearance(self.grid, [pose, *(route or [self.b_turn_pose])],
-                                   [(0.,0.)], radius)['clear']:
-                self.stop_b_search('between_turns', 'observation_route_blocked')
+            clearance = self.moving_route_clearance(
+                'b_search', pose, route or [self.b_turn_pose], radius,
+                self.p('allow_unknown_b_search'))
+            if clearance is None:
                 return
-            if (not route and len(self.b_visited) < B_OBSERVATION_LIMIT
-                    and math.dist(pose[:2], self.b_turn_pose[:2]) <= .30):
-                next_view = self.next_b_viewpoint(pose, radius)
-                if next_view is not None:
-                    self.b_steps += 1
-                    self.b_visited.append(next_view[:2])
-                    self.b_turn_pose = next_view
-                    self.b_route_deadline_ns = self.get_clock().now().nanoseconds + 30_000_000_000
+            if not clearance['clear']:
+                blockers = {}
+                for contact in clearance['blocked_cells']:
+                    category = contact['category']
+                    cell = tuple(contact['cell'])
+                    point = self.grid.cell_to_world(cell)
+                    distance = math.dist(pose[:2], point)
+                    detail = blockers.setdefault(category, {'count': 0, 'nearest_m': math.inf})
+                    detail['count'] += 1
+                    if distance < detail['nearest_m']:
+                        detail.update(nearest_m=distance, cell=cell, position_map=point)
+                if clearance['outside_map']:
+                    blockers['map_boundary'] = {
+                        'clearance_m': clearance['clearance_lower_bounds_m']['boundary']}
+                self.stop_b_search('between_turns', 'observation_route_blocked')
+                self.get_logger().warning(
+                    f'Observation route blockers (nearest to vehicle, radius={radius:.3f}m): {blockers}')
+                return
+            if (self.p('b_frontier_first') and self.b_view_future is None
+                    and len(self.b_visited) < self.p('b_observation_limit')
+                    and (not route or len(route) == 1)
+                    and .12 <= math.dist(pose[:2], self.b_turn_pose[:2]) <= 2.0):
+                self.queue_b_frontier(self.b_turn_pose, radius, preselected=True)
+                self.get_logger().info('Preselecting the next B observation from the final route leg')
+            if not route and len(self.b_visited) < self.p('b_observation_limit'):
+                if self.p('allow_unknown_b_search') and not self.p('b_frontier_first'):
+                    self.extend_b_straight(pose, radius, now)
+                elif (not self.p('b_frontier_first')
+                      and math.dist(pose[:2], self.b_turn_pose[:2]) <= .30):
+                    next_view = self.next_b_viewpoint(pose, radius)
+                    if next_view is not None:
+                        self.b_steps += 1
+                        self.b_visited.append(next_view[:2])
+                        self.b_turn_pose = next_view
+                        self.b_route_deadline_ns = self.get_clock().now().nanoseconds + 30_000_000_000
             path = NavigationPath()
             path.header.frame_id = 'map'
             path.header.stamp = self.get_clock().now().to_msg()
@@ -516,23 +768,21 @@ class StartupMapping(ExplorationNode):
                 path.poses.append(target)
             self.survey_path.publish(path)
             return
-        if len(self.b_visited) >= B_OBSERVATION_LIMIT:
+        if len(self.b_visited) >= self.p('b_observation_limit'):
             self.stop_b_search('B_NOT_FOUND', 'observation_limit_reached')
         elif self.control.service_is_ready():
             self.b_view_route = None
-            if self.b_search_anchor is None:
+            goal = None
+            if (not self.p('b_frontier_first') and self.b_search_anchor is None
+                    and self.b_view_future is None
+                    and now >= self.b_route_retry_at):
                 goal = self.next_b_viewpoint(pose, radius)
-                if goal is None:
-                    self.stop_b_search('B_NOT_FOUND', 'no_clear_loaded_route_from_current_pose')
-                    return
-            else:
-                rejected, board = self.b_search_anchor
+            if goal is None:
                 if self.b_view_future is None:
-                    self.b_view_request = self.b_search_anchor, pose[:2]
-                    self.b_view_future = self.b_view_worker.submit(
-                        self.route_to_b_frontier, self.grid, pose, radius, self.config,
-                        board, tuple(self.b_visited))
-                    self.get_logger().info(f'B face {rejected} rejected; planning reachable frontiers')
+                    if now < self.b_route_retry_at:
+                        return
+                    self.queue_b_frontier(pose, radius)
+                    self.get_logger().info('Searching for a reachable B observation route')
                     return
                 if not self.b_view_future.done():
                     return
@@ -543,17 +793,48 @@ class StartupMapping(ExplorationNode):
                     result = None
                 finally:
                     self.b_view_future = None
-                anchor, start = self.b_view_request
+                anchor, start, preselected = self.b_view_request
                 if anchor != self.b_search_anchor or math.dist(start, pose[:2]) > .15:
                     return
-                if result is None:
-                    self.stop_b_search('B_NOT_FOUND', 'no_safe_observation_route_around_b')
+                if result is not None:
+                    waypoints, near_b, gain = result
+                    if not self.b_search_clearance(pose, waypoints, radius)['clear']:
+                        result = None
+                if result is None and preselected:
                     return
-                self.b_view_route, near_b, gain = result
-                goal = self.b_view_route[-1]
-                self.get_logger().info(
-                    f'Exploring {"near B" if near_b else "an alternate access frontier"}; '
-                    f'predicted new boundary area={gain:.3f}m²')
+                if result is None and self.p('b_frontier_first') and anchor is None:
+                    goal = self.next_b_viewpoint(pose, radius)
+                    if goal is not None:
+                        self.get_logger().info('No reachable frontier; using a direct B observation point')
+                if result is None and goal is None:
+                    if self.b_no_route_since is None:
+                        self.b_no_route_since = now
+                    self.b_no_route_attempts += 1
+                    if self.b_no_route_attempts >= 3 and now-self.b_no_route_since >= 30.0:
+                        self.stop_b_search('B_NOT_FOUND', 'b_observation_routes_exhausted')
+                    else:
+                        self.b_search = 'between_turns'
+                        self.b_reason = 'waiting_to_retry_b_observation_route'
+                        self.b_route_retry_at = now + 3.0
+                        self.get_logger().warning('No clear B observation route; waiting for new scans and retrying')
+                    return
+                if result is not None:
+                    goal = waypoints[-1]
+                    if self.b_search_anchor is None:
+                        heading = goal[2]
+                        if self.p('b_frontier_first'):
+                            previous = waypoints[-2] if len(waypoints) > 1 else pose
+                            heading = math.atan2(goal[1]-previous[1], goal[0]-previous[0])
+                        goal = (*goal[:2], self.b_view_heading(goal[:2], heading))
+                        waypoints[-1] = goal
+                    self.b_view_route = waypoints
+                    self.get_logger().info(
+                        f'Exploring {"near B" if near_b else "a reachable frontier"}; '
+                        f'predicted new boundary area={gain:.3f}m²')
+            self.b_route_retry_at = 0.0
+            self.b_no_route_since = None
+            self.b_no_route_attempts = 0
+            self.b_reason = ''
             self.b_visited.append(goal[:2])
             self.b_turn_pose = goal
             self.b_future = self.control.call_async(SetBool.Request(data=True))
@@ -588,14 +869,14 @@ class StartupMapping(ExplorationNode):
         self.b_reason = reason
         self.report_transport('FAILED', reason)
 
-    def acquire_delivery(self, leg, now):
+    def acquire_delivery(self, leg):
         if not self.control.service_is_ready():
             self.fail_delivery('follower_service_unavailable')
             return
         self.delivery_leg = leg
         self.get_logger().info(f'B face {self.b_face_id}: starting {leg}')
         self.delivery_future = self.control.call_async(SetBool.Request(data=True))
-        self.delivery_deadline = now + 5
+        self.delivery_deadline = time.monotonic() + 5
         self.delivery_state = 'acquiring'
 
     def observe_verification_entry(self, msg):
@@ -669,16 +950,25 @@ class StartupMapping(ExplorationNode):
         radius = max(math.hypot(*point) for point in hull) + allowance
         if self.return_with_load:
             radius = max(radius, self.p('loaded_radius'))
-        if sweep_clearance(self.grid, [current, goal], [(0., 0.)], radius)['clear']:
+        ignore_unknown = self.p('allow_unknown_b_search')
+        planning_radius = radius + .08 if ignore_unknown else radius
+        def clear(poses):
+            return sweep_clearance(
+                self.grid, [current, *poses], [(0., 0.)], planning_radius,
+                ignore_unknown=ignore_unknown, contacts_only=True)['clear']
+        if clear([goal]):
             return [goal], radius
-        grid, _ = prepare_grid(self.grid)
+        grid, _ = prepare_grid(
+            self.grid, occupied_threshold=1 if ignore_unknown else 65,
+            allow_unknown=ignore_unknown, max_resolution=LIVE_PLANNING_MAX_RESOLUTION)
         start = grid.world_to_cell(*current[:2])
         finish = grid.world_to_cell(*goal[:2])
-        result = AStarPlanner(grid, Config(robot_radius=radius)).plan(start, finish)
+        result = AStarPlanner(grid, Config(robot_radius=planning_radius)).plan(start, finish)
         if result.status != 'success':
             return None
-        poses = [(*xy, goal[2]) for xy in result.waypoints[1:-1]] + [goal]
-        if not sweep_clearance(self.grid, [current, *poses], [(0., 0.)], radius)['clear']:
+        poses = straight_run_waypoints(
+            current, [(*xy, goal[2]) for xy in result.waypoints[1:-1]] + [goal])
+        if not clear(poses):
             return None
         return poses, radius
 
@@ -687,7 +977,7 @@ class StartupMapping(ExplorationNode):
         if state in ('complete', 'failed'):
             return
         if self.delivery_run is not None and (self.delivery_run != run_id
-                or now-self.pickup_status_at > 1.5 or self.pickup_status.get('state') == 'FAILED'):
+                or self.pickup_status.get('state') == 'FAILED'):
             self.fail_delivery('pickup_feedback_lost')
             return
         if state == 'planning':
@@ -733,7 +1023,7 @@ class StartupMapping(ExplorationNode):
                                               throttle_duration_sec=5.0)
                 self.last_delivery_key = key
                 if report['state'] != 'preview_clear':
-                    if len(self.b_visited) < B_OBSERVATION_LIMIT:
+                    if len(self.b_visited) < self.p('b_observation_limit'):
                         self.b_observation = self.b_face_id = None
                         self.b_search = 'between_turns'
                     else:
@@ -743,7 +1033,7 @@ class StartupMapping(ExplorationNode):
                 self.b_reason = ''
                 self.delivery_route = report
                 self.delivery_run = run_id
-                self.acquire_delivery('approach', now)
+                self.acquire_delivery('approach')
             except (ValueError, TransformException) as error:
                 self.get_logger().warning(f'Delivery inputs unavailable: {error}', throttle_duration_sec=5.0)
             return
@@ -763,7 +1053,7 @@ class StartupMapping(ExplorationNode):
                                           throttle_duration_sec=2.0)
                 return
             self.delivery_route['return_waypoints'], self.delivery_route['return_radius_m'] = route
-            self.acquire_delivery('return_home', now)
+            self.acquire_delivery('return_home')
             return
         if state == 'acquiring':
             if self.delivery_future.done():
@@ -779,7 +1069,7 @@ class StartupMapping(ExplorationNode):
             return
         if state == 'lowering':
             if self.pickup_status.get('state') == 'LOWERED_WAITING_WITHDRAWAL':
-                self.acquire_delivery('reverse', now)
+                self.acquire_delivery('reverse')
             else:
                 self.report_transport('ARRIVED_RELEASED')
             return
@@ -833,7 +1123,13 @@ class StartupMapping(ExplorationNode):
                 fraction = .50 / distance
                 checked_poses = [(current[0] + fraction*(poses[0][0]-current[0]),
                                   current[1] + fraction*(poses[0][1]-current[1]), poses[0][2])]
-        check = sweep_clearance(self.grid, [current, *checked_poses], hull, margin)
+        if leg == 'return_home':
+            check = self.moving_route_clearance(
+                leg, current, checked_poses, margin, self.p('allow_unknown_b_search'))
+            if check is None:
+                return
+        else:
+            check = sweep_clearance(self.grid, [current, *checked_poses], hull, margin)
         clear = (check['clear'] if leg in ('approach', 'alignment', 'correction', 'return_home')
                  else self.dropoff_sweep_clear(check, route['destination_map']))
         if not clear:
@@ -912,7 +1208,8 @@ class StartupMapping(ExplorationNode):
         pallet_hull = polygon_at(rectangle(-.30, -.40, .60, .80), cargo)
         loaded_hull = convex_hull(hull + list(pallet_hull))
         radius = max(self.p('loaded_radius'), max(math.hypot(*p) for p in loaded_hull)+allowance)
-        grid, factor = prepare_grid(self.grid)
+        grid, factor = prepare_grid(
+            self.grid, max_resolution=LIVE_PLANNING_MAX_RESOLUTION)
         planning_radius = max(1.30, radius)
         engine = AStarPlanner(grid, Config(robot_radius=planning_radius))
         start_cell = grid.world_to_cell(*current[:2])
@@ -1104,7 +1401,7 @@ class StartupMapping(ExplorationNode):
                     travel_heading = face_heading - math.copysign(math.pi/2, lateral)
                     self.delivery_route.update(line_corrections=attempts+1,
                                                alignment_pose=(line_x, line_y, travel_heading))
-                    self.acquire_delivery('correction', now)
+                    self.acquire_delivery('correction')
                     return
                 if leg != 'alignment' or abs(error) > PLACEMENT_HEADING_LIMIT:
                     attempts = self.delivery_route.get('face_turn_attempts', 0)
@@ -1113,9 +1410,9 @@ class StartupMapping(ExplorationNode):
                         return
                     self.delivery_route.update(face_turn_attempts=attempts+1,
                                                alignment_pose=(*current[:2], placement[2]))
-                    self.acquire_delivery('alignment', now)
+                    self.acquire_delivery('alignment')
                     return
-                self.acquire_delivery('placement', now)
+                self.acquire_delivery('placement')
             elif self.delivery_leg == 'placement':
                 self.placement_path.publish(NavigationPath())
                 try:
@@ -1181,7 +1478,8 @@ class StartupMapping(ExplorationNode):
         if not self.targets or self.frame != 'map' or self.coverage_key == self.map_key:
             return False
         self.coverage_key = self.map_key
-        grid, _ = prepare_grid(self.grid)
+        grid, _ = prepare_grid(
+            self.grid, max_resolution=LIVE_PLANNING_MAX_RESOLUTION)
         radius = self.p('loaded_radius') + grid.resolution / math.sqrt(2)
         engine = AStarPlanner(grid, Config(robot_radius=radius))
         try:
@@ -1391,6 +1689,7 @@ def main(args=None):
         pass
     finally:
         node.b_view_worker.shutdown(wait=False, cancel_futures=True)
+        node.route_check_worker.shutdown(wait=False, cancel_futures=True)
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

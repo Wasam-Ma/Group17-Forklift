@@ -3,9 +3,14 @@ import math
 from .core import GridMap
 
 
-def prepare_grid(grid, max_cells=2500, occupied_threshold=65, allow_unknown=False):
+LIVE_PLANNING_MAX_RESOLUTION = 0.25
+
+
+def prepare_grid(grid, max_cells=2500, occupied_threshold=65, allow_unknown=False,
+                 *, max_resolution=None):
     """Keep the origin; aggregate occupied before unknown before free.
 
+    If max_resolution is set, preserve that detail even above the cell budget.
     Partial edge blocks are occupied to prevent plans outside the source map.
     Unknown cells become obstacles unless allow_unknown is explicitly enabled.
     Known-space observation-goal exploration also keeps unknown cells blocked.
@@ -17,6 +22,9 @@ def prepare_grid(grid, max_cells=2500, occupied_threshold=65, allow_unknown=Fals
     factor = max(1, math.ceil(math.sqrt(grid.width * grid.height / max_cells)))
     while math.ceil(grid.width / factor) * math.ceil(grid.height / factor) > max_cells:
         factor += 1
+    if max_resolution is not None:
+        max_factor = max(1, math.floor(max_resolution / grid.resolution + 1e-6))
+        factor = min(factor, max_factor)
     rows = []
     for y in range(0, grid.height, factor):
         row = []

@@ -1,10 +1,16 @@
-"""Standard-library grid MDP for an autonomous forklift navigation layer."""
+"""Grid MDP for an autonomous forklift navigation layer."""
 
 from collections import deque
 from dataclasses import dataclass, field
 import math
 import random
 from typing import Dict, List, Optional, Tuple
+
+try:
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+except ImportError:
+    distance_transform_edt = None
 
 Cell = Tuple[int, int]
 # Directions are counterclockwise in a Cartesian grid with increasing y upward.
@@ -75,6 +81,28 @@ class GridMap:
             raise ValueError("Invalid flat map dimensions")
         return cls(tuple(data[y * width:(y + 1) * width] for y in range(height)), **kwargs)
 
+    def with_updated_occupancy(self, before: bytes, after: bytes):
+        """Reuse immutable rows when the map geometry stays unchanged."""
+        width = self.width
+        if len(before) != width*self.height or len(after) != len(before):
+            raise ValueError("Invalid flat map dimensions")
+        data = memoryview(after).cast('b')
+        rows = list(self.rows)
+        for y in range(self.height):
+            lo, hi = y*width, (y+1)*width
+            if before[lo:hi] != after[lo:hi]:
+                row = tuple(data[lo:hi])
+                if min(row) < -1 or max(row) > 100:
+                    raise ValueError("Occupancy must be integer -1 or 0..100")
+                rows[y] = row
+        # Geometry and unchanged rows were already validated by the original grid.
+        updated = object.__new__(type(self))
+        object.__setattr__(updated, "rows", tuple(rows))
+        object.__setattr__(updated, "resolution", self.resolution)
+        object.__setattr__(updated, "origin", self.origin)
+        object.__setattr__(updated, "origin_yaw", self.origin_yaw)
+        return updated
+
     @property
     def width(self):
         return len(self.rows[0])
@@ -141,14 +169,22 @@ class MDPPlanner:
         cfg = self.config
         obstacles = [(x, y) for y, row in enumerate(grid.rows)
                      for x, value in enumerate(row) if value >= cfg.occupied_threshold]
+        distances = None
+        if obstacles and distance_transform_edt is not None:
+            # On a half-cell lattice, occupied squares include their boundaries.
+            # Sampling at cell centers gives the exact distance to those squares.
+            free = np.ones((grid.height * 2 + 1, grid.width * 2 + 1), dtype=bool)
+            for x, y in obstacles:
+                free[2*y:2*y+3, 2*x:2*x+3] = False
+            distances = distance_transform_edt(free)[1::2, 1::2] * .5
         self.blocked = set(obstacles)
         self.clearance = {}
         for y in range(grid.height):
             for x in range(grid.width):
                 # Distance is measured to occupied square boundaries, in meters.
-                distance = min((math.hypot(max(abs(x - ox) - 0.5, 0),
-                                           max(abs(y - oy) - 0.5, 0)) * grid.resolution
-                                for ox, oy in obstacles), default=math.inf)
+                distance = (float(distances[y, x]) * grid.resolution if distances is not None else min(
+                    (math.hypot(max(abs(x - ox) - 0.5, 0), max(abs(y - oy) - 0.5, 0))
+                     * grid.resolution for ox, oy in obstacles), default=math.inf))
                 self.clearance[x, y] = distance
                 border = min(x + 0.5, y + 0.5, grid.width - x - 0.5,
                              grid.height - y - 0.5) * grid.resolution

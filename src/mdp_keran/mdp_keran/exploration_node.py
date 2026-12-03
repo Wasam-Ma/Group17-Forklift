@@ -1,4 +1,5 @@
 """Publish observation proposals only; execution remains with the task manager."""
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import fields
 import json
 import math
@@ -16,6 +17,13 @@ from tf2_ros import Buffer, TransformListener
 from .core import GridMap, Config
 from .exploration import ExplorationConfig, CoverageSession, grid_key, select_exploration_goal, validate_focus
 from .ros_utils import yaw, in_frame, odom_pose
+
+
+def solve_exploration(*args):
+    began = time.monotonic()
+    report = select_exploration_goal(*args)
+    report['solve_seconds'] = time.monotonic() - began
+    return report
 
 
 class ExplorationNode(Node):
@@ -54,6 +62,7 @@ class ExplorationNode(Node):
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.grid = self.pose = None
+        self.latest_map_snapshot = None
         self.frame = self.map_key = ''
         self.map_stamp_ns = self.pose_stamp_ns = 0
         self.map_time = self.pose_time = self.offered_at = 0.0
@@ -65,7 +74,13 @@ class ExplorationNode(Node):
         self.last_report = None
         self.offer_start = None
         self.selection_key = None
+        self.selection_worker = ThreadPoolExecutor(max_workers=1)
+        self.pending_selection = None
         self.create_timer(self.p('update_period'), self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def destroy_node(self):
+        self.selection_worker.shutdown(wait=False, cancel_futures=True)
+        return super().destroy_node()
 
     def stamp_ok(self, stamp_ns, timeout):
         age = (self.get_clock().now().nanoseconds-stamp_ns)/1e9
@@ -75,13 +90,24 @@ class ExplorationNode(Node):
         stamp = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
         if stamp <= self.map_stamp_ns or not self.stamp_ok(stamp, self.p('map_timeout')):
             return
+        info = msg.info
+        snapshot = (msg.header.frame_id, info.width, info.height, info.resolution,
+                    str(info.origin), bytes(memoryview(msg.data)))
+        if self.grid is not None and self.latest_map_snapshot == snapshot:
+            self.map_stamp_ns, self.map_time = stamp, time.monotonic()
+            return
         try:
             q = msg.info.origin.orientation
             if not msg.header.frame_id or abs(q.x) > 1e-6 or abs(q.y) > 1e-6:
                 raise ValueError('Missing map frame or nonplanar map')
-            grid = GridMap.from_flat(msg.data, msg.info.width, msg.info.height,
-                                    resolution=msg.info.resolution,
-                                    origin=(msg.info.origin.position.x, msg.info.origin.position.y), origin_yaw=yaw(q))
+            previous = self.latest_map_snapshot
+            if self.grid is not None and previous is not None and previous[:-1] == snapshot[:-1]:
+                grid = self.grid.with_updated_occupancy(previous[-1], snapshot[-1])
+            else:
+                grid = GridMap.from_flat(msg.data, info.width, info.height,
+                                         resolution=info.resolution,
+                                         origin=(info.origin.position.x, info.origin.position.y),
+                                         origin_yaw=yaw(q))
         except (ValueError, TypeError):
             self.grid = None
             self.session.withdraw()
@@ -89,13 +115,14 @@ class ExplorationNode(Node):
                 self.session.phase = 'paused_invalid_map'
             self.publish('invalid_map')
             return
-        key = grid_key(grid)
+        key = grid_key(grid, snapshot[-1])
         changed = key != self.map_key or msg.header.frame_id != self.frame
         if self.frame and msg.header.frame_id != self.frame and self.session.proposal_id:
             self.session.phase = 'paused_map_frame_changed'
         elif key != self.map_key:
             self.session.update(grid, stamp, time.monotonic())
             self.session.withdraw()
+        self.latest_map_snapshot = snapshot
         self.grid, self.frame, self.map_key = grid, msg.header.frame_id, key
         self.map_stamp_ns, self.map_time = stamp, time.monotonic()
         if changed:
@@ -166,6 +193,7 @@ class ExplorationNode(Node):
             self.last_report = None
             self.selection_key = None
             self.grid = self.pose = None
+            self.latest_map_snapshot = None
             self.frame = self.map_key = ''
             self.map_stamp_ns = self.pose_stamp_ns = 0
             self.map_time = self.pose_time = 0.0
@@ -241,18 +269,35 @@ class ExplorationNode(Node):
             if key == self.selection_key and self.last_report and self.last_report['status'] != 'success':
                 self.publish(self.last_report['status'])
                 return
-            began = time.monotonic()
-            self.last_report = select_exploration_goal(self.grid, start, self.p('robot_radius'), self.config,
-                                                       Config(), self.p('algorithm'), self.session.excluded,
-                                                       self.focus_bounds)
-            self.last_report['solve_seconds'] = time.monotonic()-began
-            self.selection_key = key
-            # A slow solve cannot convert expired localization into a valid goal.
-            try:
-                self.current_pose()
-            except Exception:
-                self.publish('stale_input_after_selection')
+            if self.pending_selection is None:
+                future = self.selection_worker.submit(
+                    solve_exploration, self.grid, start, self.p('robot_radius'),
+                    self.config, Config(), self.p('algorithm'),
+                    tuple(self.session.excluded), self.focus_bounds)
+                self.pending_selection = (future, self.session, self.frame, key, start)
+                self.publish('selecting_goal')
                 return
+
+            future, session, frame, request_key, request_start = self.pending_selection
+            if not future.done():
+                self.publish('selecting_goal')
+                return
+            self.pending_selection = None
+            heading_delta = start[2] - request_start[2]
+            # Use the fresh pose above and require the same collision map snapshot.
+            if (session is not self.session or frame != self.frame
+                    or key[0] != request_key[0] or key[2] != request_key[2]
+                    or math.dist(start[:2], request_start[:2]) > .025
+                    or abs(math.atan2(math.sin(heading_delta), math.cos(heading_delta))) > .10):
+                self.publish('inputs_changed_during_selection')
+                return
+            try:
+                self.last_report = future.result()
+            except Exception as error:
+                self.get_logger().error(f'Exploration selection failed: {error}')
+                self.publish('selection_failed')
+                return
+            self.selection_key = key
             if self.last_report['status'] == 'success':
                 self.sequence += 1
                 self.session.offer(self.last_report, f'{self.boot_id}:{self.sequence}', self.grid)

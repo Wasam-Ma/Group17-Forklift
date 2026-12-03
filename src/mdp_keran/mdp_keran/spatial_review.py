@@ -229,27 +229,73 @@ def sweep_pieces(poses, hull, max_angle_step=0.05):
             yield polygon, radius*(delta/steps)**2/8
 
 
-def sweep_clearance(grid, poses, hull, margin):
+def same_route_cells(previous, current, poses, radius, *, ignore_unknown=False):
+    """Test whether a circular route's collision inputs changed on this map."""
+    geometry = lambda g: (g.width, g.height, g.resolution, g.origin, g.origin_yaw)
+    if geometry(previous) != geometry(current):
+        return False
+    transform = inverse((*current.origin, current.origin_yaw))
+    points = [compose(transform, pose) for pose in poses]
+    r = current.resolution
+    for a, b in zip(points, points[1:]):
+        x0 = max(0, math.ceil((min(a[0], b[0])-radius-EPS)/r)-1)
+        x1 = min(current.width, math.floor((max(a[0], b[0])+radius+EPS)/r)+1)
+        y0 = max(0, math.ceil((min(a[1], b[1])-radius-EPS)/r)-1)
+        y1 = min(current.height, math.floor((max(a[1], b[1])+radius+EPS)/r)+1)
+        for y in range(y0, y1):
+            before, after = previous.rows[y][x0:x1], current.rows[y][x0:x1]
+            if before != after and (not ignore_unknown or any(
+                    a != b and (a > 0 or b > 0) for a, b in zip(before, after))):
+                return False
+    return True
+
+
+def recheck_circular_route(grid, pose, route, radius, ignore_unknown, previous):
+    if previous is not None:
+        old_grid, old_start, old_check = previous
+        if same_route_cells(old_grid, grid, (old_start, *route), radius, ignore_unknown=ignore_unknown):
+            return old_start, old_check
+    return pose, sweep_clearance(
+        grid, [pose, *route], [(0., 0.)], radius,
+        ignore_unknown=ignore_unknown, contacts_only=True)
+
+
+def sweep_clearance(grid, poses, hull, margin, *, ignore_unknown=False, contacts_only=False):
     """Check an entire rigid sweep against every nonfree square and map edge."""
     if not math.isfinite(margin) or margin < 0:
         raise ValueError('Margin must be finite and nonnegative')
     local = [compose(inverse((*grid.origin, grid.origin_yaw)), p) for p in poses]
-    obstacles = []
     r = grid.resolution
-    for j, row in enumerate(grid.rows):
-        for i, value in enumerate(row):
-            if value != 0:
-                poly = rectangle(i*r, j*r, r, r)
-                obstacles.append((i, j, value, poly, bounds(poly)))
+    pieces = list(sweep_pieces(local, hull))
+    obstacles = []
+    if not contacts_only:
+        for j, row in enumerate(grid.rows):
+            for i, value in enumerate(row):
+                if value != 0 and (value != -1 or not ignore_unknown):
+                    poly = rectangle(i*r, j*r, r, r)
+                    obstacles.append((i, j, value, poly, bounds(poly)))
     contacts = set()
     nearest = dict(unknown=math.inf, occupied=math.inf, uncertain=math.inf, boundary=math.inf)
     max_padding, piece_count = 0.0, 0
-    for poly, padding in sweep_pieces(local, hull):
+    for poly, padding in pieces:
         piece_count += 1
         max_padding = max(max_padding, padding)
         b = bounds(poly)
         nearest['boundary'] = min(nearest['boundary'], b[0]-padding, b[1]-padding,
                                   grid.width*r-b[2]-padding, grid.height*r-b[3]-padding)
+        if contacts_only:
+            reach = margin + padding + EPS
+            xmin = max(0, math.ceil((b[0]-reach)/r)-1)
+            xmax = min(grid.width, math.floor((b[2]+reach)/r)+1)
+            ymin = max(0, math.ceil((b[1]-reach)/r)-1)
+            ymax = min(grid.height, math.floor((b[3]+reach)/r)+1)
+            obstacles = []
+            for j in range(ymin, ymax):
+                for i in range(xmin, xmax):
+                    value = grid.rows[j][i]
+                    if value != 0 and (value != -1 or not ignore_unknown):
+                        cell = rectangle(i*r, j*r, r, r)
+                        obstacles.append((i, j, value, cell, bounds(cell)))
         for i, j, value, cell, cb in obstacles:
             category = 'unknown' if value == -1 else 'occupied' if value >= 65 else 'uncertain'
             if bounds_distance(b, cb)-padding > max(nearest[category], margin)+EPS:

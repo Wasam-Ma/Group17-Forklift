@@ -12,7 +12,7 @@ from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 from .core import GridMap, Config
-from .map_adapter import prepare_grid
+from .map_adapter import LIVE_PLANNING_MAX_RESOLUTION, prepare_grid
 from .astar import create_planner
 from .ros_utils import yaw, in_frame, odom_pose
 from .candidate_selection import ApproachConfig, select_approach
@@ -153,7 +153,8 @@ class PlannerNode(Node):
             self.signature = None
             self.source_grid = source_grid
             self.grid, factor = prepare_grid(source_grid, self.p('max_cells'),
-                                             self.cfg.occupied_threshold, self.p('allow_unknown'))
+                                             self.cfg.occupied_threshold, self.p('allow_unknown'),
+                                             max_resolution=LIVE_PLANNING_MAX_RESOLUTION)
             self.frame = msg.header.frame_id
             # Cover the continuous segment between grid centers, not only its endpoints.
             effective_radius = self.cfg.robot_radius + self.grid.resolution / math.sqrt(2)

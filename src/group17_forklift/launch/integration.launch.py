@@ -33,6 +33,12 @@ def generate_launch_description():
                 "'", value('navigation'), "'.lower() == 'true' and '", value('autonomous_mapping'), "'.lower() != 'true'"])),
             include('mdp_keran','startup_mapping.launch.py',
                     {'survey_targets_json':value('survey_targets_json'),'survey_output':value('survey_output'),
-                     'auto_pickup':value('auto_pickup')}, 'autonomous_mapping'),
+                     'auto_pickup':value('auto_pickup'),
+                     'cruise_speed_multiplier': PythonExpression([
+                         "3.0 if '", value('map_layout'), "' == 'factory_50m' else 1.0"]),
+                     'b_observation_limit': PythonExpression([
+                         "500 if '", value('map_layout'), "' == 'factory_50m' else 50"]),
+                     'allow_unknown_b_search': PythonExpression([
+                         "'", value('map_layout'), "' == 'factory_50m'"])}, 'autonomous_mapping'),
         ]),
     ])

@@ -14,12 +14,63 @@ from nav_msgs.msg import OccupancyGrid
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.time import Time
-from sensor_msgs.msg import PointCloud2
+from sensor_msgs.msg import LaserScan, PointCloud2
 from sensor_msgs_py.point_cloud2 import read_points
 from std_msgs.msg import Bool
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from .ros_utils import yaw
+
+
+# Covers the unloaded planning clearance plus pooled-cell alignment margin.
+SPAWN_CLEAR_RADIUS_M = 1.75
+
+
+def mark_spawn_clearance(msg, spawn_xy):
+    """Fill only unobserved cells inside the known-clear simulation spawn area."""
+    info = msg.info
+    origin = info.origin.position
+    angle = yaw(info.origin.orientation)
+    c, s = math.cos(angle), math.sin(angle)
+    dx, dy = spawn_xy[0] - origin.x, spawn_xy[1] - origin.y
+    sx, sy = c*dx + s*dy, -s*dx + c*dy
+    r = info.resolution
+    radius = SPAWN_CLEAR_RADIUS_M
+    for y in range(max(0, math.floor((sy-radius)/r)),
+                   min(info.height, math.ceil((sy+radius)/r))):
+        for x in range(max(0, math.floor((sx-radius)/r)),
+                       min(info.width, math.ceil((sx+radius)/r))):
+            index = y*info.width + x
+            if msg.data[index] == -1 and math.hypot((x+.5)*r-sx, (y+.5)*r-sy) <= radius:
+                msg.data[index] = 0
+
+
+def no_return_cells(msg, scan, laser_pose):
+    """Project nearby simulated no-return beams into the collision grid."""
+    info = msg.info
+    r = info.resolution
+    origin = info.origin.position
+    angle = yaw(info.origin.orientation)
+    c, s = math.cos(angle), math.sin(angle)
+    dx, dy = laser_pose[0]-origin.x, laser_pose[1]-origin.y
+    sx, sy = c*dx+s*dy, -s*dx+c*dy
+    steps = range(math.ceil(scan.range_min/(r/2)),
+                  math.ceil(min(3.0, scan.range_max)/(r/2)))
+    cells = set()
+    for beam, distance in enumerate(scan.ranges):
+        if distance != math.inf:
+            continue
+        direction = laser_pose[2] - angle + scan.angle_min + beam*scan.angle_increment
+        vx, vy = math.cos(direction)*r/2, math.sin(direction)*r/2
+        for step in steps:
+            x, y = math.floor((sx+step*vx)/r), math.floor((sy+step*vy)/r)
+            if not (0 <= x < info.width and 0 <= y < info.height):
+                break
+            index = y*info.width+x
+            if msg.data[index] > 0:
+                break
+            cells.add(index)
+    return cells
 
 
 def rotation_rows(q):
@@ -68,14 +119,28 @@ class LowObstacleMap(Node):
         self.publisher = self.create_publisher(OccupancyGrid, '/mapping/collision_map', durable)
         self.create_subscription(OccupancyGrid, '/map', self.map_callback, durable)
         self.create_subscription(PointCloud2, '/lidar_3d/points', self.cloud_callback, qos_profile_sensor_data)
+        self.declare_parameter('use_sim_no_return_rays', False)
+        self.scan = None
+        self.scan_stamp = -1
+        self.scan_geometry = None
+        self.no_return_history = deque(maxlen=3)
+        self.remembered_free = set()
+        if self.get_parameter('use_sim_no_return_rays').value:
+            self.create_subscription(LaserScan, '/scan', self.scan_callback, qos_profile_sensor_data)
         self.create_timer(.2, self.update)
         self.map = None
+        self.collision_source = None
+        self.collision_hits = frozenset()
+        self.collision_base = None
+        self.collision_output = None
+        self.collision_faces = {}
         self.clouds = deque(maxlen=4)
         self.hits = set()
         self.hit_streak = {}
         self.free_streak = {}
         self.last_stamp = 0
         self.last_cloud_wall = -math.inf
+        self.spawn_xy = None
         self.time_epoch = 0
         config = Path(get_package_share_directory('group17_forklift')) / 'config/robot_parameters.json'
         self.marker = json.loads(config.read_text())['dropoff_marker']
@@ -173,12 +238,69 @@ class LowObstacleMap(Node):
             self.hit_streak.clear()
             self.free_streak.clear()
             self.clouds.clear()
+            self.spawn_xy = None
+            self.scan = None
+            self.remembered_free.clear()
+            self.collision_source = None
+            self.scan_stamp = -1
+            self.no_return_history.clear()
             self.last_stamp = 0
             self.last_cloud_wall = -math.inf
         self.map = msg
 
     def cloud_callback(self, msg):
         self.clouds.append(msg)
+
+    def scan_callback(self, msg):
+        self.scan = msg
+
+    def remember_no_return_rays(self, msg, now):
+        if self.scan is None:
+            return
+        stamp = Time.from_msg(self.scan.header.stamp)
+        if not 0 <= now-stamp.nanoseconds <= 750_000_000:
+            self.no_return_history.clear()
+            return
+        info = msg.info
+        geometry = (info.width, info.height, info.resolution, str(info.origin))
+        if geometry != self.scan_geometry:
+            self.scan_geometry = geometry
+            self.no_return_history.clear()
+            self.scan_stamp = -1
+        if stamp.nanoseconds <= self.scan_stamp:
+            return
+        try:
+            tf = self.buffer.lookup_transform('map', self.scan.header.frame_id, stamp).transform
+        except TransformException:
+            return
+        pose = (tf.translation.x, tf.translation.y, yaw(tf.rotation))
+        self.no_return_history.append(no_return_cells(msg, self.scan, pose))
+        self.scan_stamp = stamp.nanoseconds
+        if len(self.no_return_history) == 3:
+            origin = info.origin.position
+            angle = yaw(info.origin.orientation)
+            c, s = math.cos(angle), math.sin(angle)
+            for index in set.intersection(*self.no_return_history):
+                x = (index % info.width + .5)*info.resolution
+                y = (index // info.width + .5)*info.resolution
+                self.remembered_free.add((round(origin.x+c*x-s*y, 3), round(origin.y+s*x+c*y, 3)))
+
+    def apply_remembered_free(self, msg, c, s):
+        info = msg.info
+        origin = info.origin.position
+        invalidated = set()
+        for point in self.remembered_free:
+            x, y = point[0]-origin.x, point[1]-origin.y
+            ix = math.floor((c*x+s*y)/info.resolution)
+            iy = math.floor((-s*x+c*y)/info.resolution)
+            if not (0 <= ix < info.width and 0 <= iy < info.height):
+                continue
+            index = iy*info.width+ix
+            if msg.data[index] > 0:
+                invalidated.add(point)
+            elif msg.data[index] == -1:
+                msg.data[index] = 0
+        self.remembered_free.difference_update(invalidated)
 
     def update(self):
         now = self.get_clock().now().nanoseconds
@@ -190,6 +312,12 @@ class LowObstacleMap(Node):
             self.hit_streak.clear()
             self.free_streak.clear()
             self.clouds.clear()
+            self.spawn_xy = None
+            self.scan = None
+            self.remembered_free.clear()
+            self.collision_source = None
+            self.scan_stamp = -1
+            self.no_return_history.clear()
             self.last_stamp = 0
             self.last_cloud_wall = -math.inf
         self.time_epoch = now
@@ -204,6 +332,9 @@ class LowObstacleMap(Node):
             try:
                 tf = self.buffer.lookup_transform('map', cloud.header.frame_id, stamp).transform
                 base = self.buffer.lookup_transform('base_footprint', cloud.header.frame_id, stamp).transform
+                if self.spawn_xy is None:
+                    spawn = self.buffer.lookup_transform('map', 'base_footprint', stamp).transform.translation
+                    self.spawn_xy = (spawn.x, spawn.y)
             except TransformException:
                 self.clouds.append(cloud)
                 continue
@@ -263,18 +394,35 @@ class LowObstacleMap(Node):
         if time.monotonic()-self.last_cloud_wall > 1.0:
             return
 
-        msg = deepcopy(self.map)
-        info = msg.info
-        origin = info.origin.position
-        theta = yaw(info.origin.orientation)
-        c, s = math.cos(theta), math.sin(theta)
-        for x,y in self.hits:
-            px, py = (x+.5)*.05-origin.x, (y+.5)*.05-origin.y
-            ix = math.floor((c*px+s*py)/info.resolution)
-            iy = math.floor((-s*px+c*py)/info.resolution)
-            if 0 <= ix < info.width and 0 <= iy < info.height:
-                msg.data[iy*info.width+ix] = 100
-        self.remove_marker_returns(msg)
+        base_changed = (self.collision_source is not self.map
+                        or self.collision_hits != self.hits)
+        if base_changed:
+            self.collision_source = self.map
+            self.collision_hits = frozenset(self.hits)
+            self.collision_base = deepcopy(self.map)
+            mark_spawn_clearance(self.collision_base, self.spawn_xy)
+            info = self.collision_base.info
+            origin = info.origin.position
+            angle = yaw(info.origin.orientation)
+            c, s = math.cos(angle), math.sin(angle)
+            for x, y in self.hits:
+                px, py = (x+.5)*.05-origin.x, (y+.5)*.05-origin.y
+                ix = math.floor((c*px+s*py)/info.resolution)
+                iy = math.floor((-s*px+c*py)/info.resolution)
+                if 0 <= ix < info.width and 0 <= iy < info.height:
+                    self.collision_base.data[iy*info.width+ix] = 100
+
+        remembered = len(self.remembered_free)
+        self.remember_no_return_rays(self.collision_base, now)
+        if (base_changed or remembered != len(self.remembered_free)
+                or self.collision_faces != self.confirmed_b_faces):
+            msg = deepcopy(self.collision_base)
+            angle = yaw(msg.info.origin.orientation)
+            self.apply_remembered_free(msg, math.cos(angle), math.sin(angle))
+            self.remove_marker_returns(msg)
+            self.collision_output = msg
+            self.collision_faces = self.confirmed_b_faces.copy()
+        msg = self.collision_output
         # Both inputs are current. Use the stamp of the transformed cloud.
         msg.header.stamp = Time(nanoseconds=self.last_stamp).to_msg()
         self.publisher.publish(msg)

@@ -1,4 +1,6 @@
 """Known-space observation goals and bounded coverage progress; no ROS or motion."""
+from array import array
+from collections import defaultdict
 from dataclasses import dataclass, replace
 import hashlib
 import heapq
@@ -7,8 +9,9 @@ import math
 from .core import Config
 from .astar import create_planner
 from .geometry import pose3
-from .map_adapter import prepare_grid
+from .map_adapter import LIVE_PLANNING_MAX_RESOLUTION, prepare_grid
 from .spatial_review import sweep_clearance
+from .tracking import straight_run_waypoints
 
 
 @dataclass(frozen=True)
@@ -38,10 +41,15 @@ class ExplorationConfig:
             raise ValueError('Invalid field of view or candidate limits')
 
 
-def grid_key(grid):
+def grid_key(grid, encoded_cells=None):
     """Content identity, including the map coordinate geometry."""
-    return hashlib.sha256(json.dumps((grid.rows, grid.resolution, grid.origin, grid.origin_yaw),
-                                    separators=(',', ':')).encode()).hexdigest()
+    digest = hashlib.sha256(repr(grid_geometry(grid)).encode())
+    if encoded_cells is not None:
+        digest.update(encoded_cells)
+    else:
+        for row in grid.rows:
+            digest.update(array('b', row))
+    return digest.hexdigest()
 
 
 def grid_geometry(grid):
@@ -138,7 +146,8 @@ def reachable_distances(engine, start):
 
 
 def select_exploration_goal(source, start, base_radius, config=None,
-                            planner_config=None, algorithm='mdp', excluded=(), focus_bounds=None):
+                            planner_config=None, algorithm='mdp', excluded=(), focus_bounds=None, *,
+                            exclude_goal=None, travel_cost_weight=1.0, coarse_frontiers=False):
     """Rank bounded observation candidates, then verify the chosen route.
 
     Visibility is a planar base-centered hypothesis, not a sensor measurement.
@@ -149,15 +158,16 @@ def select_exploration_goal(source, start, base_radius, config=None,
     start = pose3(start)
     if isinstance(base_radius, bool) or not math.isfinite(base_radius) or base_radius <= 0:
         raise ValueError('A positive geometry-derived radius is required')
-    planning, factor = prepare_grid(source, config.max_cells, allow_unknown=False)
     radius = base_radius+config.extra_clearance
-    cfg = replace(planner_config or Config(), robot_radius=radius+planning.resolution/math.sqrt(2))
+    cfg = planner_config or Config()
     # Explicitly free source cells are the only motion/observation surface.
     # prepare_grid already blocks unknown; other nonzero occupancy is blocked too.
     from .core import GridMap
     strict = GridMap([[100 if v != 0 else 0 for v in row] for row in source.rows],
                      source.resolution, source.origin, source.origin_yaw)
-    planning, factor = prepare_grid(strict, config.max_cells, cfg.occupied_threshold, False)
+    planning, factor = prepare_grid(strict, config.max_cells, cfg.occupied_threshold, False,
+                                    max_resolution=LIVE_PLANNING_MAX_RESOLUTION)
+    cfg = replace(cfg, robot_radius=radius+planning.resolution/math.sqrt(2))
     engine = create_planner(planning, algorithm, cfg)
     frontiers = frontier_cells(source)
     if focus_bounds:
@@ -192,33 +202,63 @@ def select_exploration_goal(source, start, base_radius, config=None,
     distances = reachable_distances(engine, cell)
     report['reachable_cells'] = len(distances)
     points = [(f, source.cell_to_world(f)) for f in frontiers]
+    # Rank using one weighted representative per 25 cm bin. Only shortlisted
+    # directions expand those bins and raytrace against the original map.
+    bin_size = LIVE_PLANNING_MAX_RESOLUTION
+    bins = defaultdict(list)
+    if coarse_frontiers:
+        for f, point in points:
+            bins[tuple(math.floor(v/bin_size) for v in point)].append((f, point))
+        representatives = {k: (members[0][1], members) for k, members in bins.items()}
     geometric = []
     minimum_cells = (config.focused_minimum_gain_cells if focus_bounds else
                      max(1, math.ceil(config.minimum_gain_area/source.resolution**2-1e-9)))
     report['minimum_gain_cells_required'] = minimum_cells
     for goal_cell, distance in distances.items():
         goal = planning.cell_to_world(goal_cell)
-        if distance < config.minimum_travel or any(math.dist(goal, p[:2]) <= config.exclusion_radius for p in excluded):
+        if ((exclude_goal is not None and exclude_goal(goal))
+                or distance < config.minimum_travel
+                or any(math.dist(goal, p[:2]) <= config.exclusion_radius for p in excluded)):
             continue
-        nearby = [(f, p) for f, p in points if math.dist(goal, p) <= config.observation_range]
-        if len(nearby) < minimum_cells:
+        if coarse_frontiers:
+            reach = math.ceil(config.observation_range/bin_size)
+            gx, gy = (math.floor(v/bin_size) for v in goal)
+            nearby = []
+            for iy in range(gy-reach, gy+reach+1):
+                for ix in range(gx-reach, gx+reach+1):
+                    entry = representatives.get((ix, iy))
+                    if entry is not None and math.dist(goal, entry[0]) <= config.observation_range:
+                        nearby.append(entry)
+        else:
+            nearby = [(p, [(f, p)]) for f, p in points if math.dist(goal, p) <= config.observation_range]
+        if not nearby or sum(len(members) for _, members in nearby) < minimum_cells:
             continue
-        _, nearest = min(nearby, key=lambda item: (math.dist(goal, item[1]), item[0]))
+        nearest, _ = min(nearby, key=lambda item: (math.dist(goal, item[0]), item[1][0][0]))
         heading = math.atan2(nearest[1]-goal[1], nearest[0]-goal[0])
-        facing = [(f, p) for f, p in nearby if abs(math.atan2(
+        facing = [members for p, members in nearby if abs(math.atan2(
             math.sin(math.atan2(p[1]-goal[1], p[0]-goal[0])-heading),
             math.cos(math.atan2(p[1]-goal[1], p[0]-goal[0])-heading))) <= config.field_of_view/2+1e-10]
-        geometric.append((-len(facing)/(1+distance), distance, goal_cell, goal, heading, facing))
+        gain = sum(map(len, facing))
+        geometric.append((-gain/(1+travel_cost_weight*distance), distance, goal_cell, goal, heading, facing))
     geometric.sort(key=lambda item: item[:3])
     report['search_limited'] = len(geometric) > config.visibility_candidates
     informative = []
     for _, distance, goal_cell, goal, heading, facing in geometric[:config.visibility_candidates]:
-        visible = [f for f, _ in facing if visible_frontier(source, goal, f)]
+        visible = []
+        for members in facing:
+            for f, point in members:
+                if coarse_frontiers:
+                    angle = math.atan2(point[1]-goal[1], point[0]-goal[0])-heading
+                    if (math.dist(point, goal) > config.observation_range
+                            or abs(math.remainder(angle, 2*math.pi)) > config.field_of_view/2+1e-10):
+                        continue
+                if visible_frontier(source, goal, f):
+                    visible.append(f)
         report['visibility_candidates_evaluated'] += 1
         report['best_visible_boundary_cells'] = max(report['best_visible_boundary_cells'], len(visible))
         if len(visible) >= minimum_cells:
             area = len(visible)*source.resolution**2
-            informative.append((-area/(1+distance), distance, goal_cell, goal, heading, visible))
+            informative.append((-area/(1+travel_cost_weight*distance), distance, goal_cell, goal, heading, visible))
     informative.sort(key=lambda item: item[:3])
     report['search_limited'] |= len(informative) > config.route_candidates
     for _, _, goal_cell, goal, heading, visible in informative[:config.route_candidates]:
@@ -228,7 +268,9 @@ def select_exploration_goal(source, start, base_radius, config=None,
             report['route_rejections'][result.status] = report['route_rejections'].get(result.status, 0)+1
             continue
         path = [start[:2]]+result.waypoints
-        sweep = sweep_clearance(source, [(*p, 0) for p in path], [(0, 0)], radius)
+        sweep_path = [path[0], *straight_run_waypoints(path[0], path[1:])] if coarse_frontiers else path
+        sweep = sweep_clearance(source, [(*p, 0) for p in sweep_path], [(0, 0)], radius,
+                                contacts_only=coarse_frontiers)
         if not sweep['clear']:
             report['route_rejections']['continuous_clearance'] = report['route_rejections'].get('continuous_clearance', 0)+1
             continue

@@ -99,7 +99,7 @@ def sensor(parent, name, kind, xyz, frame, rate, topic, rpy=(0,0,0)):
     return node
 
 
-def robot_xml(share, cfg, sensors=False, control=True, controllers_path=None):
+def robot_xml(share, cfg, sensors=False, control=True, controllers_path=None, *, camera1_rate_hz=None):
     share = Path(share).resolve()
     root = ET.Element("robot", name="group17_forklift")
     p = {k: cad_to_ros(v, cfg["cad_base_origin_mm"]) for k,v in cfg["cad_points_mm"].items()}
@@ -181,8 +181,9 @@ def robot_xml(share, cfg, sensors=False, control=True, controllers_path=None):
                 rgbd=number==1
                 topic="/camera1" if rgbd else "/camera2/image_raw"
                 kind="rgbd_camera" if rgbd else "camera"
+                rate = camera1_rate_hz if number == 1 and camera1_rate_hz is not None else cfg["camera_rate_hz"]
                 cam=sensor(container,f"camera{number}",kind,pos,f"camera{number}_optical_frame",
-                           cfg["camera_rate_hz"],topic,[0,cfg["camera_pitch_rad"],0])
+                           rate,topic,[0,cfg["camera_pitch_rad"],0])
                 c=el(cam,"camera")
                 fov = cfg["camera_horizontal_fov_rad"]
                 if number == 1:
@@ -210,7 +211,7 @@ def robot_xml(share, cfg, sensors=False, control=True, controllers_path=None):
     return ET.tostring(root,encoding="unicode",xml_declaration=True)
 
 
-def controllers_yaml(cfg):
+def controllers_yaml(cfg, *, max_linear_speed=3.0):
     return f'''controller_manager:
   ros__parameters:
     update_rate: 100
@@ -235,7 +236,7 @@ drive_controller:
     open_loop: false
     publish_rate: 30.0
     cmd_vel_timeout: 0.5
-    linear.x.max_velocity: 0.6
+    linear.x.max_velocity: {max_linear_speed}
     linear.x.min_velocity: -0.4
     linear.x.max_acceleration: 0.3
     linear.x.max_deceleration: -0.3
@@ -331,7 +332,41 @@ MAP_PACK = {
         ("maze_return", 3.2, 5.1, .35, .45),
     ),
     "maze_low_wall": (),
+    "factory_50m": (
+        ("production_partition", -25., -5.5, 11.5, 11.9),
+        ("production_return", -5.9, -5.5, 11.5, 21.7),
+        ("production_north_partition", -5.9, 1.9, 21.3, 21.7),
+        ("receiving_partition", -25., -14.6, -5.7, -5.3),
+        ("receiving_return", -15., -14.6, -5.7, 4.4),
+        ("assembly_north_partition", 11.2, 25., 9.0, 9.4),
+        ("assembly_south_partition", 6.9, 25., -8.8, -8.4),
+        ("assembly_return", 6.9, 7.3, -8.8, -1.6),
+        ("north_partition", 6.1, 6.5, 16.2, 25.),
+        ("north_partition_return", 6.1, 12.8, 16.2, 16.6),
+        ("loading_bay_west", 15.8, 16.2, 14.2, 24.),
+        ("loading_bay_east", 23.8, 24.2, 14.2, 24.),
+        ("loading_bay_back", 15.8, 24.2, 23.6, 24.),
+        ("blind_aisle_partition", 14.5, 14.9, -25., -19.0),
+        ("blind_aisle_end", 14.5, 20.5, -19.4, -19.0),
+    ),
 }
+
+
+FACTORY_SPAWN = (-22., -21.)
+FACTORY_EQUIPMENT = (
+    ("production_machine_1", -23., -16.5, 15.4, 20.5, 1.5),
+    ("production_machine_2", -13.2, -7.5, 15.4, 20.5, 1.5),
+    ("receiving_machine", -23.2, -16.7, -.4, 8.2, 1.2),
+    ("assembly_machine_1", 11.5, 22., 2.8, 6.4, 1.3),
+    ("assembly_machine_2", 13., 22., -5.0, -1.5, 1.3),
+    ("upright_rack_1", -12.9, -10.8, -3.7, 7.3, 2.4),
+    ("upright_rack_2", -7.5, -5.4, -3.7, 7.3, 2.4),
+    ("upright_rack_3", -2.6, -.7, -4.3, 5.6, 2.4),
+    ("receiving_rack_1", -12.6, -2.1, -16.3, -14.4, 1.8),
+    ("receiving_rack_2", -12.6, -2.1, -20.0, -18.1, 1.8),
+    ("staging_rack_1", 4.1, 11.3, -17.4, -15.3, 1.8),
+    ("staging_rack_2", 4.1, 11.3, -21.6, -19.6, 1.8),
+)
 
 
 def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False, large_room=False,
@@ -339,6 +374,9 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
     if map_layout and map_layout not in MAP_PACK:
         raise ValueError(f"Unknown map layout {map_layout!r}; choose from {', '.join(MAP_PACK)}")
     large_room = large_room or bool(map_layout)
+    factory = map_layout == "factory_50m"
+    room_half = 25. if factory else 5.
+    floor_size = 54. if factory else 20.
     sdf=ET.Element("sdf",version="1.12");world=el(sdf,"world",name="forklift_world")
     physics=el(world,"physics",name="physics",type="ignored")
     el(physics,"max_step_size",.001);el(physics,"real_time_factor",1)
@@ -352,7 +390,7 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
             item=el(parent,tag,name=name+"_"+tag);el(item,"pose",vec(list(xyz)+[0,0,0]));el(el(el(item,"geometry"),"box"),"size",vec(size))
             if tag=="visual":
                 mat=el(item,"material");el(mat,"ambient",rgba);el(mat,"diffuse",rgba)
-    ground=el(world,"model",name="ground");el(ground,"static","true");sdf_box(el(ground,"link",name="ground_link"),"ground",[20,20,.1],[0,0,-.05],"0.65 0.68 0.70 1")
+    ground=el(world,"model",name="ground");el(ground,"static","true");sdf_box(el(ground,"link",name="ground_link"),"ground",[floor_size,floor_size,.1],[0,0,-.05],"0.65 0.68 0.70 1")
     # Opt-in engineering fixture: four walls at +/-3 m, clear interior 5.9 m.
     # Extend both original walls to overlap the corners instead of leaving
     # openings. The default two-wall fixture remains byte-for-byte unchanged.
@@ -364,13 +402,14 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
                  ("rear_wall",[-3,0,1.1],[.1,6.1,2.2]),
                  ("back_wall",[0,-3,1.1],[6.1,.1,2.2])]
     if large_room:
-        # Wall inner faces at +/-5 m: exactly 10 m clear interior.
-        walls = [("front_wall",[5.05,0,1.1],[.1,10.2,2.2]),
-                 ("side_wall",[0,5.05,1.1],[10.2,.1,2.2]),
-                 ("rear_wall",[-5.05,0,1.1],[.1,10.2,2.2]),
-                 ("back_wall",[0,-5.05,1.1],[10.2,.1,2.2])]
+        wall_center = room_half + .05
+        wall_span = 2*room_half + .2
+        walls = [("front_wall",[wall_center,0,1.1],[.1,wall_span,2.2]),
+                 ("side_wall",[0,wall_center,1.1],[wall_span,.1,2.2]),
+                 ("rear_wall",[-wall_center,0,1.1],[.1,wall_span,2.2]),
+                 ("back_wall",[0,-wall_center,1.1],[wall_span,.1,2.2])]
         zone=el(world,"model",name="dropoff_B_zone");el(zone,"static","true")
-        el(zone,"pose","3 3 0.002 0 0 0")
+        el(zone,"pose","19.8 19 0.002 0 0 0" if factory else "3 3 0.002 0 0 0")
         visual=el(el(zone,"link",name="visual_only_zone"),"visual",name="target")
         zone_size = cfg["dropoff_marker"]["zone_size_m"]
         el(el(el(visual,"geometry"),"box"),"size",vec([zone_size, zone_size, .002]))
@@ -397,8 +436,18 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
     obstacles = [] if large_room else [("low_box", [2, 1, .15], [.3, .3, .3])]
     for name,xyz,size in walls + obstacles:
         m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")
+    if factory:
+        for name, xmin, xmax, ymin, ymax, height in FACTORY_EQUIPMENT:
+            item = el(world, "model", name=name)
+            el(item, "static", "true")
+            color = "0.82 0.50 0.21 1" if "machine" in name else "0.23 0.44 0.60 1"
+            sdf_box(el(item, "link", name=name+"_link"), name,
+                    [xmax-xmin, ymax-ymin, height], [(xmin+xmax)/2, (ymin+ymax)/2, height/2], color)
     if pallet:
-        m=el(world,"model",name="pallet");el(m,"pose","-1.45 -3 0.003 0 0 0" if large_room else "1.55 0 0.003 0 0 0");el(m,"static","false")
+        spawn_x, spawn_y = FACTORY_SPAWN if factory else (-3., -3.) if large_room else (0., 0.)
+        m=el(world,"model",name="pallet")
+        el(m,"pose",vec((spawn_x+1.55,spawn_y,.003,0,0,0)))
+        el(m,"static","false")
         link=el(m,"link",name="pallet_link");inertial(link,cfg["estimated_mass_kg"]["pallet"],[.6,.8,.14],[0,0,.07])
         # URDF and SDF use different inertia-origin syntax.
         iner=link.find("inertial");org=iner.find("origin");iner.remove(org);el(iner,"pose","0 0 0.07 0 0 0")

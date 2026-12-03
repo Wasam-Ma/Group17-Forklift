@@ -50,6 +50,8 @@ def offer(node):
     grid = feed_map(node)
     feed_pose(node)
     node.tick()
+    node.pending_selection[0].result(timeout=10)
+    node.tick()
     assert node.last_payload['valid'], node.last_payload
     return grid, node.session.proposal_id
 
@@ -192,20 +194,34 @@ def test_unchanged_failed_search_is_cached_until_inputs_change(node, monkeypatch
     feed_map(node)
     feed_pose(node)
     node.tick()
+    node.pending_selection[0].result(timeout=10)
+    node.tick()
     node.tick()
     assert len(calls) == 1 and not node.last_payload['valid']
 
 
-def test_slow_selection_never_publishes_valid_goal(node, monkeypatch):
-    import mdp_keran.exploration_node as module
-    original = module.select_exploration_goal
-    def delayed(*args, **kwargs):
-        result = original(*args, **kwargs)
-        node.pose_time = time.monotonic()-11
-        return result
-    monkeypatch.setattr(module, 'select_exploration_goal', delayed)
+def test_selection_requires_fresh_pose_when_worker_finishes(node):
     feed_map(node)
     feed_pose(node)
     node.tick()
-    assert node.last_payload['reason'] == 'stale_input_after_selection'
+    node.pending_selection[0].result(timeout=10)
+    node.pose_time -= 11
+    node.tick()
+    assert node.last_payload['reason'] == 'stale_pose'
     assert not node.goal_pub.messages and not node.last_payload['valid']
+
+    feed_pose(node)
+    node.tick()
+    assert node.last_payload['valid']
+
+
+def test_selection_discards_route_when_map_changes(node):
+    grid = feed_map(node)
+    feed_pose(node)
+    node.tick()
+    node.pending_selection[0].result(timeout=10)
+    grid.data[0] = 100
+    feed_map(node, grid)
+    node.tick()
+    assert node.last_payload['reason'] == 'inputs_changed_during_selection'
+    assert not node.goal_pub.messages

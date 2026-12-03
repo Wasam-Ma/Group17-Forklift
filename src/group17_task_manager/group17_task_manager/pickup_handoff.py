@@ -38,6 +38,8 @@ class PickupHandoffNode(Node):
         self.state_wall = time.monotonic()
         self.observed_state = 'IDLE'
         self.pending = None
+        self.docking_retry_at = 0.0
+        self.docking_rejection = ""
         self.failure_sent = False
         self.cleanup = []
         self.cleanup_wall = -math.inf
@@ -150,7 +152,18 @@ class PickupHandoffNode(Node):
             if future.done():
                 self.pending = None
                 try:
-                    self.core.acknowledged(operation, future.result().success)
+                    result = future.result()
+                    if not result.success:
+                        self.get_logger().warning(
+                            f'{operation} rejected: {result.message}', throttle_duration_sec=1.0)
+                    transient = (operation == 'enable_docking' and not result.success
+                                 and result.message.startswith(('Fusion not ready:',
+                                     'Start the controller and simulation clock first')))
+                    if transient and self.core.state == 'ENABLING_DOCKING':
+                        self.docking_rejection = result.message
+                        self.docking_retry_at = wall + .25
+                    else:
+                        self.core.acknowledged(operation, result.success)
                 except Exception:
                     self.core.fail(operation + '_service_error')
             elif wall-sent > self.get_parameter('service_timeout').value:
@@ -163,7 +176,10 @@ class PickupHandoffNode(Node):
                   else self.get_parameter('lift_timeout').value if state in ('LIFTING', 'LOWERING')
                   else self.get_parameter('service_timeout').value)
         if state not in ('IDLE', 'FAILED', 'TRANSPORT_REQUESTED', 'AT_B_RELEASED', 'LOWERED_WAITING_WITHDRAWAL', 'COMPLETE') and wall-self.state_wall > budget:
-            self.core.fail(state.lower() + '_timeout')
+            reason = state.lower() + '_timeout'
+            if state == 'ENABLING_DOCKING' and self.docking_rejection:
+                reason += ': ' + self.docking_rejection
+            self.core.fail(reason)
         if state == 'DOCKING' and wall-self.docking_wall > 0.75:
             self.core.fail('docking_status_stale')
         if state in ('LIFTING', 'LOWERING'):
@@ -174,7 +190,7 @@ class PickupHandoffNode(Node):
         state = self.core.state
         if state == 'RELEASING_NAVIGATION':
             self.call(self.nav, 'release_navigation', False)
-        elif state == 'ENABLING_DOCKING':
+        elif state == 'ENABLING_DOCKING' and wall >= self.docking_retry_at:
             self.call(self.dock, 'enable_docking', True)
         elif state == 'STOPPING_DOCKING':
             self.call(self.dock, 'disable_docking', False)

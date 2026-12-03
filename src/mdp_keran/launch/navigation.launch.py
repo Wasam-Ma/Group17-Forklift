@@ -35,6 +35,9 @@ def launch_nodes(context):
                           'reverse_path_topic': LaunchConfiguration('reverse_path_topic'),
                           'placement_path_topic': LaunchConfiguration('placement_path_topic'),
                           'max_speed': ParameterValue(LaunchConfiguration('max_speed'), value_type=float),
+                          'cruise_speed_multiplier': ParameterValue(
+                              LaunchConfiguration('cruise_speed_multiplier'), value_type=float),
+                          'survey_max_speed': ParameterValue(LaunchConfiguration('survey_max_speed'), value_type=float),
                           'allow_pickup_search': ParameterValue(
                               LaunchConfiguration('allow_pickup_search'), value_type=bool)}])]
 
@@ -54,6 +57,8 @@ def generate_launch_description():
         DeclareLaunchArgument('survey_path_topic', default_value=''),
         DeclareLaunchArgument('allow_pickup_search',default_value='false'),
         DeclareLaunchArgument('max_speed',default_value='0.12'),
+        DeclareLaunchArgument('cruise_speed_multiplier',default_value='1.0'),
+        DeclareLaunchArgument('survey_max_speed',default_value='0.4'),
         DeclareLaunchArgument('goal_topic',default_value='/goal_pose'),
         DeclareLaunchArgument('map_topic',default_value='/map'),
         DeclareLaunchArgument('retain_clear_route_on_map_update',default_value='false'),

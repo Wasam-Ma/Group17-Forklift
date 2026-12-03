@@ -183,6 +183,7 @@ class DockConfig:
     yaw_tolerance: float = 0.020
     completion_threshold: float = 0.004  # remaining insertion distance
     max_speed: float = 0.025
+    approach_speed_multiplier: float = 1.0
     max_yaw_rate: float = 0.06
     heading_gain: float = 0.45
     line_gain: float = 4.0
@@ -206,6 +207,8 @@ class DockConfig:
             raise ValueError('Insertion plus range uncertainty exceeds the reviewed 0.54 m limit')
         if self.max_speed > 0.075 or self.max_yaw_rate > 0.3:
             raise ValueError('Docking velocity exceeds this initial fixture limit')
+        if self.approach_speed_multiplier > 5.0:
+            raise ValueError('Approach speed multiplier must not exceed 5')
         if self.stable_frames < 3 or int(self.stable_frames) != self.stable_frames:
             raise ValueError('At least three distinct stable frames are required')
         if self.turn_first_exit >= self.turn_first_enter:
@@ -381,7 +384,7 @@ class Docking:
                 and gap > self.c.handover_gap + .015):
             cruise = min(.045, .6*self.c.max_speed)
             gain = cruise/.10 if self.c.max_speed > .025 else .6
-            linear = min(cruise, gain*(gap-self.c.handover_gap))
+            linear = min(cruise, gain*(gap-self.c.handover_gap)) * self.c.approach_speed_multiplier
             self.turn_first = False
             self.last_angular, self.last_command_time = 0.0, now
             self.telemetry.update(command_v=linear, command_w=0.0, turn_first=False)
