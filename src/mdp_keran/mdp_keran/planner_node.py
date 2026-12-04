@@ -299,6 +299,10 @@ class PlannerNode(Node):
 
 
 def main(args=None):
+    import logging
+    logger = logging.getLogger("mdp_policy")
+    logger.addHandler(logging.StreamHandler())
+    logger.setLevel(logging.INFO)
     rclpy.init(args=args)
     node = PlannerNode()
     try:

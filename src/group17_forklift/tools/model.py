@@ -369,6 +369,48 @@ FACTORY_EQUIPMENT = (
 )
 
 
+# Guide signs attach to existing vertical surfaces, with no extra collision.
+FACTORY_GUIDE_SIGNS = {
+    'receiving_partition': (32, (-17.0, -5.704, 1.15, -math.pi/2), ('1001', '1110', '1100', '1111')),
+    'assembly_return': (33, (6.896, -6.7, 1.15, math.pi), ('1111', '0000', '1100', '1011')),
+    'north_partition_return': (34, (7.0, 16.196, 1.15, -math.pi/2), ('0000', '1000', '1010', '1110')),
+    'loading_bay_east': (35, (23.796, 14.8, 1.15, math.pi), ('0000', '1001', '0010', '1001')),
+}
+
+
+def add_factory_guide(link, surface, center, size):
+    sign = FACTORY_GUIDE_SIGNS.get(surface)
+    if sign is None:
+        return
+    tag, (x, y, z, heading), bits = sign
+    nx, ny = round(math.cos(heading)), round(math.sin(heading))
+    # Derive depth from the collision box so the backing contacts the wall.
+    if nx:
+        x = center[0] + nx*size[0]/2
+    else:
+        y = center[1] + ny*size[1]/2
+
+    def plate(name, depth, thickness, width, side, up, color):
+        visual = el(link, "visual", name=f"factory_guide_{tag}_{name}")
+        el(visual, "pose", vec([
+            x+nx*depth-ny*side, y+ny*depth+nx*side, z+up, 0, 0, heading]))
+        el(visual, "cast_shadows", "false")
+        box = el(el(visual, "geometry"), "box")
+        el(box, "size", vec([thickness, width, width]))
+        material = el(visual, "material")
+        for channel in ("ambient", "diffuse", "emissive"):
+            el(material, channel, color)
+
+    cell = .8/6
+    plate("backing", .005, .014, 8*cell, 0., 0., "1 1 1 1")
+    plate("black_square", .013, .001, .8, 0., 0., "0 0 0 1")
+    for row, values in enumerate(bits):
+        for column, bit in enumerate(values):
+            if bit == "1":
+                plate(f"bit_{row}_{column}", .015, .001, cell,
+                      (column-1.5)*cell, (1.5-row)*cell, "1 1 1 1")
+
+
 def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed_room=False, large_room=False,
               map_layout=""):
     if map_layout and map_layout not in MAP_PACK:
@@ -435,14 +477,20 @@ def world_xml(share, cfg, sensors=False, pallet=True, pallet_marker=True, closed
         ])
     obstacles = [] if large_room else [("low_box", [2, 1, .15], [.3, .3, .3])]
     for name,xyz,size in walls + obstacles:
-        m=el(world,"model",name=name);el(m,"static","true");sdf_box(el(m,"link",name=name+"_link"),name,size,xyz,"0.55 0.62 0.68 1")
+        m = el(world, "model", name=name)
+        el(m, "static", "true")
+        link = el(m, "link", name=name+"_link")
+        sdf_box(link, name, size, xyz, "0.55 0.62 0.68 1")
+        if factory:
+            add_factory_guide(link, name, xyz, size)
     if factory:
         for name, xmin, xmax, ymin, ymax, height in FACTORY_EQUIPMENT:
             item = el(world, "model", name=name)
             el(item, "static", "true")
             color = "0.82 0.50 0.21 1" if "machine" in name else "0.23 0.44 0.60 1"
-            sdf_box(el(item, "link", name=name+"_link"), name,
-                    [xmax-xmin, ymax-ymin, height], [(xmin+xmax)/2, (ymin+ymax)/2, height/2], color)
+            link = el(item, "link", name=name+"_link")
+            sdf_box(link, name, [xmax-xmin, ymax-ymin, height],
+                    [(xmin+xmax)/2, (ymin+ymax)/2, height/2], color)
     if pallet:
         spawn_x, spawn_y = FACTORY_SPAWN if factory else (-3., -3.) if large_room else (0., 0.)
         m=el(world,"model",name="pallet")

@@ -1,5 +1,8 @@
 """Grid MDP for an autonomous forklift navigation layer."""
 
+from copy import deepcopy
+import logging
+from time import perf_counter
 from collections import deque
 from dataclasses import dataclass, field
 import math
@@ -166,6 +169,7 @@ class MDPPlanner:
         """Replace the snapshot and invalidate results; call plan to replan."""
         self.grid = grid
         self.map_version += 1
+        self._cached_policy = None
         cfg = self.config
         obstacles = [(x, y) for y, row in enumerate(grid.rows)
                      for x, value in enumerate(row) if value >= cfg.occupied_threshold]
@@ -264,6 +268,11 @@ class MDPPlanner:
         if not self.grid.contains(goal) or goal in self.blocked:
             result.status = "invalid_goal"
             return result
+        began = perf_counter()
+        cached = self._cached_policy
+        if cached is not None and cached.goal == goal:
+            result = deepcopy(cached)
+            return self._finish_plan(result, start, goal, began, reused=True)
         connected = self.goal_component(goal)
         if start not in connected:
             result.status = "unreachable"
@@ -294,8 +303,21 @@ class MDPPlanner:
         result.converged = result.deltas[-1] < cfg.tolerance and residual < cfg.tolerance
         result.policy = {state: max(actions, key=lambda a: q_value(actions[a], values))
                          for state, actions in model.items()}
+        if result.converged:
+            self._cached_policy = deepcopy(result)
+        return self._finish_plan(result, start, goal, began, reused=False)
+
+    def _finish_plan(self, result, start, goal, began, *, reused):
+        logging.getLogger('mdp_policy').info(
+            'MDP policy: map_version=%d start=%s goal=%s reused=%s iterations=%d '
+            'converged=%s elapsed_s=%.4f',
+            self.map_version, start, goal, reused, 0 if reused else result.iterations,
+            result.converged, perf_counter()-began)
         if not result.converged:
             result.status = "not_converged"
+            return result
+        if start not in result.values:
+            result.status = "unreachable"
             return result
         state, seen = start, {start}
         path = [start]

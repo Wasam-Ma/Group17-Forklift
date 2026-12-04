@@ -15,14 +15,16 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('survey_targets_json', default_value='{}'),
         DeclareLaunchArgument('survey_output'),
+        DeclareLaunchArgument('autonomous_planner', default_value='astar', choices=['astar', 'mdp']),
         DeclareLaunchArgument('auto_pickup', default_value='false'),
+        DeclareLaunchArgument('factory_guidance', default_value='false'),
         DeclareLaunchArgument('allow_unknown_b_search', default_value='false'),
         DeclareLaunchArgument('cruise_speed_multiplier', default_value='1.0'),
         DeclareLaunchArgument('b_frontier_first', default_value='false'),
         DeclareLaunchArgument('b_observation_limit', default_value='50'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/navigation.launch.py')),
-            launch_arguments={'enabled': 'false', 'algorithm': 'astar',
+            launch_arguments={'enabled': 'false', 'algorithm': LaunchConfiguration('autonomous_planner'),
                               'follower_path_topic': '/mapping/startup_path',
                               'survey_path_topic': '/mapping/survey_path',
                               'reverse_path_topic': '/mapping/delivery_reverse_path',
@@ -36,9 +38,14 @@ def generate_launch_description():
              parameters=[{'use_sim_time': True, 'use_sim_no_return_rays': True}]),
         Node(package='mdp_keran', executable='startup_mapping', name='mdp_exploration',
              output='screen', parameters=[str(share / 'config/exploration.yaml'), {
-                 'use_sim_time': True, 'map_topic': '/mapping/collision_map',
+                 'use_sim_time': True,
+                 'algorithm': LaunchConfiguration('autonomous_planner'),
+                 'map_topic': '/mapping/collision_map',
+                 'map_timeout': 20.0,
                  'b_observation_limit': ParameterValue(
                      LaunchConfiguration('b_observation_limit'), value_type=int),
+                 'factory_guidance': ParameterValue(
+                     LaunchConfiguration('factory_guidance'), value_type=bool),
                  'b_frontier_first': ParameterValue(LaunchConfiguration('b_frontier_first'), value_type=bool),
                  'allow_unknown_b_search': ParameterValue(
                      LaunchConfiguration('allow_unknown_b_search'), value_type=bool),
