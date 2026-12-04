@@ -1,51 +1,54 @@
-## Lift completion contract (17 November update)
+# Group 17 Autonomous Forklift
 
-The default post-insertion result is now `LIFTED`, confirmed by the existing lift-joint feedback after a lift command. It no longer requires a fully visible marker or `/task/pickup_ok`. `/task/lifted` and `/lift/status` report action completion, not independent pallet-retention verification. See [LIFT_COMPLETION.md](docs/LIFT_COMPLETION.md) for the current contract; this supersedes older visual pickup-gate descriptions below.
+ROS 2 and Gazebo simulation of an autonomous forklift operating in an initially unknown indoor environment. The full mission builds a map from onboard sensing, picks up a pallet, searches for delivery area B, places the pallet, withdraws the forks, checks placement with Camera 1 and returns to spawn.
 
-# Group 17 Forklift — Lyrical / Jetty integration
+The final report uses [tested software revision `d897f09`](https://github.com/Wasam-Ma/Group17-Forklift/tree/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b) on Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty. The separate `integration/jazzy-harmonic` branch targets Ubuntu 24.04.
 
-Latest: [17 November docking R3 and successful Lyrical insertion run](docs/DOCKING_R3.md).
-Insertion completes from bounded wheel/IMU fused travel after the 25 cm visual
-handover; full-marker visibility is not required during INSERT. The full
-autonomous A-to-B mission and automatic pickup verification remain pending.
-
-
-Integration workspace for **Ubuntu 26.04 / ROS 2 Lyrical / Gazebo Jetty (Sim 10)**.
-This branch assembles the available modules; it is not a completed autonomous mission.
-For Ubuntu 24.04 / Jazzy / Harmonic use `integration/jazzy-harmonic`.
-
-## Build in a fresh terminal
+## Build
 
 ```bash
+git clone --branch integration/lyrical-jetty https://github.com/Wasam-Ma/Group17-Forklift.git
+cd Group17-Forklift
+# Optional: pin the checkout to the exact revision used in the report.
+# git checkout --detach d897f091a4ca555d9194bf00f59b2c3d0ebcad9b
 source /opt/ros/lyrical/setup.bash
-# Run sudo rosdep init once on a machine if it has not been initialised.
+# Run sudo rosdep init once if rosdep has not been initialised.
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y --rosdistro lyrical
 bash build.sh
 source install/setup.bash
 ```
 
-Do not reuse build/install/log from another ROS distribution. All four packages are
-now under `src/`: group17_forklift, group17_localisation, mdp_keran,
-group17_task_manager. The MDP-KERAN directory holds the original handoff notes and
-helper scripts, not a second copy of the package. Historical scripts that build
-MDP-KERAN/src or copied reference workspaces should not be used with this layout.
+Build in a fresh workspace for this ROS distribution. The four runtime packages are under `src/`: `group17_forklift`, `group17_localisation`, `mdp_keran` and `group17_task_manager`. The `MDP-KERAN/` directory contains earlier handoff notes and validation tools.
 
-## Start mapping and optional module checks
+## Run an autonomous mission
+
+Select one layout and planner per launch. Run the command from the sourced workspace in a graphical Ubuntu session.
+
+| Layout | `map_layout` | Planner settings |
+| --- | --- | --- |
+| Map 1, 10 × 10 m baseline | `baseline` | `astar`, `mdp` |
+| Map 2, 10 × 10 m obstacle course | `maze` | `astar`, `mdp` |
+| Map 3, low-wall enclosure demonstration | `maze_low_wall` | Demonstration |
+| 50 × 50 m factory demonstration | `factory_50m` | `astar` |
 
 ```bash
-ros2 launch group17_forklift integration.launch.py
-# Optional stationary vision and disabled navigation follower:
-ros2 launch group17_forklift integration.launch.py vision:=true navigation:=true
+layout=baseline   # use maze for Map 2
+planner=astar     # use mdp for the MDP condition
+run_dir=$(mktemp -d /tmp/group17-run.XXXXXX)
+
+LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
+  ros2 launch group17_forklift integration.launch.py \
+  map_layout:="$layout" vision:=true autonomous_mapping:=true auto_pickup:=true \
+  autonomous_planner:="$planner" fusion_wall_timeout:=0.75 \
+  survey_output:="$run_dir/survey"
 ```
 
-Run only one instance of the launch. Vision starts disabled for motion and the
-navigation follower starts disabled. The task manager is deliberately not started:
-its current version does not activate docking or implement transport/placement.
-Before enabling any controller, verify fusion READY, live transforms, marker pose,
-the clear swept area and exclusive ownership of velocity commands.
-`fusion_wall_timeout:=0.75` is an explicit VM timing experiment, not a default or
-an accuracy improvement. Keep the matching consumer and producer timeout.
+The benchmark and factory demo used Mesa software rendering in the Ubuntu VM. Start each run in a fresh simulator session and run only one launch at a time. The 80-run benchmark used 20 launches per map and planner combination and a 480 s wall-clock cutoff applied by the batch runner. A completed mission required pickup, verified placement and return to spawn. Map 3 and the factory layout were demonstration scenarios outside those 80 runs.
+
+## Lift feedback
+
+`LIFTED` confirms completion of the commanded lift through joint feedback. An independent pallet-retention check is a separate observation. See [the lift completion contract](docs/LIFT_COMPLETION.md) and [the docking R3 notes](docs/DOCKING_R3.md).
 
 ## Available checks
 
