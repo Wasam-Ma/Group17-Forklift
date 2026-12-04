@@ -7,10 +7,8 @@ The final report uses [tested software revision `d897f09`](https://github.com/Wa
 ## Build
 
 ```bash
-git clone --branch integration/lyrical-jetty https://github.com/Wasam-Ma/Group17-Forklift.git
+git clone --branch submission https://github.com/Wasam-Ma/Group17-Forklift.git
 cd Group17-Forklift
-# Optional: pin the checkout to the exact revision used in the report.
-# git checkout --detach d897f091a4ca555d9194bf00f59b2c3d0ebcad9b
 source /opt/ros/lyrical/setup.bash
 # Run sudo rosdep init once if rosdep has not been initialised.
 rosdep update
@@ -19,7 +17,7 @@ bash build.sh
 source install/setup.bash
 ```
 
-Build in a fresh workspace for this ROS distribution. The four runtime packages are under `src/`: `group17_forklift`, `group17_localisation`, `mdp_keran` and `group17_task_manager`. The `MDP-KERAN/` directory contains earlier handoff notes and validation tools.
+Build in a fresh workspace for this ROS distribution. The four runtime packages are under `src/`: `group17_forklift`, `group17_localisation`, `mdp_keran` and `group17_task_manager`. The source and build script are carried over verbatim from the tested revision. [Development notes, archived maps and earlier validation files](https://github.com/Wasam-Ma/Group17-Forklift/tree/integration/lyrical-jetty) are available on the integration branch.
 
 ## Run an autonomous mission
 
@@ -48,7 +46,7 @@ The benchmark and factory demo used Mesa software rendering in the Ubuntu VM. St
 
 ## Lift feedback
 
-`LIFTED` confirms completion of the commanded lift through joint feedback. An independent pallet-retention check is a separate observation. See [the lift completion contract](docs/LIFT_COMPLETION.md) and [the docking R3 notes](docs/DOCKING_R3.md).
+`LIFTED` confirms completion of the commanded lift through joint feedback. An independent pallet-retention check is a separate observation. See [the lift completion contract](https://github.com/Wasam-Ma/Group17-Forklift/blob/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b/docs/LIFT_COMPLETION.md) and [the docking R3 notes](https://github.com/Wasam-Ma/Group17-Forklift/blob/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b/docs/DOCKING_R3.md).
 
 ## Available checks
 
