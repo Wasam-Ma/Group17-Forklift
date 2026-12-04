@@ -35,7 +35,9 @@ layout=baseline   # use maze for Map 2
 planner=astar     # use mdp for the MDP condition
 run_dir=$(mktemp -d /tmp/group17-run.XXXXXX)
 
-LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
+ROS_DOMAIN_ID=34 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+  FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA QT_QPA_PLATFORM=xcb \
+  LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
   ros2 launch group17_forklift integration.launch.py \
   map_layout:="$layout" vision:=true autonomous_mapping:=true auto_pickup:=true \
   autonomous_planner:="$planner" fusion_wall_timeout:=0.75 \
