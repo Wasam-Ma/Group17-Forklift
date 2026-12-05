@@ -1,10 +1,14 @@
-# Group 17 Forklift
+# Group 17 Autonomous Forklift
+
+The [final submission and reproduction guide](https://github.com/Wasam-Ma/Group17-Forklift/tree/submission) contains the complete autonomous mission, launch commands for all four layouts, and the results of the 80-trial A* and MDP comparison. The validated environment is Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty.
+
+## Earlier forklift simulation baseline
 
 The reference environment is Ubuntu 26.04 ARM64, ROS 2 Lyrical and Gazebo Sim 10.5 Jetty. The simulation baseline comes from Ruijun's Ubuntu backup `Group17_Forklift_Baseline_20261108_221145.tar.gz`. This repository contains the forklift simulation, pallet marker, setup instructions and module interfaces.
 
 ## Get the workspace
 
-Accept the repository invitation and use **Code → Download ZIP** to download and extract the source, or clone the repository with Git. Open an Ubuntu terminal in the workspace folder containing `build.sh`.
+Use **Code → Download ZIP** to download and extract the source, or clone the repository with Git. Open an Ubuntu terminal in the workspace folder containing `build.sh`.
 
 ## Build
 
