@@ -2,7 +2,7 @@
 
 ROS 2 and Gazebo simulation of an autonomous forklift operating in an initially unknown indoor environment. The full mission builds a map from onboard sensing, picks up a pallet, searches for delivery area B, places the pallet, withdraws the forks, checks placement with Camera 1 and returns to spawn.
 
-The final report uses [tested software revision `d897f09`](https://github.com/Wasam-Ma/Group17-Forklift/tree/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b) on Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty. The separate `integration/jazzy-harmonic` branch targets Ubuntu 24.04.
+The final report uses [tested software revision `d897f09`](https://github.com/Wasam-Ma/Group17-Forklift/tree/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b) on Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty.
 
 ## Build
 
@@ -46,6 +46,19 @@ ROS_DOMAIN_ID=34 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
 
 The benchmark and factory demo used Mesa software rendering in the Ubuntu VM. Start each run in a fresh simulator session and run only one launch at a time. The 80-run benchmark used 20 launches per map and planner combination and a 480 s wall-clock cutoff applied by the batch runner. A completed mission required pickup, verified placement and return to spawn. Map 3 and the factory layout were demonstration scenarios outside those 80 runs.
 
+## Benchmark results
+
+Each planner ran 20 times per layout. Median wall time is calculated over completed missions.
+
+| Layout | Planner | Completed | Median wall time |
+| --- | --- | ---: | ---: |
+| Map 1, open room | A* | 18/20 | 168.2 s |
+| Map 1, open room | MDP | 19/20 | 160.2 s |
+| Map 2, interior obstacles | A* | 15/20 | 240.4 s |
+| Map 2, interior obstacles | MDP | 19/20 | 320.6 s |
+
+The forklift completed 71 of 80 trials. In Map 2 the MDP configuration completed four more missions, and its successful runs took 80.2 s longer at the median. The measured time includes exploration, pickup, transport, delivery verification and return.
+
 ## Lift feedback
 
 `LIFTED` confirms completion of the commanded lift through joint feedback. An independent pallet-retention check is a separate observation. See [the lift completion contract](https://github.com/Wasam-Ma/Group17-Forklift/blob/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b/docs/LIFT_COMPLETION.md) and [the docking R3 notes](https://github.com/Wasam-Ma/Group17-Forklift/blob/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b/docs/DOCKING_R3.md).
@@ -57,6 +70,4 @@ ros2 run group17_forklift smoke_test.py --sensors --timeout 60
 ros2 run group17_localisation mapping_handoff.py --seconds 20 --output /tmp/group17-map-capture
 ```
 
-Use `docs/INTEGRATION_STATUS.md` for source commits, deliberate compatibility
-changes, offline validation and the remaining live acceptance work. Saved maps
-and historical world/map transforms are evidence, not a map supplied to a new mission.
+The [integration notes at the tested revision](https://github.com/Wasam-Ma/Group17-Forklift/blob/d897f091a4ca555d9194bf00f59b2c3d0ebcad9b/docs/INTEGRATION_STATUS.md) record the component handovers. Each mission builds its map from onboard observations.
